@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report4" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fc266086-9307-4cd0-bc87-23ed30e03f91">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT VPK_NR,NVL(TO_CHAR(ART_COD),'-') ART_COD,ART_INFO,VPK_NAME,KST_NAME,TO_CHAR(FEC_FIN_PER,'MM/YYYY') PERIODO,
+TO_CHAR(WES_DOCDATE,'DD/MM/YYYY') AS WES_DOCDATE,NVL(TIPO_DOC,' ')TIPO_DOC,
+NVL(SUBSTR(NRO_DOC,0,INSTR(NRO_DOC,' ')-1),NRO_DOC) NRO_DOC,
+TIPO_OPE,ART_ID,ART_COD,ART_NAME,
+
+CASE TIPO_OPE WHEN '08' THEN NVL(CNT_SLD_FIN,0) ELSE 0 END CNT_COM,
+CASE TIPO_OPE WHEN '08' THEN 0 ELSE NVL(CNT_COM,0) END CNT_ING_TRANF,
+CASE TIPO_OPE WHEN '08' THEN NVL(CST_UNI_SLD_FIN,0) ELSE NVL(CST_UNI_COM,0) END CST_UNI_COM,
+CASE TIPO_OPE WHEN '08' THEN NVL(CST_TOT_SLD_FIN,0) ELSE NVL(CST_TOT_COM,0) END CST_TOT_COM,
+
+NVL(CNT_VTA,0)CNT_VTA,
+NVL(CST_UNI_VTA,0)CST_UNI_VTA,
+NVL(CST_TOT_VTA,0)CST_TOT_VTA,
+
+NVL(CNT_SLD_FIN,0)CNT_SLD_FIN,
+NVL(CST_UNI_SLD_FIN,0)CST_UNI_SLD_FIN,
+NVL(CST_TOT_SLD_FIN,0)CST_TOT_SLD_FIN,
+ID_GTT_KARDEX_VALORIZADO
+FROM MCDATA.GTT_KARDEX_VALORIZADO_REAL WHERE id_gtt_kardex=364
+ORDER BY ART_NAME, TO_DATE(WES_DOCDATE,'DD/MM/YYYY'), NRO_DOC ASC]]>
+	</queryString>
+	<field name="VPK_NR" class="java.math.BigDecimal"/>
+	<field name="ART_COD" class="java.lang.String"/>
+	<field name="ART_INFO" class="java.lang.String"/>
+	<field name="VPK_NAME" class="java.lang.String"/>
+	<field name="KST_NAME" class="java.lang.String"/>
+	<field name="PERIODO" class="java.lang.String"/>
+	<field name="WES_DOCDATE" class="java.lang.String"/>
+	<field name="TIPO_DOC" class="java.lang.String"/>
+	<field name="NRO_DOC" class="java.lang.String"/>
+	<field name="TIPO_OPE" class="java.lang.String"/>
+	<field name="ART_ID" class="java.math.BigDecimal"/>
+	<field name="ART_NAME" class="java.lang.String"/>
+	<field name="CNT_COM" class="java.math.BigDecimal"/>
+	<field name="CNT_ING_TRANF" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_COM" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_COM" class="java.math.BigDecimal"/>
+	<field name="CNT_VTA" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_VTA" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_VTA" class="java.math.BigDecimal"/>
+	<field name="CNT_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="ID_GTT_KARDEX_VALORIZADO" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="185" height="20" uuid="f71f56f2-e612-436f-8fb0-a0b4891332c7"/>
+				<text><![CDATA[VPK_NR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="185" y="0" width="185" height="20" uuid="b385b482-03fa-4fbe-b7fe-e2b75c56a422"/>
+				<text><![CDATA[ART_INFO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="0" width="185" height="20" uuid="1264dde8-26b2-41a7-811a-ee2c5ce835dc"/>
+				<text><![CDATA[ART_COD]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="185" height="20" uuid="2afb63e6-5e8f-44ed-ac1f-4f2fa6a47514"/>
+				<textFieldExpression><![CDATA[$F{VPK_NR}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="185" y="0" width="185" height="20" uuid="2bfd613a-aeff-4b47-88ed-b461a694ca9b"/>
+				<textFieldExpression><![CDATA[$F{ART_INFO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="0" width="185" height="20" uuid="8c28c499-a2f0-447e-9c32-86a249786700"/>
+				<textFieldExpression><![CDATA[$F{ART_COD}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

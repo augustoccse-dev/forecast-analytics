@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_kardex_detalle_summary" language="groovy" pageWidth="802" pageHeight="555" orientation="Landscape" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9ad3539a-aab4-4274-81ec-dda839d9ae50">
+	<property name="ireport.zoom" value="1.6105100000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_ID_GTT_KARDEX" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT (NVL(SUM_LAST_CNT_SLD_FIN,0)+NVL(AJUSTE_LAST_CNT_SLD_FIN,0)) SUM_LAST_CNT_SLD_FIN,(NVL(SUM_LAST_CST_TOT_SLD_FIN,0)+NVL(AJUSTE_LAST_CST_TOT_SLD_FIN,0)) SUM_LAST_CST_TOT_SLD_FIN
+FROM MCDATA.GTT_KARDEX WHERE ID_GTT_KARDEX=$P{P_ID_GTT_KARDEX}]]>
+	</queryString>
+	<field name="SUM_LAST_CNT_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="SUM_LAST_CST_TOT_SLD_FIN" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Immediate">
+			<textField pattern="#,##0.00">
+				<reportElement x="632" y="13" width="71" height="18" uuid="843957aa-a1d4-47fb-9257-89f882ccf219"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SUM_LAST_CST_TOT_SLD_FIN}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="463" y="13" width="169" height="18" uuid="085dc67e-96dd-4aee-8f5a-17d538b8ad40"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[SALDO TOTAL :]]></text>
+			</staticText>
+			<line>
+				<reportElement x="583" y="13" width="120" height="1" uuid="8d4df80a-14fe-4593-a82b-9ca5430ff9cc"/>
+			</line>
+			<line>
+				<reportElement x="584" y="9" width="119" height="1" uuid="7fa8b932-347a-42f7-97fe-8646af0ce013"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

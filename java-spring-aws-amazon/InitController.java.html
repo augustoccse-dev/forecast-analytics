@@ -1,0 +1,276 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletRequest;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.stereotype.Controller;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.ui.Model;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMethod;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ClienteBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ServicioBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+
+<span style='color:#3F5FBF'>/**
+ * @author imssbora
+ */</span>
+@Controller
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> InitController <span style='font-weight:bold;color:#D3171B'>{</span>
+   
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/pool-conecciones-java-apache-tomcat-sql-server"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String pool(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+		   request.getSession().removeAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"pool"</span>;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/efacture"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String efacture(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   request.getSession().removeAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/login"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String login(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   request.getSession().removeAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String sayHello(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   request.getSession().removeAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   e.printStackTrace();
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+       <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"index"</span>;<span style='color:#3F7F5F'>//bien
+</span>   <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/carga"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  carga(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"upload"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/inicio"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  inicio(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   request.getSession().removeAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   e.printStackTrace();
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+       <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;<span style='color:#3F7F5F'>//bien
+</span>   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/mante-servicio"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  manteServicio(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"mante-servicio"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/mante-cliente"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  manteCliente(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"mante-cliente"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/mante-tipo-cambio"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  manteTipoCambio(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		   
+		   String fechaHoy=servicio.getDate();
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"mante-tipo-cambio"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   <span style='color:#3F7F5F'>/****
+    * 
+    * @param model
+    * @param request
+    * @return
+    */</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-servicio"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  registroListaPrecio(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-servicio"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-comp"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String registroGuia(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   <span style='color:#3F7F5F'>//Usuario pUsuario=(Usuario)request.getSession().getAttribute("p_usuario");
+</span>	   <span style='color:#3F7F5F'>//if(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0){
+</span>		   	
+		    ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		    List lCliente=servicio.listaClientesGuia();
+		    List lListaPrecio=servicio.listaListaPrecio();
+		    List lPrioridad=servicio.listaPrioridad();
+		    <span style='color:#3F7F5F'>//--
+</span>		    ServicioBo serv=<span style='font-weight:bold;color:#7B0052;'>new</span> ServicioBo(); 
+		    List lServicios=serv.listaServiciosGuia();
+		    
+		    model.addAttribute(<span style='color:#2A00FF'>"listaClientes"</span>, lCliente);
+		    model.addAttribute(<span style='color:#2A00FF'>"listaListaPrecio"</span>, lListaPrecio);
+		    model.addAttribute(<span style='color:#2A00FF'>"listaPrioridad"</span>, lPrioridad);
+		    model.addAttribute(<span style='color:#2A00FF'>"listaServicios"</span>, lServicios);
+		   
+		 <span style='color:#3F7F5F'>/*  return "registro-comp";
+	   }else{
+		   return "login";
+	   }*/</span>
+		    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-comp"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-comp-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  registroGuiaTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-comp-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+
+   <span style='color:#3F5FBF'>/**
+    * Reportes
+    */</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-pagos"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reportePagos(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		   <span style='color:#3F7F5F'>//--
+</span>		   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		   
+		   String fechaHoy=servicio.getDate();
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   
+		   List lListaPrecio=servicio.listaListaPrecio();
+		   model.addAttribute(<span style='color:#2A00FF'>"listaListaPrecio"</span>, lListaPrecio);
+		   <span style='color:#3F7F5F'>//--
+</span>		    
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"reporte-pagos"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-pagos-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reportePagosTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"reporte-pagos-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-estado-ordenes"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reporteEstadoOrdenes(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		 <span style='color:#3F7F5F'>//--
+</span>		   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		   
+		   String fechaHoy=servicio.getDate();
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   
+		   List lListaPrecio=servicio.listaListaPrecio();
+		   model.addAttribute(<span style='color:#2A00FF'>"listaListaPrecio"</span>, lListaPrecio);
+		   <span style='color:#3F7F5F'>//--
+</span>		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"reporte-estado-ordenes"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-estado-ordenes-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reporteEstadoOrdenesTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-comp-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-detalle-ordenes"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reporteDetalleOrdenes(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='color:#3F7F5F'>//--
+</span>		   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		   
+		   String fechaHoy=servicio.getDate();
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   
+		   List lListaPrecio=servicio.listaListaPrecio();
+		   model.addAttribute(<span style='color:#2A00FF'>"listaListaPrecio"</span>, lListaPrecio);
+		   <span style='color:#3F7F5F'>//--
+</span>		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"reporte-detalle-ordenes"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/reporte-detalle-ordenes-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  reporteDetalleOrdenesTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"reporte-detalle-ordenes-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   
+   <span style='color:#3F7F5F'>//
+</span>   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/proceso-dbf-concar"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  procesoDbfConcar(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+		   String fechaHoy=servicio.getDate();
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"proceso-dbf-concar"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/proceso-dbf-concar-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  procesoDbfConcarTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"proceso-dbf-concar-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

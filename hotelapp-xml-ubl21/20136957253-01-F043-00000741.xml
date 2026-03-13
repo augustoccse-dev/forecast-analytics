@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ccts="urn:un:unece:uncefact:documentation:2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:qdt="urn:oasis:names:specification:ubl:schema:xsd:QualifiedDatatypes-2" xmlns:sac="urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1" xmlns:udt="urn:un:unece:uncefact:data:specification:UnqualifiedDataTypesSchemaModule:2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<ext:UBLExtensions>
+		<ext:UBLExtension>
+			<ext:ExtensionContent>
+				<sac:AdditionalInformation>
+<!-- Generador 3.1.27 -->
+<!-- Operation.Documento.Encabezado.Totales.TotSubMonto -->
+					<sac:AdditionalMonetaryTotal>
+						<cbc:ID>1001</cbc:ID>
+						<cbc:PayableAmount currencyID="PEN">60.94</cbc:PayableAmount>
+					</sac:AdditionalMonetaryTotal>
+					<sac:AdditionalMonetaryTotal>
+						<cbc:ID>1002</cbc:ID>
+						<cbc:PayableAmount currencyID="PEN">0.00</cbc:PayableAmount>
+					</sac:AdditionalMonetaryTotal>
+					<sac:AdditionalMonetaryTotal>
+						<cbc:ID>1003</cbc:ID>
+						<cbc:PayableAmount currencyID="PEN">0.00</cbc:PayableAmount>
+					</sac:AdditionalMonetaryTotal>
+					<sac:AdditionalMonetaryTotal>
+						<cbc:ID>1004</cbc:ID>
+						<cbc:PayableAmount currencyID="PEN">0.00</cbc:PayableAmount>
+					</sac:AdditionalMonetaryTotal>
+					<sac:AdditionalMonetaryTotal>
+						<cbc:ID>2005</cbc:ID>
+						<cbc:PayableAmount currencyID="PEN">0.00</cbc:PayableAmount>
+					</sac:AdditionalMonetaryTotal>
+					<sac:AdditionalProperty>
+						<cbc:ID>1000</cbc:ID>
+						<cbc:Value>Setenta y ocho con 0/100 soles</cbc:Value>
+					</sac:AdditionalProperty>
+
+				</sac:AdditionalInformation>
+			</ext:ExtensionContent>
+		</ext:UBLExtension>
+	<ext:UBLExtension><ext:ExtensionContent><Signature Id="SignatureSP" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>AysO6M4n0ZMrGiU/xNdWa0hkK7g=</DigestValue></Reference></SignedInfo><SignatureValue>kxhh54l4KUtDmzV9ZbNrQRFIm3Q16p8OZjohduJ6naAOG0fVXq9jUhTRG9CDWx8oJmmwrEwjmlwelRljVHgIFtDd93JQ2Z307tnkeIFVFQMJfH4kOjgEXr5rZEjIcLEFiRq/yZvBnqdC68iZU/Mxwjh4bF7pG0X9uOUAvNgHz5FxIjisMl0AkJqs4FSVrSQT1QDs5zqJNa2nka8U9oRR6UIuFfJGyxaIPqqidfjPWcHKzMEVX6mo8/lRurknLCLpcZdAVexuRzlJUvORZbWQ02RpJp955DgSTbZPZWZRmk7H9/brVaHkT6CR68qC1NBK9+pY7ikEZ3Im4t0kDctyDA==</SignatureValue><KeyInfo><X509Data><X509SubjectName>C=PE, O=CORPORACION EL GOLF S.A., OID.2.5.4.97=20136957253, OU=Issued by SALMON CORP S.A.C. [PE1], OU=CONTABILIDAD, T=CONTADOR GENERAL, S=LIMA - LIMA, L=SAN ISIDRO, SERIALNUMBER=DNI:15704428, SN=RAMIREZ JARA, G=JORGE LUIS, CN=JORGE LUIS RAMIREZ JARA, E=jramirez@losdelfineshotel.com.pe</X509SubjectName><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions>
+	<cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+	<cbc:CustomizationID schemeAgencyName="PE:SUNAT">2.0</cbc:CustomizationID>
+	<cbc:ID>F043-741</cbc:ID>
+	<cbc:IssueDate>2021-11-09</cbc:IssueDate>
+	<cbc:IssueTime>21:16:12.0Z</cbc:IssueTime>
+	<cbc:InvoiceTypeCode listID="0101" listAgencyName="PE:SUNAT" listName="Tipo de Documento" name="Tipo de Operacion" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01" listSchemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo51">01</cbc:InvoiceTypeCode>
+	<cbc:DocumentCurrencyCode listID="ISO 4217 Alpha" listAgencyName="United Nations Economic Commission for Europe" listName="Currency">PEN</cbc:DocumentCurrencyCode>
+	<cac:Signature>
+		<cbc:ID>IDSignCF</cbc:ID>
+		<cac:SignatoryParty>
+			<cac:PartyIdentification>
+				<cbc:ID>20136957253</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>CORPORACION EL GOLF S.A</cbc:Name>
+			</cac:PartyName>
+		</cac:SignatoryParty>
+		<cac:DigitalSignatureAttachment>
+			<cac:ExternalReference>
+				<cbc:URI>#SignatureCF</cbc:URI>
+			</cac:ExternalReference>
+		</cac:DigitalSignatureAttachment>
+	</cac:Signature>
+<!-- DESCUENTO -->
+  <cac:AccountingSupplierParty>
+    <cbc:CustomerAssignedAccountID>20136957253</cbc:CustomerAssignedAccountID>
+    <cbc:AdditionalAccountID>6</cbc:AdditionalAccountID>
+    <cac:Party>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">20136957253</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyName>
+        <cbc:Name>CORPORACION EL GOLF S.A</cbc:Name>
+      </cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:ID>150131</cbc:ID>
+        <cbc:StreetName><![CDATA[CALLE LOS EUCALIPTOS 555 SAN ISIDRO - LIMA]]></cbc:StreetName>
+        <cbc:CitySubdivisionName>LIMA</cbc:CitySubdivisionName>
+        <cbc:CityName>SAN ISIDRO - LIMA</cbc:CityName>
+        <cbc:CountrySubentity>SAN ISIDRO - LIMA</cbc:CountrySubentity>
+        <cbc:District>SAN ISIDRO</cbc:District>
+        <cac:Country>
+          <cbc:IdentificationCode>PE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>CORPORACION EL GOLF S.A</cbc:RegistrationName>
+        <cac:RegistrationAddress>
+          <cbc:AddressTypeCode listAgencyName="PE:SUNAT" listName="Establecimientos anexos">0000</cbc:AddressTypeCode>
+          <cbc:CitySubdivisionName>LIMA</cbc:CitySubdivisionName>
+          <cbc:CityName>SAN ISIDRO - LIMA</cbc:CityName>
+          <cbc:CountrySubentity>SAN ISIDRO - LIMA</cbc:CountrySubentity>
+          <cbc:CountrySubentityCode listAgencyName="PE:INEI" listName="Ubigeos">150131</cbc:CountrySubentityCode>
+          <cbc:District>SAN ISIDRO</cbc:District>
+          <cac:AddressLine>
+            <cbc:Line>CALLE LOS EUCALIPTOS 555 SAN ISIDRO - LIMA</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listID="ISO 3166-1" listAgencyName="United Nations Economic Commission for Europe" listName="Country">PE</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:RegistrationAddress>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cbc:CustomerAssignedAccountID>20111611891</cbc:CustomerAssignedAccountID>
+		<cbc:AdditionalAccountID>6</cbc:AdditionalAccountID>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">20111611891</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>HANAI  S.R.L. </cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:ID />
+				<cbc:StreetName><![CDATA[JR CABO GUTARRA  779]]></cbc:StreetName>
+				<cbc:CityName>PUEBLO LIBRE</cbc:CityName>
+				<cac:Country>
+					<cbc:IdentificationCode />
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>HANAI  S.R.L. </cbc:RegistrationName>
+				<cac:RegistrationAddress>
+					<cbc:CityName>PUEBLO LIBRE</cbc:CityName>
+					<cac:AddressLine>
+						<cbc:Line>JR CABO GUTARRA  779</cbc:Line>
+					</cac:AddressLine>
+				</cac:RegistrationAddress>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+
+	<cac:PaymentTerms>
+			<cbc:ID>FormaPago</cbc:ID>
+			<cbc:PaymentMeansID>Contado</cbc:PaymentMeansID>
+		</cac:PaymentTerms>
+	
+<cac:AllowanceCharge>
+			<cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+			<cbc:AllowanceChargeReasonCode listAgencyName="PE:SUNAT" listName="Cargo/descuento" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo53">46</cbc:AllowanceChargeReasonCode>
+			<cbc:MultiplierFactorNumeric>1</cbc:MultiplierFactorNumeric>
+			<cbc:Amount currencyID="PEN">6.09</cbc:Amount><!--cbc:ChargeTotalAmount-->
+			<cbc:BaseAmount currencyID="PEN">6.09</cbc:BaseAmount><!--cbc:ChargeTotalAmount-->
+		</cac:AllowanceCharge>	
+
+	<cac:TaxTotal>
+		    <cbc:TaxAmount currencyID="PEN">10.97</cbc:TaxAmount>
+		    <cac:TaxSubtotal>
+			    <cbc:TaxableAmount currencyID="PEN">60.94</cbc:TaxableAmount>
+			    <cbc:TaxAmount currencyID="PEN">10.97</cbc:TaxAmount>
+			    <cac:TaxCategory>
+				    <cac:TaxScheme>
+					    <cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Codigo de tributos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05">1000</cbc:ID>
+					    <cbc:Name>IGV</cbc:Name>
+					    <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+				    </cac:TaxScheme>
+			    </cac:TaxCategory>
+		    </cac:TaxSubtotal>
+     
+	    </cac:TaxTotal>
+	    <cac:LegalMonetaryTotal>
+		    <cbc:LineExtensionAmount currencyID="PEN">60.94</cbc:LineExtensionAmount>
+			<cbc:TaxInclusiveAmount currencyID="PEN">71.91</cbc:TaxInclusiveAmount><!--cac:AlternativeConditionPrice cbc:PriceAmount lines-->
+		    <cbc:ChargeTotalAmount currencyID="PEN">6.09</cbc:ChargeTotalAmount>
+		    <cbc:PayableAmount currencyID="PEN">78.00</cbc:PayableAmount>
+	    </cac:LegalMonetaryTotal>
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="NIU">1.0000000000</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="PEN">23.44</cbc:LineExtensionAmount>
+		<cac:PricingReference>
+			<cac:AlternativeConditionPrice>
+				<cbc:PriceAmount currencyID="PEN">27.66</cbc:PriceAmount>
+				<cbc:PriceTypeCode listAgencyName="PE:SUNAT" listName="Tipo de Precio" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo16">01</cbc:PriceTypeCode>
+			</cac:AlternativeConditionPrice>
+		</cac:PricingReference>
+		<cac:TaxTotal>
+			<cbc:TaxAmount currencyID="PEN">4.22</cbc:TaxAmount>
+			<cac:TaxSubtotal>
+				<cbc:TaxableAmount currencyID="PEN">23.44</cbc:TaxableAmount>
+				<cbc:TaxAmount currencyID="PEN">4.22</cbc:TaxAmount>
+				<cac:TaxCategory>
+					<cbc:Percent>18.00000</cbc:Percent>
+					<cbc:TaxExemptionReasonCode listAgencyName="PE:SUNAT" listName="Afectacion del IGV" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo07">10</cbc:TaxExemptionReasonCode>
+					<cac:TaxScheme>
+						<cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Codigo de tributos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05">1000</cbc:ID>
+						<cbc:Name>IGV</cbc:Name>
+						<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+					</cac:TaxScheme>
+				</cac:TaxCategory>
+			</cac:TaxSubtotal>
+		</cac:TaxTotal>
+		<cac:Item>
+			<cbc:Description><![CDATA[PechugaPollo    ]]></cbc:Description>
+			<cac:SellersItemIdentification>
+				<cbc:ID>2210004</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="UNSPSC" listAgencyName="GS1 US" listName="Item Classification">90101501</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="PEN">23.44</cbc:PriceAmount>
+		</cac:Price>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>2</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="NIU">1.0000000000</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="PEN">37.50</cbc:LineExtensionAmount>
+		<cac:PricingReference>
+			<cac:AlternativeConditionPrice>
+				<cbc:PriceAmount currencyID="PEN">44.25</cbc:PriceAmount>
+				<cbc:PriceTypeCode listAgencyName="PE:SUNAT" listName="Tipo de Precio" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo16">01</cbc:PriceTypeCode>
+			</cac:AlternativeConditionPrice>
+		</cac:PricingReference>
+		<cac:TaxTotal>
+			<cbc:TaxAmount currencyID="PEN">6.75</cbc:TaxAmount>
+			<cac:TaxSubtotal>
+				<cbc:TaxableAmount currencyID="PEN">37.50</cbc:TaxableAmount>
+				<cbc:TaxAmount currencyID="PEN">6.75</cbc:TaxAmount>
+				<cac:TaxCategory>
+					<cbc:Percent>18.00000</cbc:Percent>
+					<cbc:TaxExemptionReasonCode listAgencyName="PE:SUNAT" listName="Afectacion del IGV" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo07">10</cbc:TaxExemptionReasonCode>
+					<cac:TaxScheme>
+						<cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Codigo de tributos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05">1000</cbc:ID>
+						<cbc:Name>IGV</cbc:Name>
+						<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+					</cac:TaxScheme>
+				</cac:TaxCategory>
+			</cac:TaxSubtotal>
+		</cac:TaxTotal>
+		<cac:Item>
+			<cbc:Description><![CDATA[Tiradito Salmon ]]></cbc:Description>
+			<cac:SellersItemIdentification>
+				<cbc:ID>2210004</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="UNSPSC" listAgencyName="GS1 US" listName="Item Classification">90101501</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="PEN">37.50</cbc:PriceAmount>
+		</cac:Price>
+	</cac:InvoiceLine>
+
+	
+<Personalizados>
+		<DocPersonalizado dteID="F043">
+			<campoString name="SIGEXT_InvoiceNumber" xmlns="">F043-741</campoString><campoString name="SIGEXT_ResponseID" xmlns=""></campoString><campoString name="SIGEXT_ResponseCode" xmlns=""></campoString><campoString name="SIGEXT_ResponseText" xmlns=""></campoString><campoString name="SIGEXT_SunatProcessNumber" xmlns=""></campoString><campoString name="SIGEXT_RucReceiver" xmlns="">20111611891</campoString><campoString name="SIGEXT_ErrorCode" xmlns="">3301</campoString><campoString name="SIGEXT_ErrorText" xmlns="">3301La sumatoria consignados en cargos globales no corresponden al total</campoString><campoString name="SIGEXT_SunatDate" xmlns=""></campoString><campoString name="SIGEXT_SunatTime" xmlns=""></campoString><campoString name="SIGEXT_SendDate" xmlns="">2021.11.09</campoString><campoString name="SIGEXT_SendTime" xmlns="">21:17:52</campoString><campoString name="SIGEXT_InvoiceNumber" xmlns="">F043-741</campoString><campoString name="SIGEXT_ResponseID" xmlns=""></campoString><campoString name="SIGEXT_ResponseCode" xmlns=""></campoString><campoString name="SIGEXT_ResponseText" xmlns=""></campoString><campoString name="SIGEXT_SunatProcessNumber" xmlns=""></campoString><campoString name="SIGEXT_RucReceiver" xmlns="">20111611891</campoString><campoString name="SIGEXT_ErrorCode" xmlns="">3301</campoString><campoString name="SIGEXT_ErrorText" xmlns="">3301La sumatoria consignados en cargos globales no corresponden al total</campoString><campoString name="SIGEXT_SunatDate" xmlns=""></campoString><campoString name="SIGEXT_SunatTime" xmlns=""></campoString><campoString name="SIGEXT_SendDate" xmlns="">2021.11.09</campoString><campoString name="SIGEXT_SendTime" xmlns="">21:18:10</campoString><campoString name="SIGEXT_InvoiceNumber" xmlns="">F043-741</campoString><campoString name="SIGEXT_ResponseID" xmlns=""></campoString><campoString name="SIGEXT_ResponseCode" xmlns=""></campoString><campoString name="SIGEXT_ResponseText" xmlns=""></campoString><campoString name="SIGEXT_SunatProcessNumber" xmlns=""></campoString><campoString name="SIGEXT_RucReceiver" xmlns="">20111611891</campoString><campoString name="SIGEXT_ErrorCode" xmlns="">3301</campoString><campoString name="SIGEXT_ErrorText" xmlns="">3301La sumatoria consignados en cargos globales no corresponden al total</campoString><campoString name="SIGEXT_SunatDate" xmlns=""></campoString><campoString name="SIGEXT_SunatTime" xmlns=""></campoString><campoString name="SIGEXT_SendDate" xmlns="">2021.11.11</campoString><campoString name="SIGEXT_SendTime" xmlns="">16:48:44</campoString><campoString name="POSName">Micros</campoString>
+            <campoString name="Sucursal">0000</campoString>
+			<campoNumero name="MontoServ">6.09</campoNumero>
+            
+		</DocPersonalizado>
+	</Personalizados></Invoice>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html><!--[if IE]>  <html class="ie"> <![endif]-->
+<html>
+	<head>
+		<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<link rel="stylesheet" href="base.min.css"/>
+<link rel="stylesheet" href="fancy.min.css"/>
+<link rel="stylesheet" href="main.css"/>
+
+	<title>Sistema de recaudación tributaria municipal Perú</title>
+	<meta name="description" content="Sistema de recaudación tributaria municipal Perú"/>
+	<meta name="keywords" content="java,spring,jee,tomcat,aws,amazon,web,services,deploy,desarrollo,despliegue,curso,taller,manual,libro,ebook,fuentes,descargar,demo,sistema,software,recaudacion,tributaria,municipal,peru,arbitrios,predial"/>
+	<meta name="author" content="Fox Mulder" />
+	<meta name="copyright" content="Fox Mulder Corp." />
+	<link rel="canonical" href="https://operapmscode.com/recaudacion-tributaria-municipal-peru"/>
+	<meta name="robots" content="index"/>
+	<meta name="robots" content="follow"/>
+	
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4B7FR6WT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H4B7FR6WT5');
+</script>
+		<link rel="stylesheet" type="text/css" href="index_files/style.css" />
+	</head>
+	<body>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_02.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_02.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:27.5084em;top:50.4584em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0075em;">MANUAL DE USUARIO &nbsp;</span></div>
+					<div class="stl_01" style="left:30.201em;top:53.6314em;"><span class="stl_07 stl_08 stl_10" style="word-spacing:0.0063em;">MÓDULO DE CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_03.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_03.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:23.2509em;top:6.9882em;"><span class="stl_13 stl_14 stl_15">ÍNDICE &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:12.7734em;"><span class="stl_13 stl_14 stl_16" style="word-spacing:0.8671em;">1. INTRODUCCIÓN………………………………………………………………………..5 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:14.4855em;"><span class="stl_17 stl_14 stl_16">1.1.Propósito……………………………………………………………………………..5 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:15.6977em;"><span class="stl_17 stl_14 stl_16">1.2.Alcance……………………………………………………………………………....5 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:16.9099em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.0005em;">1.3.Diagrama de Procesos……………………………………………………………..6 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:18.1221em;"><span class="stl_17 stl_14 stl_18">1.4.Generalidades……………………………………………………………………....7 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:19.3343em;"><span class="stl_17 stl_14 stl_16">1.4.1.Login……………………………………………………………………………….7 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:20.5465em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.0005em;">1.4.2. Pantalla Principal………………………………………………………………...8 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:22.7587em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.8667em;">2. FUNCIONALIDAD</span><span class="stl_13 stl_14 stl_19" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_13 stl_14 stl_16" style="word-spacing:-0.0174em;">DEL SISTEMA……………………………………………………9 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:24.4709em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:-0.0272em;">2.1.Apertura/Cierre de Agencia…………………………………………………………..9 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:26.183em;"><span class="stl_17 stl_14 stl_20" style="word-spacing:0.0036em;">2.2.Apertura/Cierre Caja…………………………………………………………………11 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:27.8952em;"><span class="stl_17 stl_14 stl_16" style="word-spacing:0.0006em;">2.3.Cuadre de Caja………………………………………………………………………13 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:29.6074em;"><span class="stl_17 stl_14 stl_16">2.4.Pago…………………………………………………………………………………...18 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:30.8196em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">2.4.1.Búsqueda del Contribuyente o Papeleta……………………………………..18 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:32.0318em;"><span class="stl_17 stl_14 stl_21" style="word-spacing:0.0012em;">2.4.2.Visualización de Deudas…………………………………………………….…19 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:33.744em;"><span class="stl_17 stl_14 stl_22" style="word-spacing:-0.0157em;">2.5.Pago Tupa………………………………………………………………………….…29 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:34.9562em;"><span class="stl_17 stl_14 stl_23" style="word-spacing:-0.0069em;">2.5.1.Sección 1: Tupa………………………………………………………………....30 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:36.1684em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.0006em;">2.5.2.Sección 2: Pagos…………………………………………………………….….31 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:37.8806em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.0005em;">2.6. Generar Reporte de Partidas……………………………………………….……...34 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:39.5927em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.0005em;">2.7. Generar Reporte de Montos………………………………………………………..36 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:41.3049em;"><span class="stl_17 stl_14 stl_24" style="word-spacing:0.0032em;">2.8. Ver Recibos de Pago………………………………………………………………..37 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:42.5171em;"><span class="stl_17 stl_14 stl_16" style="word-spacing:0.0008em;">2.9. Extorno………………………………………………………………………………..38 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_25 stl_26 stl_19">2</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_04.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_04.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.2991em;top:8.0543em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">ÍNDICE DE FIGURAS &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:12.207em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0002em;">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:13.4938em;"><span class="stl_29 stl_08 stl_31" style="word-spacing:0.0043em;">Fig. 2: : Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:42.0545em;top:12.207em;"><span class="stl_29 stl_08 stl_19">7</span></div>
+					<div class="stl_01" style="left:42.0545em;top:13.4938em;"><span class="stl_29 stl_08 stl_19">7</span></div>
+					<div class="stl_01" style="left:7.0875em;top:14.7807em;"><span class="stl_29 stl_08 stl_32" style="word-spacing:0.005em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:16.0675em;"><span class="stl_29 stl_08 stl_20" style="word-spacing:0.0038em;">Fig. 4: Apertura y Cierre de Agencia &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:17.3543em;"><span class="stl_29 stl_08 stl_16" style="word-spacing:0.0008em;">Fig. 5: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:18.6411em;"><span class="stl_29 stl_08 stl_33" style="word-spacing:0.0035em;">Fig. 6: Apertura y Cierre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:19.928em;"><span class="stl_29 stl_08 stl_33" style="word-spacing:0.0035em;">Fig. 7: Apertura y Cierre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:21.2148em;"><span class="stl_29 stl_08 stl_16" style="word-spacing:0.0008em;">Fig. 8: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:22.5016em;"><span class="stl_29 stl_08 stl_33" style="word-spacing:0.0035em;">Fig. 9: Apertura y Cierre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:23.7884em;"><span class="stl_29 stl_08 stl_23" style="word-spacing:0.0021em;">Fig. 10: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:25.0753em;"><span class="stl_29 stl_08 stl_23" style="word-spacing:0.0021em;">Fig. 11: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:26.3621em;"><span class="stl_29 stl_08 stl_23" style="word-spacing:0.0021em;">Fig. 12: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:27.6489em;"><span class="stl_29 stl_08 stl_16" style="word-spacing:0.0007em;">Fig. 13: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:28.9357em;"><span class="stl_29 stl_08 stl_23" style="word-spacing:0.0021em;">Fig. 14: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:30.2226em;"><span class="stl_29 stl_08 stl_34" style="word-spacing:0.0046em;">Fig. 15: Lista de Operaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:31.5094em;"><span class="stl_29 stl_08 stl_22" style="word-spacing:0.0026em;">Fig. 16: Extornar recibo &nbsp;</span></div>
+					<div class="stl_01" style="left:42.0545em;top:14.7807em;"><span class="stl_29 stl_08 stl_19">8</span></div>
+					<div class="stl_01" style="left:42.0545em;top:16.0675em;"><span class="stl_29 stl_08 stl_19">9</span></div>
+					<div class="stl_01" style="left:41.5903em;top:17.3543em;"><span class="stl_29 stl_08 stl_15">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:18.6411em;"><span class="stl_29 stl_08 stl_15">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:19.928em;"><span class="stl_29 stl_08 stl_15">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:21.2148em;"><span class="stl_29 stl_08 stl_15">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:22.5016em;"><span class="stl_29 stl_08 stl_15">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:23.7884em;"><span class="stl_29 stl_08 stl_15">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:25.0753em;"><span class="stl_29 stl_08 stl_15">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:26.3621em;"><span class="stl_29 stl_08 stl_15">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:27.6489em;"><span class="stl_29 stl_08 stl_15">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:28.9357em;"><span class="stl_29 stl_08 stl_15">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:30.2226em;"><span class="stl_29 stl_08 stl_15">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:31.5094em;"><span class="stl_29 stl_08 stl_15">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:32.7962em;"><span class="stl_29 stl_08 stl_15">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:34.083em;"><span class="stl_29 stl_08 stl_15">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:35.3699em;"><span class="stl_29 stl_08 stl_15">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:36.6567em;"><span class="stl_29 stl_08 stl_15">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:37.9435em;"><span class="stl_29 stl_08 stl_15">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:39.2303em;"><span class="stl_29 stl_08 stl_15">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:40.5172em;"><span class="stl_29 stl_08 stl_15">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:41.804em;"><span class="stl_29 stl_08 stl_15">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:43.0908em;"><span class="stl_29 stl_08 stl_15">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:44.3776em;"><span class="stl_29 stl_08 stl_15">23 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:45.6645em;"><span class="stl_29 stl_08 stl_15">23 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:46.9513em;"><span class="stl_29 stl_08 stl_15">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:48.2381em;"><span class="stl_29 stl_08 stl_15">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:49.5249em;"><span class="stl_29 stl_08 stl_15">25 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:50.8118em;"><span class="stl_29 stl_08 stl_15">25 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:52.0986em;"><span class="stl_29 stl_08 stl_15">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:53.3854em;"><span class="stl_29 stl_08 stl_15">27 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:54.6722em;"><span class="stl_29 stl_08 stl_15">27 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:55.9591em;"><span class="stl_29 stl_08 stl_15">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:57.2459em;"><span class="stl_29 stl_08 stl_15">29 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:58.5327em;"><span class="stl_29 stl_08 stl_15">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:59.8195em;"><span class="stl_29 stl_08 stl_15">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:61.1063em;"><span class="stl_29 stl_08 stl_15">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:62.3932em;"><span class="stl_29 stl_08 stl_15">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:32.7962em;"><span class="stl_29 stl_08 stl_22" style="word-spacing:0.0026em;">Fig. 17: Extornar recibo &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:34.083em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0065em;">Fig. 18: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:35.3699em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0065em;">Fig. 19: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:36.6567em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0065em;">Fig. 20: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:37.9435em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0066em;">Fig. 21: Ubicar Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:39.2303em;"><span class="stl_29 stl_08 stl_20" style="word-spacing:0.0038em;">Fig. 22: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:40.5172em;"><span class="stl_29 stl_08 stl_20" style="word-spacing:0.0038em;">Fig. 23: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:41.804em;"><span class="stl_29 stl_08 stl_20" style="word-spacing:0.0038em;">Fig. 24: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:43.0908em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 25: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:44.3776em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 26: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:45.6645em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 27: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:46.9513em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 28: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:48.2381em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 29: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:49.5249em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 30: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:50.8118em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 31: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:52.0986em;"><span class="stl_29 stl_08 stl_36" style="word-spacing:0.0068em;">Fig. 32: Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:53.3854em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0065em;">Fig. 33: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:54.6722em;"><span class="stl_29 stl_08 stl_35" style="word-spacing:0.0065em;">Fig. 34: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:55.9591em;"><span class="stl_29 stl_08 stl_30" style="word-spacing:0.0003em;">Fig. 35: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:57.2459em;"><span class="stl_29 stl_08 stl_36" style="word-spacing:0.0068em;">Fig. 36: Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:58.5327em;"><span class="stl_29 stl_08 stl_37" style="word-spacing:0.0167em;">Fig. 37: Pago Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:59.8195em;"><span class="stl_29 stl_08 stl_38" style="word-spacing:0.0158em;">Fig. 38: Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:61.1063em;"><span class="stl_29 stl_08 stl_38" style="word-spacing:0.0158em;">Fig. 39: Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:62.3932em;"><span class="stl_29 stl_08 stl_37" style="word-spacing:0.0167em;">Fig. 40: Pago Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_25 stl_26 stl_19">3</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_05.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_05.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:5.9212em;"><span class="stl_29 stl_08 stl_39" style="word-spacing:0.0048em;">Fig. 41: Buscar Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:7.208em;"><span class="stl_29 stl_08 stl_23" style="word-spacing:0.0021em;">Fig. 42: Mensaje de Advertencia &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:8.4948em;"><span class="stl_29 stl_08 stl_40" style="word-spacing:0.0153em;">Fig. 43: Pago de Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:5.9212em;"><span class="stl_29 stl_08 stl_15">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:7.208em;"><span class="stl_29 stl_08 stl_15">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:8.4948em;"><span class="stl_29 stl_08 stl_15">33 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:9.7816em;"><span class="stl_29 stl_08 stl_15">34 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:11.0685em;"><span class="stl_29 stl_08 stl_15">34 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:12.3553em;"><span class="stl_29 stl_08 stl_15">35 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:13.6421em;"><span class="stl_29 stl_08 stl_15">36 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:14.929em;"><span class="stl_29 stl_08 stl_15">37 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:16.2158em;"><span class="stl_29 stl_08 stl_15">37 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:17.5026em;"><span class="stl_29 stl_08 stl_15">38 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:18.7894em;"><span class="stl_29 stl_08 stl_15">38 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.5903em;top:20.0763em;"><span class="stl_29 stl_08 stl_15">39 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:9.7816em;"><span class="stl_29 stl_08 stl_36" style="word-spacing:0.0068em;">Fig. 44: Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:11.0685em;"><span class="stl_29 stl_08 stl_41" style="word-spacing:0.0058em;">Fig. 45: Generar Reporte de Partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:12.3553em;"><span class="stl_29 stl_08 stl_20" style="word-spacing:0.0038em;">Fig. 46: Generar reporte de partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:13.6421em;"><span class="stl_29 stl_08 stl_10" style="word-spacing:0.0062em;">Fig. 47: Generar Reporte de Montos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:14.929em;"><span class="stl_29 stl_08 stl_41" style="word-spacing:0.0058em;">Fig. 48: Reporte de montos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:16.2158em;"><span class="stl_29 stl_08 stl_42" style="word-spacing:0.0064em;">Fig. 49: Recibos de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:17.5026em;"><span class="stl_29 stl_08 stl_42" style="word-spacing:0.0064em;">Fig. 50: Recibos de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:18.7894em;"><span class="stl_29 stl_08 stl_24" style="word-spacing:0.0031em;">Fig. 51: Recibos Extorno &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:20.0763em;"><span class="stl_29 stl_08 stl_24" style="word-spacing:0.0031em;">Fig. 52: Recibos Extorno &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">4</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_06.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_06.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.025em;top:5.9342em;"><span class="stl_13 stl_14 stl_18" style="word-spacing:0.8668em;">1. INTRODUCCIÓN &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:9.5998em;"><span class="stl_13 stl_14 stl_30">1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:9.5998em;"><span class="stl_13 stl_14 stl_15">Propósito &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:11.8206em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1706em;">El presente documento dará una visión específica del funcionamiento &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:13.0328em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">del Módulo de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:15.0783em;"><span class="stl_17 stl_14 stl_30">Objetivos: &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:17.1238em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">-Orientar al usuario para el correcto uso del sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:20.7148em;"><span class="stl_13 stl_14 stl_30">1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:20.7148em;"><span class="stl_13 stl_14 stl_15">Alcance &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:22.9356em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2232em;">Este documento aplica a la cobertura de los servicios que brinda el &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:24.1478em;"><span class="stl_17 stl_14 stl_43" style="word-spacing:0.2516em;">Sistema de Información para la Gestión Tributaria (Sistema) para el &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:25.36em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">cobro de deuda de los contribuyentes. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">5</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_08.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_08.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.65em;top:9.5252em;"><span class="stl_13 stl_14 stl_30">1.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.65em;top:9.5252em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">Diagrama de Procesos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">6</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_11.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_11.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.65em;top:8.1549em;"><span class="stl_13 stl_14 stl_30">1.4. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.65em;top:8.1549em;"><span class="stl_13 stl_14 stl_15">Generalidades &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.209em;"><span class="stl_13 stl_14 stl_30" style="word-spacing:0.4952em;">1.4.1. Login &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:11.4297em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4178em;">El usuario debe identificarse para poder acceder al sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:12.6419em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">ingresando su usuario y contraseña. </span><span class="stl_44 stl_14 stl_45" style="word-spacing:0.0276em;">(Ver. Fig. 1) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9666em;top:29.8847em;"><span class="stl_46 stl_08 stl_19">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:32.1607em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0137em;">La siguiente pantalla se presenta al no ingresar los datos correctos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:33.3729em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">para el acceso al sistema, </span><span class="stl_47 stl_14 stl_45" style="word-spacing:0.0276em;">(Ver. Fig. 2) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.9606em;top:52.0511em;"><span class="stl_46 stl_08 stl_20" style="word-spacing:0.0042em;">Fig. 2: Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:11.5875em;top:55.9362em;"><span class="stl_13 stl_14 stl_30" style="word-spacing:0.4952em;">1.4.2. Pantalla</span><span class="stl_13 stl_14 stl_19" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_13 stl_14 stl_30">Principal &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:58.7219em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2217em;">A continuación se muestra la pantalla principal del sistema, &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:59.9341em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">dentro del cual se encuentran diversas opciones como: </span><span class="stl_47 stl_14 stl_48" style="word-spacing:0.0315em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:61.1408em;"><span class="stl_47 stl_14 stl_19">3) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:63.0462em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:63.0462em;"><span class="stl_17 stl_14 stl_49">Tributación. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">7</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_13.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_13.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:5.9342em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:7.1775em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:8.4209em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:9.6643em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:10.9077em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:12.151em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:13.3944em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:14.6378em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:5.9342em;"><span class="stl_17 stl_14 stl_30">Fiscalización. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:7.1775em;"><span class="stl_17 stl_14 stl_15">Papeletas. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:8.4209em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Procesos Contenciosos y no Contenciosos &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:9.6643em;"><span class="stl_17 stl_14 stl_15">Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:10.9077em;z-index:151;"><span class="stl_17 stl_14 stl_30" style="word-spacing:-0.009em;">Administración de </span><span class="stl_17 stl_14 stl_50">T</span><span class="stl_17 stl_14 stl_15">a</span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">blas y Parámetros &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:12.151em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">Control y cobranza. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:13.3944em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Consultas y Reportes &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:14.6378em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0001em;">Cobranza Coactiva &nbsp;</span></div>
+					<div class="stl_01" style="left:19.2327em;top:52.0833em;"><span class="stl_46 stl_08 stl_51" style="word-spacing:0.0046em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:8.5875em;top:57.1377em;"><span class="stl_52 stl_14 stl_19" style="word-spacing:0.3882em;">2. FUNCIONALIDAD</span><span class="stl_52 stl_14 stl_19">&nbsp;</span><span class="stl_52 stl_14 stl_19" style="word-spacing:-0.0181em;">DEL SISTEMA &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:60.5776em;"><span class="stl_13 stl_14 stl_30">2.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:60.5776em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:-0.0184em;">Apertura/Cierre de Agencia &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">8</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_15.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_15.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:5.9342em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:5.9342em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.3107em;">En la pantalla Apertura y Cierre de Agencia aperturamos la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.1463em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:-0.0109em;">agencia seleccionando la opción “Aperturar Agencia”. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.3435em;top:43.6183em;"><span class="stl_46 stl_08 stl_53" style="word-spacing:0.0038em;">Fig. 4: Apertura y Cierre de Agencia &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:55.984em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:55.984em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">Muestra el siguiente mensaje de confirmación: &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_19">9</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_18.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_18.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8159em;top:17.4609em;"><span class="stl_46 stl_08 stl_54" style="word-spacing:0.0005em;">Fig. 5: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.3331em;"><span class="stl_29 stl_08 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.376em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.5164em;">Para cerrar una agencia seleccionamos la opción “Cerrar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.6329em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.195em;">Agencia”. Si tenemos una Caja abierta, previamente debemos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.8451em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">cerrar ésta</span><span class="stl_55 stl_14 stl_56" style="word-spacing:0.0184em;">. (Ver Fig 6) &nbsp;</span></div>
+					<div class="stl_01" style="left:19.3435em;top:57.1674em;"><span class="stl_46 stl_08 stl_53" style="word-spacing:0.0038em;">Fig. 6: Apertura y Cierre de Agencia &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:61.0525em;"><span class="stl_13 stl_14 stl_30">2.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:61.0525em;"><span class="stl_13 stl_14 stl_30" style="word-spacing:0.0001em;">Apertura/Cierre Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_20.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_20.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:5.9211em;"><span class="stl_29 stl_08 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:5.9641em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2251em;">En la pantalla Apertura y Cierre de Caja aperturamos la caja &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.221em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2144em;">seleccionando la opción “Aperturar Caja”. Para aperturar Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.4331em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:-0.0136em;">previamente debemos aperturar una Agencia. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.9042em;top:48.4125em;"><span class="stl_46 stl_08 stl_57" style="word-spacing:0.0033em;">Fig. 7: Apertura y Cierre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:52.2976em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.2976em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">Muestra el siguiente mensaje de confirmación: &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_23.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_23.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8159em;top:19.2734em;"><span class="stl_46 stl_08 stl_54" style="word-spacing:0.0005em;">Fig. 8: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:23.1586em;"><span class="stl_58 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.1586em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.5967em;">Para cerrar la caja seleccionar la opción “Cerrar Caja”, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.3707em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">previamente debemos hacer el </span><span class="stl_59 stl_14 stl_15" style="word-spacing:0.0003em;">Cuadre de Caja. </span><span class="stl_60 stl_14 stl_61" style="word-spacing:0.0231em;">(Ver. Fig. 9) &nbsp;</span></div>
+					<div class="stl_01" style="left:19.9042em;top:60.673em;"><span class="stl_46 stl_08 stl_57" style="word-spacing:0.0033em;">Fig. 9: Apertura y Cierre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_25.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_25.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:5.9341em;"><span class="stl_13 stl_14 stl_30">2.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:5.9341em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:9.2665em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:9.2665em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0682em;">En la pantalla </span><span class="stl_58 stl_14 stl_30" style="word-spacing:0.041em;">Detalle de cuadre de caja </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">se muestra el detalle de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:10.4787em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0003em;">caja. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 10) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:12.9031em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:14.1153em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:15.3275em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:16.5396em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:17.7518em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:18.964em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:20.1762em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:21.3884em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:12.9031em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Forma de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:14.1153em;"><span class="stl_17 stl_14 stl_15">Moneda &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:15.3275em;"><span class="stl_17 stl_14 stl_63" style="word-spacing:0.0084em;">Tipo de cambio &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:16.5396em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Monto moneda &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:17.7518em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">Monto total &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:18.964em;"><span class="stl_17 stl_14 stl_15">Monto &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:20.1762em;"><span class="stl_17 stl_14 stl_30">Diferencia &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:21.3884em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0em;">Descripción de diferencia &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2798em;top:40.6729em;"><span class="stl_46 stl_08 stl_64" style="word-spacing:0.0016em;">Fig. 10: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:44.558em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:48.1945em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.558em;"><span class="stl_17 stl_14 stl_18" style="word-spacing:0.4094em;">En </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.3411em;">Monto </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.3411em;">ingresar el monto total recaudado para hacer el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.7701em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">cuadre de caja. Seleccionar la opción “Cuadre de Caja”. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.1945em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0126em;">Si el monto ingresado es menor al monto total, en descripción de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.4067em;"><span class="stl_17 stl_14 stl_65" style="word-spacing:0.013em;">diferencia aparecerá el mensaje FALTANTE. </span><span class="stl_44 stl_14 stl_66" style="word-spacing:0.041em;">(Ver. Fig. 11) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_29.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_29.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2798em;top:21.9163em;"><span class="stl_46 stl_08 stl_64" style="word-spacing:0.0016em;">Fig. 11: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:25.8013em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.8013em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2388em;">Ingresar el motivo de cuadre de caja y seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:27.0136em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0003em;">“Grabar”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 12) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2798em;top:44.9609em;"><span class="stl_46 stl_08 stl_64" style="word-spacing:0.0016em;">Fig. 12: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:48.846em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:16.8375em;top:48.846em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Muestra el mensaje de confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:19.6258em;top:58.4183em;"><span class="stl_46 stl_08 stl_54" style="word-spacing:0.0005em;">Fig. 13: Mensaje de Confirmación &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_32.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_32.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:6.085em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:5.9341em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4384em;">Para visualizar el detalle de operaciones seleccionamos la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.1464em;"><span class="stl_17 stl_14 stl_39" style="word-spacing:0.0047em;">opción “Ver lista de operaciones” </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 14) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2798em;top:25.0475em;"><span class="stl_46 stl_08 stl_64" style="word-spacing:0.0016em;">Fig. 14: Cuadre de Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:26.9633em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.8124em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2728em;">En la siguiente pantalla de </span><span class="stl_58 stl_14 stl_30" style="word-spacing:0.2501em;">Lista de Operaciones </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2045em;">en la parte &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:28.0245em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.5359em;">superior ingresamos el rango de fechas y seleccionamos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.2367em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.5077em;">“Buscar”. En la parte inferior de la pantalla tenemos los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.4489em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1517em;">resultados de búsqueda con el detalle de cada operación. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.6556em;"><span class="stl_44 stl_14 stl_19">Fig. 15) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:33.6447em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.6447em;"><span class="stl_17 stl_14 stl_64" style="word-spacing:0.1437em;">Visualizamos el detalle del recibo de pago de cada una de las &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.4971em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">operaciones seleccionando el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:32.5986em;top:35.4971em;"><span class="stl_17 stl_14 stl_19">.</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_34.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_34.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.3967em;top:36.4607em;"><span class="stl_46 stl_08 stl_20" style="word-spacing:0.0043em;">Fig. 15: Lista de Operaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:41.0743em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.9234em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2615em;">Para extornar un recibo seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.1356em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">pueden extornar recibos de la fecha actual. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 16) &nbsp;</span></div>
+					<div class="stl_01" style="left:38.7071em;top:40.9234em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2047em;">, sólo se &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:44.3396em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.3396em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4871em;">Muestra la siguiente pantalla donde ingresamos los datos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.5518em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1025em;">requeridos. Seleccionamos la opción SI para extornar el recibo. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.7586em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 17) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:49.8013em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0004em;">Nota. </span><span class="stl_17 stl_14 stl_57" style="word-spacing:0.0028em;">La extornación sólo puede ser realizada por un supervisor. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_37.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_37.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2172em;top:30.8198em;"><span class="stl_46 stl_08 stl_68" style="word-spacing:0.0025em;">Fig. 16: Extornar recibo &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2172em;top:54.062em;"><span class="stl_46 stl_08 stl_68" style="word-spacing:0.0025em;">Fig. 17: Extornar recibo &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_39.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_39.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:5.9341em;"><span class="stl_13 stl_14 stl_30">2.4. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:5.9341em;"><span class="stl_13 stl_14 stl_15">Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.5999em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.4953em;">2.4.1. Búsqueda</span><span class="stl_13 stl_14 stl_19" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">del Contribuyente o Papeleta &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:11.9716em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:11.8207em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1842em;">En la parte superior del formulario se visualizan los criterios de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:13.0328em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.3274em;">búsqueda y en la parte inferior el resultado de la búsqueda, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:14.245em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">contribuyentes registrados con deudas en el Sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:16.4489em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:16.4489em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.7307em;">Para realizar la búsqueda del contribuyente con deuda, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:17.6611em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2577em;">seleccionar e ingresar el criterio de búsqueda y seleccionar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:18.8734em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">opción </span><span class="stl_13 stl_14 stl_15">“Buscar”</span><span class="stl_17 stl_14 stl_19" style="word-spacing:-0.0004em;">. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 18) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.0092em;top:38.1757em;"><span class="stl_46 stl_08 stl_69" style="word-spacing:0.006em;">Fig. 18: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:42.0608em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:42.0608em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4168em;">Si la búsqueda obtuvo resultados se muestra el detalle del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:43.2729em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">contribuyente con deuda. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 19) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:45.3184em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:46.5306em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:47.7429em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:48.955em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:50.1672em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:51.3794em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:45.3184em;"><span class="stl_17 stl_14 stl_70" style="word-spacing:0.0102em;">Código Deudor. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:46.5306em;"><span class="stl_17 stl_14 stl_71">Deudor. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:47.7429em;"><span class="stl_17 stl_14 stl_72" style="word-spacing:0.0038em;">Tipo Documento Identidad. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:48.955em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Nro. Documento Identidad. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:50.1672em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">N° de Papeleta. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:51.3794em;"><span class="stl_17 stl_14 stl_73" style="word-spacing:0.0086em;">Placa de Vehículo. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_42.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_42.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.0092em;top:25.9513em;"><span class="stl_46 stl_08 stl_69" style="word-spacing:0.006em;">Fig. 19: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:11.5875em;top:30.1697em;"><span class="stl_13 stl_14 stl_74" style="word-spacing:0.4973em;">2.4.2. Visualización</span><span class="stl_13 stl_14 stl_19" style="word-spacing:0.0008em;">&nbsp;</span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0003em;">de Deudas &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:33.5093em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:33.5093em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.3412em;">Seleccionar el </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.3275em;">código o nombre del deudor </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2728em;">para visualizar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:34.7216em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0077em;">deuda del contribuyente de acuerdo a los conceptos que presenta. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.9283em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 20) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.0092em;top:54.9532em;"><span class="stl_46 stl_08 stl_69" style="word-spacing:0.006em;">Fig. 20: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:58.9892em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:58.8383em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0069em;">Muestra la siguiente pantalla, en la parte superior del formulario se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:60.0505em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1535em;">visualiza los conceptos de deuda que presenta el contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:61.2572em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 21) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_45.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_45.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:5.9341em;"><span class="stl_59 stl_14 stl_15" style="word-spacing:0.2049em;">Nota: </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1463em;">Si el contribuyente tuviese más conceptos, se visualizaría &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:7.1464em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">en este formulario. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.3712em;top:29.532em;"><span class="stl_46 stl_08 stl_41" style="word-spacing:0.0062em;">Fig. 21: Ubicar Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:34.0572em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:34.0572em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1367em;">Seleccionar el icono &nbsp;</span></div>
+					<div class="stl_01" style="left:26.0446em;top:34.0572em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0955em;">para realizar la búsqueda específica de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.2696em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4263em;">las deudas asociadas al contribuyente con respecto al año, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:36.4817em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">concepto cuota, dirección, uso y placa. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:39.057em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:38.9061em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0153em;">El resultado mostrará los conceptos asociados a la búsqueda. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:40.1128em;"><span class="stl_44 stl_14 stl_19">Fig. 22) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:41.9434em;"><span class="stl_59 stl_14 stl_15" style="word-spacing:0.0004em;">Nota: </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0em;">En la parte inferior de la grilla superior se visualiza la suma &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:43.1556em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">de los montos correspondiente a cada columna, además se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:44.3677em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">visualiza el total de la deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_48.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_48.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.0327em;top:24.2913em;"><span class="stl_46 stl_08 stl_57" style="word-spacing:0.0035em;">Fig. 22: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:28.1763em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:28.1763em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.432em;">Seleccionados los conceptos que el contribuyente cancelará, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:29.3886em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">seleccionar la opción </span><span class="stl_13 stl_14 stl_15">“Agregar”</span><span class="stl_17 stl_14 stl_19" style="word-spacing:-0.0004em;">. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 23) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.0327em;top:51.1285em;"><span class="stl_46 stl_08 stl_57" style="word-spacing:0.0035em;">Fig. 23: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:53.0443em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:52.8934em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0125em;">Por defecto en la sección “Listado de deudas a cobrar” se muestra &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:54.1055em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2426em;">la deuda del contribuyente respecto al año, concepto y cuotas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:55.3178em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">seleccionadas anteriormente. </span><span class="stl_44 stl_14 stl_75" style="word-spacing:0.0221em;">(Ver. Fig.24) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:58.355em;"><span class="stl_59 stl_14 stl_15" style="word-spacing:0.2731em;">Nota: </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.266em;">En la parte inferior se visualiza la suma de los montos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:59.5673em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1062em;">correspondiente a cada columna, además se visualiza el total de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:60.7793em;"><span class="stl_17 stl_14 stl_70" style="word-spacing:0.0101em;">la deuda a cobrar. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_51.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_51.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:19.564em;top:26.4788em;"><span class="stl_46 stl_08 stl_57" style="word-spacing:0.0035em;">Fig. 24: Deudas del Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:30.3638em;"><span class="stl_17 stl_14 stl_54">(</span><span class="stl_76 stl_14 stl_30">*</span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1366em;">) Repetir los mismos pasos para seguir agregando deudas por &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:31.5761em;"><span class="stl_17 stl_14 stl_77">cobrar. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:34.0741em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:13.8375em;top:37.4904em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:34.0741em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0586em;">Para eliminar la deuda agregada, seleccionar el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.2811em;"><span class="stl_44 stl_14 stl_19">24) &nbsp;</span></div>
+					<div class="stl_01" style="left:39.4928em;top:34.225em;"><span class="stl_44 stl_14 stl_48" style="word-spacing:0.0315em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:37.4904em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2047em;">Seleccionar la opción </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.1366em;">“Cancelar” </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1365em;">para eliminar el listado de las &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:38.7025em;"><span class="stl_17 stl_14 stl_70" style="word-spacing:0.0102em;">deudas a cobrar. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:41.2779em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:41.127em;"><span class="stl_17 stl_14 stl_22" style="word-spacing:0.0252em;">Seleccionar la opción Cobrar, para realizar la cancelación de pago &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:42.3392em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">de la deuda. Se muestra la pantalla de Caja. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 25) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:45.535em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.535em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2274em;">Por defecto se muestra seleccionado la opción “Efectivo”, si el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:46.7471em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.041em;">contribuyente va a cancelar con otra forma de pago seleccionar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:47.9594em;"><span class="stl_17 stl_14 stl_49" style="word-spacing:0.0069em;">opción “Varias formas de pago”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 25) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_54.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_54.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:26.8538em;"><span class="stl_46 stl_08 stl_19">Fig. 25: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:30.7388em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:30.7388em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1195em;">Al seleccionar la opción </span><span class="stl_13 stl_14 stl_36" style="word-spacing:0.0749em;">“Varias formas de pago”</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0684em;">, muestra esta &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:31.9511em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0em;">pantalla </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 26) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:59.9594em;"><span class="stl_46 stl_08 stl_19">Fig. 26: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">23 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_57.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_57.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:6.085em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:5.9341em;z-index:104;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0684em;">Si se selecciona en la opción Forma de pago: </span><span class="stl_17 stl_14 stl_50">T</span><span class="stl_17 stl_14 stl_15">a</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0em;">rjeta de crédito o &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:7.1464em;z-index:121;"><span class="stl_17 stl_14 stl_50">T</span><span class="stl_17 stl_14 stl_15">a</span><span class="stl_17 stl_14 stl_68" style="word-spacing:0.0453em;">rjeta de débito, se habilitan los campos Tipo de tarjeta, Banco y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.3584em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2144em;">Número tarjeta, caso contrario se muestran deshabilitados. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.5652em;"><span class="stl_44 stl_14 stl_19">Fig. 27) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:30.3056em;"><span class="stl_46 stl_08 stl_19">Fig. 27: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:34.1908em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:34.1908em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0498em;">Si se selecciona en la opción Forma de pago: Cheque, se habilita &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.403em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">los campos Banco y Número cheque. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 28) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:61.8357em;"><span class="stl_46 stl_08 stl_19">Fig. 28: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_60.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_60.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:8.2051em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0542em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1434em;">Si se selecciona en la opción Forma de pago: Bono Descuento, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.2666em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.056em;">por defecto se muestra un monto en el campo Monto (soles). (</span><span class="stl_44 stl_14 stl_78">Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:10.4733em;"><span class="stl_44 stl_14 stl_19">Fig. 29) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:30.2219em;"><span class="stl_46 stl_08 stl_19">Fig. 29: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:34.107em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:34.107em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1103em;">Si el tipo de cambio ha sido definido para el día, se habilitan los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.3192em;"><span class="stl_17 stl_14 stl_32" style="word-spacing:0.0047em;">campos Tipo de cambio y Monto (Soles) sin opción a modificar. &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:61.3948em;"><span class="stl_46 stl_08 stl_19">Fig. 30: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">25 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_62.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_62.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:6.085em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:5.9341em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0229em;">Ingresar los datos del pago y seleccionar la opción </span><span class="stl_13 stl_14 stl_15">“Agregar”</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">, los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:7.1464em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">datos ingresados se muestran en la grilla. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 31) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:9.3503em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.3503em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">En la parte inferior de la grilla se muestran los siguientes campos: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:11.7748em;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.3314em;">Deuda: Monto total de las deudas seleccionadas a &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:12.9869em;"><span class="stl_17 stl_14 stl_81">cancelar. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:14.1991em;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Ingresado: Monto con el que se cancela la deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:15.4112em;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_17 stl_14 stl_74" style="word-spacing:0.0024em;">Vuelto: Monto por retribuir al contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:17.8357em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:17.8357em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.091em;">En Referencia ingresamos obligatoriamente alguna referencia del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:19.0479em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">contribuyente como su número de DNI o nombre. &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:40.9752em;"><span class="stl_46 stl_08 stl_19">Fig. 31: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:44.8604em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:44.8604em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0513em;">Al seleccionar la opción </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0003em;">“Cobrar deuda”</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">, se visualiza el recibo de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:46.0725em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0126em;">pago con el detalle de la deuda que pagó el contribuyente. </span><span class="stl_44 stl_14 stl_48" style="word-spacing:0.0315em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:47.2791em;"><span class="stl_44 stl_14 stl_19">32) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_64.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_64.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2489em;top:40.7288em;"><span class="stl_46 stl_08 stl_41" style="word-spacing:0.0063em;">Fig. 32: Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:44.6138em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:13.8375em;top:48.2504em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:44.6138em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.682em;">Además retorna al formulario </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.6366em;">Deuda del Contribuyente </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.6366em;">y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.8261em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0001em;">automáticamente se eliminan las cuotas ya pagadas. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:48.2504em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1229em;">Si el contribuyente no pagó el total de las cuotas seleccionadas, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:49.4626em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0683em;">en el formulario </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0684em;">Deuda del Contribuyente </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0229em;">se mostrará el concepto &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:50.6749em;"><span class="stl_17 stl_14 stl_42" style="word-spacing:0.0063em;">de la deuda con el saldo a pagar. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:53.0992em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:53.0992em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0607em;">Para imprimir el recibo de pago seleccionar la opción </span><span class="stl_13 stl_14 stl_15">“Imprimir”</span><span class="stl_17 stl_14 stl_15">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:54.306em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 32) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:57.3487em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">Deudas generadas por Papeletas. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:59.9139em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:59.7631em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1171em;">Para cancelar sólo deudas generadas por papeletas, seleccionar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:60.9753em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.4095em;">el </span><span class="stl_58 stl_14 stl_30" style="word-spacing:0.3751em;">número de la papeleta o la placa del vehículo</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.3412em;">, ubicar al &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:62.1875em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Contribuyente o Papeleta con Deuda por Cobrar </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 33) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">27 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_67.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_67.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.7794em;top:21.2896em;"><span class="stl_46 stl_08 stl_32" style="word-spacing:0.0054em;">Fig. 33: Ubicar al Contribuyente o Papeleta con deuda por cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:25.3257em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:25.1748em;z-index:122;"><span class="stl_17 stl_14 stl_50">T</span><span class="stl_17 stl_14 stl_15">a</span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.6333em;">mbién podemos seleccionar cada papeleta o todas las &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:26.3871em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">papeletas a cobrar y seleccionar la opción “Cobrar Papeletas”. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:27.5937em;"><span class="stl_44 stl_14 stl_19">Fig. 34) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5405em;top:45.9591em;"><span class="stl_46 stl_08 stl_69" style="word-spacing:0.006em;">Fig. 34: Ubicar al Contribuyente o Papeleta con Deuda para Cobrar &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:49.995em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:49.8441em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Muestra el formulario </span><span class="stl_58 stl_14 stl_15">Caja</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">, con el detalle de la deuda. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 35) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:51.0647em;"><span class="stl_82 stl_83 stl_19" style="word-spacing:0.6749em;">- </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Ingresar el monto y seleccionar la opción </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0003em;">“Cobrar deuda”</span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0003em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_69.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_69.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9434em;top:28.0748em;"><span class="stl_46 stl_08 stl_19">Fig. 35: Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:31.96em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:31.96em;"><span class="stl_17 stl_14 stl_20" style="word-spacing:0.2424em;">Si se selecciona la opción “Varias formas de pago”, seguir los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:33.1722em;"><span class="stl_17 stl_14 stl_21" style="word-spacing:0.0012em;">pasos del punto 2.3.2 Visualización de Deudas. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:35.7474em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.5966em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0684em;">Al seleccionar la opción </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0344em;">“Cobrar Deuda” </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">se visualiza el recibo de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:36.8086em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0435em;">pago con el detalle de la deuda que canceló el contribuyente. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:38.0154em;"><span class="stl_44 stl_14 stl_19">Fig. 36) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:40.7084em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:13.8375em;top:44.6083em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:40.7084em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1138em;">Para imprimir el recibo de pago, seleccionar la opción “Imprimir”. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:41.9152em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 36) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:44.6083em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0879em;">Además retorna al formulario principal de pago, automáticamente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.8204em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">la deuda generada por papeleta se elimina. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">29 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_71.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_71.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2489em;top:41.9788em;"><span class="stl_46 stl_08 stl_41" style="word-spacing:0.0063em;">Fig. 36: Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:10.0875em;top:45.864em;"><span class="stl_13 stl_14 stl_30">2.5. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.0875em;top:45.864em;"><span class="stl_13 stl_14 stl_84" style="word-spacing:0.025em;">Pago Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:49.3472em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.1963em;"><span class="stl_17 stl_14 stl_22" style="word-spacing:0.0025em;">Seleccionar en la opción de Menú Caja/ Pago Tupa. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 37) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_74.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_74.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.8375em;top:24.4773em;"><span class="stl_46 stl_08 stl_85" style="word-spacing:0.0146em;">Fig. 37: Pago Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:26.3931em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.2422em;"><span class="stl_17 stl_14 stl_68" style="word-spacing:0.0019em;">Al seleccionar Pago Tupa, se muestra la siguiente pantalla: &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:29.6128em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.4952em;">2.5.1. Sección</span><span class="stl_13 stl_14 stl_19" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_13 stl_14 stl_86" style="word-spacing:0.0375em;">1: Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:31.8334em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:31.8334em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">Seleccionar el tipo de tasa y la opción </span><span class="stl_13 stl_14 stl_87" style="word-spacing:0.0127em;">“Agregar Tasa”</span><span class="stl_17 stl_14 stl_19" style="word-spacing:-0.0004em;">. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 38) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.8538em;top:57.011em;"><span class="stl_46 stl_08 stl_88" style="word-spacing:0.0128em;">Fig. 38: Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_79.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_79.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:6.0848em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:5.934em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2914em;">En la grilla se visualizan los tipos de tasa agregados con su &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:7.1465em;"><span class="stl_17 stl_14 stl_20" style="word-spacing:0.0036em;">respectivo valor. Ingresamos la cantidad. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 39) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:9.5012em;"><span class="stl_55 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.3503em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2274em;">Para eliminar el tipo de tasa agregado seleccionamos el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:22.8538em;top:23.9705em;"><span class="stl_46 stl_08 stl_88" style="word-spacing:0.0128em;">Fig. 39: Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:26.8781em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:26.7273em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1441em;">Al agregarse la tasa, automáticamente en la sección “Pagos” se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:27.9395em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">visualiza el monto de la deuda. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 40) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:29.9851em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.1368em;">Nota. </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1365em;">Seleccionamos la casilla “Permanecer” para que los datos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:31.1973em;"><span class="stl_17 stl_14 stl_23" style="word-spacing:0.0703em;">de la Tupa permanezcan luego de generar un recibo de pago. Es &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:32.4094em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0435em;">decir para un posterior uso como generar otro recibo de pago con &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:33.6215em;"><span class="stl_17 stl_14 stl_72" style="word-spacing:0.0003em;">los mismos datos de dicha Tupa. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:36.0005em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.4952em;">2.5.2. Sección</span><span class="stl_13 stl_14 stl_19" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0004em;">2: Pagos &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:38.2211em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:38.2211em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1072em;">En la parte derecha de la sección </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0686em;">Pagos, </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0684em;">ingresar los nombres y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:39.8235em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">apellidos del contribuyente/persona o seleccionar el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:22.0159em;top:61.7262em;"><span class="stl_46 stl_08 stl_85" style="word-spacing:0.0146em;">Fig. 40: Pago Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_83.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_83.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:8.0544em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0544em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2436em;">Muestra la siguiente pantalla donde buscamos al contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.2666em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">ingresando uno de los criterios. Seleccionar “Buscar”. </span><span class="stl_44 stl_14 stl_89" style="word-spacing:0.011em;">(Ver Figura 41) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:11.6908em;"><span class="stl_13 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:11.6908em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.6138em;">En los resultados de búsqueda elegimos al contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:13.4182em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">seleccionando el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:26.1569em;top:13.4182em;"><span class="stl_17 stl_14 stl_19" style="word-spacing:-0.0004em;">. </span><span class="stl_44 stl_14 stl_89" style="word-spacing:0.011em;">(Ver Figura 41) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.259em;top:28.1959em;"><span class="stl_46 stl_08 stl_72" style="word-spacing:0.0044em;">Fig. 41: Buscar Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:32.0811em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:13.8375em;top:35.7175em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:32.0811em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2437em;">Los datos del contribuyente aparecerán automáticamente en la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:33.2932em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">sección “Pagos” </span><span class="stl_44 stl_14 stl_48" style="word-spacing:0.0315em;">(Ver. Fig. </span><span class="stl_55 stl_14 stl_19">43</span><span class="stl_44 stl_14 stl_19">) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.7175em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0684em;">Ingresar el monto a cancelar y </span><span class="stl_13 stl_14 stl_15">s</span><span class="stl_17 stl_14 stl_15" style="word-spacing:-0.0098em;">eleccionar el tipo de moneda. </span><span class="stl_44 stl_14 stl_67">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:36.9243em;"><span class="stl_44 stl_14 stl_19">Fig. </span><span class="stl_55 stl_14 stl_19">43</span><span class="stl_44 stl_14 stl_19">) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:40.3459em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:13.8375em;top:45.1947em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:40.3459em;"><span class="stl_17 stl_14 stl_23" style="word-spacing:0.0578em;">Si en Tipo de Moneda se selecciona una opción diferente a Soles &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:41.558em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1422em;">y el tipo de cambio no ha sido definido se mostrará el siguiente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:42.7702em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0004em;">mensaje. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 42) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.1947em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1103em;">Si el tipo de cambio ha sido definido para el día, se habilitan los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:46.4069em;"><span class="stl_17 stl_14 stl_32" style="word-spacing:0.0047em;">campos Tipo de cambio y Monto (Soles) sin opción a modificar. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8372em;top:58.0663em;"><span class="stl_46 stl_08 stl_90" style="word-spacing:0.002em;">Fig. 42: Mensaje de Advertencia &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">33 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_85.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_85.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:8.2053em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0544em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0435em;">En la parte inferior de la grilla se muestran los siguientes campos</span><span class="stl_44 stl_14 stl_15" style="word-spacing:0.0531em;">: &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.2612em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 43) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.4em;top:10.2582em;z-index:144;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.4777em;">Deuda: </span><span class="stl_17 stl_14 stl_50">T</span><span class="stl_17 stl_14 stl_15">o</span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4502em;">tal de las deudas seleccionadas a &nbsp;</span></div>
+					<div class="stl_01" style="left:21.9em;top:11.4704em;"><span class="stl_17 stl_14 stl_81">cancelar. &nbsp;</span></div>
+					<div class="stl_01" style="left:20.4em;top:12.6827em;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.4776em;">Ingresado: </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.4661em;">Monto con el que se cancela la &nbsp;</span></div>
+					<div class="stl_01" style="left:21.9em;top:13.8949em;"><span class="stl_17 stl_14 stl_15">deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:20.4em;top:15.1071em;"><span class="stl_79 stl_80 stl_19" style="word-spacing:0.4164em;">✔ </span><span class="stl_13 stl_14 stl_91" style="word-spacing:0.0127em;">Vuelto: </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Monto por retribuir al contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:21.5411em;top:37.8469em;"><span class="stl_46 stl_08 stl_65" style="word-spacing:0.0134em;">Fig. 43: Pago de Tupa &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:41.7318em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.1368em;">Nota. </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1365em;">Seleccionamos la casilla “Permanecer” para que los datos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:42.9441em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0428em;">de Pagos (datos del contribuyente o persona) permanezcan luego &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:44.1565em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.2357em;">de generar un recibo de pago. Es decir para un posterior uso &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.3685em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0559em;">como generar otro recibo de pago con los mismos datos de dicho &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:46.5808em;"><span class="stl_17 stl_14 stl_15">Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:48.7771em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:48.6262em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2559em;">Al seleccionar la opción </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.2048em;">“Cobrar deuda” </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2047em;">muestra el recibo de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:49.8383em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0004em;">pago. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 44) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8375em;top:52.0424em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:52.0424em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0305em;">Para imprimir el recibo de pago, seleccionar la opción </span><span class="stl_13 stl_14 stl_15">“Imprimir”</span><span class="stl_17 stl_14 stl_15">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:53.2492em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 44) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">34 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_88.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_88.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.2522em;top:36.219em;"><span class="stl_46 stl_08 stl_41" style="word-spacing:0.0063em;">Fig. 44. Recibo de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:37.9841em;"><span class="stl_13 stl_14 stl_30">2.6. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:37.9841em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:41.3165em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:46.1652em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.3165em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1364em;">En la pantalla </span><span class="stl_58 stl_14 stl_30" style="word-spacing:0.1195em;">Generar reporte de partidas </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0684em;">ingresar el rango de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.5285em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1297em;">fechas en que se generará el reporte, donde se desplegará un &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.7406em;"><span class="stl_17 stl_14 stl_30">calendario. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.1652em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Seleccionamos la opción “Buscar”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 45) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">35 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_92.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_92.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:19.1888em;top:5.9179em;"><span class="stl_46 stl_08 stl_32" style="word-spacing:0.0055em;">Fig. 45: Generar Reporte de Partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:9.954em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:9.8031em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">Muestra la siguiente pantalla: </span><span class="stl_44 stl_14 stl_92" style="word-spacing:0.0138em;">(Ver Fig. 46) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:12.007em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:15.3375em;top:14.4317em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:15.3375em;top:16.8558em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:12.007em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4092em;">En la parte izquierda, visualizamos el </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.3752em;">Reporte de cajas &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:13.2194em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0001em;">aperturadas y cerradas </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">con sus respectivo detalle. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:14.4317em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0821em;">En el centro, visualizamos el </span><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0683em;">Reporte de recaudación </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0682em;">de las &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:15.6438em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">cajas y su respectivo monto. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:16.8558em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0956em;">En la parte de derecha, tenemos las opciones de generar los &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:18.0681em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">diferentes reportes. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.2563em;top:38.8456em;"><span class="stl_46 stl_08 stl_24" style="word-spacing:0.0036em;">Fig. 46: Generar reporte de partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:42.7179em;"><span class="stl_29 stl_08 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.7608em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.5797em;">Para generar el reporte de partidas en Microsoft Excel, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.4705em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1365em;">seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:40.4515em;top:44.4705em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0681em;">de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.6827em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:48.3326em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:53.5386em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.1817em;z-index:561;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.7331em;">Para generar el reporte de partidas en formato PD</span><span class="stl_17 stl_14 stl_50">F</span><span class="stl_17 stl_14 stl_50">, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.9714em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2728em;">seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:40.3265em;top:49.9714em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2045em;">de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.1836em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas</span><span class="stl_44 stl_14 stl_15" style="word-spacing:0.0002em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.3877em;"><span class="stl_17 stl_14 stl_23" style="word-spacing:0.1861em;">Para generar otros reportes de la Tupa escogemos de la lista &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.5998em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4347em;">desplegable un tipo de reporte y seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.8119em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1774em;">“Generar” de la pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.1365em;">Generar Reporte de Partidas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.0187em;"><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 46) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:59.1587em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.0079em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4547em;">Para generar el reporte de partidas que se muestran sin &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:60.2199em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0076em;">distribución (es decir aquellas que sólo muestra la descripción de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.432em;"><span class="stl_17 stl_14 stl_54">la &nbsp;</span></div>
+					<div class="stl_01" style="left:18.055em;top:61.432em;"><span class="stl_17 stl_14 stl_30">partida &nbsp;</span></div>
+					<div class="stl_01" style="left:22.2353em;top:61.432em;"><span class="stl_17 stl_14 stl_19">y</span></div>
+					<div class="stl_01" style="left:24.0728em;top:61.432em;"><span class="stl_17 stl_14 stl_15">el &nbsp;</span></div>
+					<div class="stl_01" style="left:26.1652em;top:61.432em;"><span class="stl_17 stl_14 stl_15">monto) &nbsp;</span></div>
+					<div class="stl_01" style="left:30.3957em;top:61.432em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:1.1592em;">seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">36 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_98.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_98.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:31.1545em;top:6.7616em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.7955em;">de la pantalla principal &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.974em;"><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:11.3208em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:11.17em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2814em;">Para generar el reporte de cuentas seleccionamos la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:22.342em;top:12.8972em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4773em;">de la pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.4775em;">Generar Reporte de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:14.1094em;"><span class="stl_58 stl_14 stl_30" style="word-spacing:0.3412em;">Partidas. </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2729em;">Seleccionamos la opción “Imprimir” para imprimir el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:15.3215em;"><span class="stl_17 stl_14 stl_30">reporte. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:17.6765em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:17.5256em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.2199em;">Para generar el reporte de papeletas soat en Microsoft Excel &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:19.4404em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4092em;">seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:40.2091em;top:19.4404em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.3409em;">de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.6526em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:22.8567em;"><span class="stl_58 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.8567em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.3487em;">Para generar el reporte de papeletas soat en formato PDF &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.6464em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.5456em;">seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:40.0841em;top:24.6464em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.4772em;">de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.8586em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">pantalla principal </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0002em;">Generar Reporte de Partidas. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:29.1164em;"><span class="stl_13 stl_14 stl_30">2.7. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:29.1164em;"><span class="stl_13 stl_14 stl_15" style="word-spacing:0.0003em;">Generar Reporte de Montos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.4486em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:36.0852em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:39.7219em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.4486em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.5968em;">Para generar el reporte de montos tenemos que haber &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.6609em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">aperturado la Caja previamente. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.0852em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0682em;">En la pantalla </span><span class="stl_58 stl_14 stl_93" style="word-spacing:0.0791em;">Ver montos </span><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0197em;">ingresar el rango de fechas en que se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:37.2972em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">generará el reporte, donde se desplegará un calendario. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.7219em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Seleccionamos la opción “Buscar”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 47) &nbsp;</span></div>
+					<div class="stl_01" style="left:19.2529em;top:58.3992em;"><span class="stl_46 stl_08 stl_69" style="word-spacing:0.0059em;">Fig. 47: Generar Reporte de Montos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">37 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_101.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_101.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:6.0848em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:5.934em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.128em;">Muestra la siguiente pantalla, donde visualizamos el detalle del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.1465em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1738em;">reporte como el nombre de usuario, el monto y el monto total &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.3586em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0004em;">recaudado. </span><span class="stl_44 stl_14 stl_92" style="word-spacing:0.0138em;">(Ver Fig. 48) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.6216em;top:29.3474em;"><span class="stl_46 stl_08 stl_32" style="word-spacing:0.0054em;">Fig. 48: Reporte de montos &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:33.2325em;"><span class="stl_13 stl_14 stl_30">2.8. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:33.2325em;"><span class="stl_13 stl_14 stl_94" style="word-spacing:0.0095em;">Ver Recibos de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:36.5648em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:40.2014em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.5648em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1136em;">En la pantalla </span><span class="stl_58 stl_14 stl_35" style="word-spacing:0.0746em;">Ver Recibos de pago </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0684em;">ingresar el rango de fechas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:37.7771em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.5002em;">en que se generará el reporte, donde se desplegará un &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.9893em;"><span class="stl_17 stl_14 stl_30">calendario. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.2014em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Seleccionamos la opción “Buscar”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 49) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.0993em;top:57.9166em;"><span class="stl_46 stl_08 stl_95" style="word-spacing:0.0059em;">Fig. 49: Recibos de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:59.8322em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.6814em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1876em;">Muestra la siguiente pantalla donde visualizamos el detalle de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:60.8938em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">los recibos de pago: </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 50) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:63.1277em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:63.1277em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:-0.0257em;">Número de Recibo. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_25 stl_26 stl_30">38 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2641em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_105.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_105.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:5.934em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:7.1465em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:8.3586em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:9.5707em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:10.7829em;"><span class="stl_17 stl_14 stl_19">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:5.934em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Fecha de Recibo. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:7.1465em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.0002em;">Monto Cobrado. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:8.3586em;"><span class="stl_17 stl_14 stl_96" style="word-spacing:0.0058em;">Tipo de Operación. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:9.5707em;"><span class="stl_17 stl_14 stl_30">Cajero. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:10.7829em;"><span class="stl_17 stl_14 stl_94" style="word-spacing:0.0094em;">Tipo de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:21.0993em;top:35.1062em;"><span class="stl_46 stl_08 stl_95" style="word-spacing:0.0059em;">Fig. 50: Recibos de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:36.8711em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.8711em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.1675em;">Para visualizar el detalle (recibo de pago) de cada una de los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.7859em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">registros seleccionar el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:29.5755em;top:38.7859em;"><span class="stl_17 stl_14 stl_19" style="word-spacing:-0.0004em;">. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 50) &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:42.0437em;"><span class="stl_13 stl_14 stl_30">2.9. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:42.0437em;"><span class="stl_13 stl_14 stl_15">Extorno &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:45.376em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.8002em;"><span class="stl_17 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.376em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0682em;">En la pantalla </span><span class="stl_58 stl_14 stl_15" style="word-spacing:0.0684em;">Datos del Recibo Extorno </span><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0173em;">ingresar el N° de recibo &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.5879em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0001em;">o código del administrativo. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.8002em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.0002em;">Seleccionamos la opción “Buscar”. </span><span class="stl_44 stl_14 stl_62" style="word-spacing:0.0245em;">(Ver. Fig. 51) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">39 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_107.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_107.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.1079em;top:5.9179em;"><span class="stl_46 stl_08 stl_74" style="word-spacing:0.0029em;">Fig. 51: Recibos Extorno &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:14.1942em;"><span class="stl_44 stl_14 stl_19">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:14.0433em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.128em;">Muestra la siguiente pantalla, donde visualizamos el detalle del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:15.2556em;"><span class="stl_17 stl_14 stl_30" style="word-spacing:0.2426em;">reporte como el recibo, código del administrativo, tipo, N° de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:16.4681em;"><span class="stl_17 stl_14 stl_15" style="word-spacing:0.1536em;">documento, nombre, fecha de operación y monto cobrado. </span><span class="stl_44 stl_14 stl_97">(Ver &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:17.6746em;"><span class="stl_44 stl_14 stl_19">Fig. 52) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.1079em;top:34.7984em;"><span class="stl_46 stl_08 stl_74" style="word-spacing:0.0029em;">Fig. 52: Recibos Extorno &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">40 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_108.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_108.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_11 stl_08 stl_12" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_25 stl_26 stl_30">41 &nbsp;</span></div>
+					<div class="stl_01" style="left:28.7178em;top:66.2642em;"><span class="stl_27 stl_08 stl_28" style="word-spacing:0.008em;">MANUAL DE USUARIO - MÓDULO CAJA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

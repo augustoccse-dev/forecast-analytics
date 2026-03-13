@@ -1,0 +1,208 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.ArrayList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.LinkedList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Map;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletRequest;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.stereotype.Controller;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.ui.Model;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.ResponseBody;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.servlet.ModelAndView;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.Constante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ListaPrecioBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroLeadsBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ServicioBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ErrorLead;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Lead;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.LeadSeguimiento;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ListaPrecio;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Servicio;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Value;
+
+<span style='color:#3F5FBF'>/**
+ * @author imssbora
+ */</span>
+@Controller
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> RegistroLeadsController <span style='font-weight:bold;color:#D3171B'>{</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/lista-leads"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String mostrarListaLeads(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-leads-tabla"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/asignar-ejecutivo-all"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView asignarEjecutivoLeadsAll(Integer idEjecutivo,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUser=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   
+	   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+	   
+	   List&lt;Lead&gt; listaLeads=(List&lt;Lead&gt;)request.getSession().getAttribute(<span style='color:#2A00FF'>"listaLeads"</span>);
+	   bo.asignarEjecutivo(idEjecutivo,listaLeads);
+	   
+	   <span style='color:#3F7F5F'>//--Recuperalo desde la session
+</span>	   Integer idAdsetName=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idAdsetName"</span>);
+	   String fechaAdsIni=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsIni"</span>);
+	   String fechaAdsFin=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsFin"</span>);
+	   Integer idArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idArea"</span>);
+	   Integer idSubArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idSubArea"</span>);
+	   
+	   List&lt;Lead&gt; listaLeadsUpdate = getListLeads(idAdsetName,fechaAdsIni,fechaAdsFin,idArea,idSubArea,pUser);
+	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"registro-leads-tabla"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"listaLeads"</span>,listaLeadsUpdate);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/asignar-ejecutivo-single"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView asignarEjecutivoLeadsSingle(Integer idEjecutivo,Integer idLead,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUser=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   
+	   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+	   bo.reAsignarEjecutivo(idEjecutivo, idLead);
+	   
+	   <span style='color:#3F7F5F'>//--Recuperalo desde la session
+</span>	   Integer idAdsetName=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idAdsetName"</span>);
+	   String fechaAdsIni=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsIni"</span>);
+	   String fechaAdsFin=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsFin"</span>);
+	   Integer idArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idArea"</span>);
+	   Integer idSubArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idSubArea"</span>);
+	   
+	   List&lt;Lead&gt; listaLeadsUpdate = getListLeads(idAdsetName,fechaAdsIni,fechaAdsFin,idArea,idSubArea,pUser);
+	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"registro-leads-tabla"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"listaLeads"</span>,listaLeadsUpdate);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/buscar-leads"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView buscarListaLeads(Integer idAdsetName,String fechaAdsIni,String fechaAdsFin,Integer idArea,Integer idSubArea,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUser=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   
+	   List&lt;Lead&gt; listaLeads = getListLeads(idAdsetName,fechaAdsIni,fechaAdsFin,idArea,idSubArea,pUser);
+	   
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"idAdsetName"</span>, idAdsetName);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"fechaAdsIni"</span>, fechaAdsIni);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"fechaAdsFin"</span>, fechaAdsFin);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"idArea"</span>, idArea);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"idSubArea"</span>, idSubArea);
+	   <span style='color:#3F7F5F'>//--
+</span>	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"registro-leads-tabla"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"listaLeads"</span>,listaLeads);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/buscar-leads-seguimiento"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView buscarListaLeadsSeguimiento(Integer idLead,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUser=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   
+	   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+	   List&lt;LeadSeguimiento&gt; listaLeadSeguimiento=bo.listLeadsSeguimientoByIdLead(idLead);
+	   	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"registro-leads-tabla-seguimiento"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"listaLeadsSeguimiento"</span>,listaLeadSeguimiento);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/guardar-seguimiento"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView guardarSeguimiento(Integer idEjecutivo,Integer idLead,Integer idCotizado,String fechaContacto,Integer idCanal,
+			Integer idReserva,Integer idMotivo,String paxFinal,String revenue,String servicioFinal,
+			Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUser=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   
+	   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+	   Integer result=bo.guardarSeguimiento(idEjecutivo,idLead,idCotizado,fechaContacto,idCanal,
+				idReserva,idMotivo,paxFinal,revenue,servicioFinal,pUser);
+	   
+	   <span style='color:#3F7F5F'>//--Recuperalo desde la session
+</span>	   Integer idAdsetName=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idAdsetName"</span>);
+	   String fechaAdsIni=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsIni"</span>);
+	   String fechaAdsFin=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"fechaAdsFin"</span>);
+	   Integer idArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idArea"</span>);
+	   Integer idSubArea=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idSubArea"</span>);
+	   
+	   List&lt;Lead&gt; listaLeadsUpdate = getListLeads(idAdsetName,fechaAdsIni,fechaAdsFin,idArea,idSubArea,pUser);
+	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"registro-leads-tabla"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"listaLeads"</span>,listaLeadsUpdate);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   
+   <span style='font-weight:bold;color:#7B0052;'>public</span>  List&lt;Lead&gt; getListLeads(Integer idAdsetName,String fechaAdsIni,String fechaAdsFin,Integer idArea,Integer idSubArea,Usuario pUser)<span style='font-weight:bold;color:#D3171B'>{</span>
+	   List&lt;Lead&gt; listaLeads = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;Lead&gt;();
+	   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+	   
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(idAdsetName!=<span style='font-weight:bold;color:#7B0052;'>null</span> && idAdsetName&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   listaLeads=bo.listLeadsByIdAdSetName(idAdsetName, pUser);		   
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(fechaAdsIni!=null&&fechaAdsIni.trim().length()&gt;0&&
+			   fechaAdsFin!=null&&fechaAdsFin.trim().length()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   listaLeads=bo.listLeadsByFechaAdSet(fechaAdsIni,fechaAdsFin, pUser);
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(idArea!=<span style='font-weight:bold;color:#7B0052;'>null</span> && idArea&gt;0&&
+			   idSubArea!=<span style='font-weight:bold;color:#7B0052;'>null</span> && idSubArea&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   listaLeads=bo.listLeadsByIdArea(idArea,idSubArea, pUser);
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> listaLeads;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   <span style='color:#3F5FBF'>/**
+    * Registro leads
+    * @param model
+    * @param request
+    * @return
+    */</span>
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-leads"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  registrLeads(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		   
+		   
+		   RegistroLeadsBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroLeadsBo();
+		   List&lt;Value&gt; listaAdSetName=bo.listAdSetName();
+		   List&lt;Value&gt; listaArea=bo.listArea();
+		   List&lt;Value&gt; listaSubArea=bo.listSubArea();
+		   List&lt;Value&gt; listaEjecutivo=bo.listEjecutivo();
+		   
+		   String fechaHoy=bo.getDate();
+		   
+		   model.addAttribute(<span style='color:#2A00FF'>"listaAdSetName"</span>, listaAdSetName);
+		   model.addAttribute(<span style='color:#2A00FF'>"listaArea"</span>, listaArea);
+		   model.addAttribute(<span style='color:#2A00FF'>"listaSubArea"</span>, listaSubArea);
+		   model.addAttribute(<span style='color:#2A00FF'>"listaEjecutivo"</span>, listaEjecutivo);
+		   model.addAttribute(<span style='color:#2A00FF'>"fechaHoy"</span>, fechaHoy);
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-leads"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-leads-tabla"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String  registrLeadsTabla(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-leads-tabla"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

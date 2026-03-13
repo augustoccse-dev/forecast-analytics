@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_kardex_detalle" language="groovy" pageWidth="802" pageHeight="555" orientation="Landscape" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e3000f91-27a5-4fd5-a586-96d83178a60a">
+	<property name="ireport.zoom" value="1.610510000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_ID_GTT_KARDEX" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT 2019 as periodo FROM MCDATA.GTT_KARDEX_VALORIZADO_REAL]]>
+	</queryString>
+	<field name="PERIODO" class="java.math.BigDecimal"/>
+	<variable name="SUM_CST_TOT_SLD_FIN" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_SLD_FIN}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CNT_SLD_FIN" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CNT_SLD_FIN}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CST_TOT_VTA" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_VTA}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CST_TOT_COM" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_COM}]]></variableExpression>
+	</variable>
+	<group name="GROUP_ART" isReprintHeaderOnEachPage="true" minHeightToStartNewPage="10">
+		<groupExpression><![CDATA[$F{ART_ID}]]></groupExpression>
+		<groupHeader>
+			<band height="90">
+				<textField>
+					<reportElement x="138" y="25" width="102" height="9" uuid="c8bc210c-d509-4bb6-9019-9a0e0e0a346c"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{PERIODO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="25" width="137" height="9" uuid="fbe40b50-55e9-46a1-abb7-6c4ccc98156a"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[PERIODO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="16" width="409" height="9" uuid="5f51cc57-fb2d-49d3-aecb-ca1ee1c88535"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[FORMATO 13.1 REGISTRO DE INVENTARI PERMANENTE VALORIZADO - DETALLE DEL INVENTARIO VALORIZADO]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="12"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="9" splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="11" splitType="Stretch">
+			<textField evaluationTime="Report">
+				<reportElement x="410" y="0" width="40" height="11" uuid="fca6c480-282c-49eb-9448-760c6c7db171"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="342" y="0" width="68" height="11" uuid="e0071d72-115f-4520-8dfc-77aa44d262fe"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pag. "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

@@ -1,0 +1,245 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.ByteArrayOutputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.OutputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.Connection;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.ArrayList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.HashMap;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Map;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletRequest;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletResponse;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.stereotype.Controller;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.ui.Model;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.ResponseBody;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.servlet.ModelAndView;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ReportesBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.dao.ConnectionFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ConsultaPagos;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.DefaultJasperReportsContext;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JRPropertiesUtil;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperFillManager;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperPrint;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperReport;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.export.JRPdfExporter;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.util.JRLoader;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.export.SimpleExporterInput;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+
+<span style='color:#3F5FBF'>/**
+ * @author imssbora
+ */</span>
+@Controller
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> ReportePagosController <span style='font-weight:bold;color:#D3171B'>{</span>
+   
+	@RequestMapping(value=<span style='color:#2A00FF'>"/print-comp-pago"</span>, method=RequestMethod.GET)
+    @ResponseBody
+    <span style='font-weight:bold;color:#7B0052;'>public</span> Integer printGuia(Integer idComprobantePago,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"p_idComprobantePago"</span>,idComprobantePago);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> 0;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/impresion-factura-pago"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> impresionFactura(HttpServletRequest request, HttpServletResponse response) <span style='font-weight:bold;color:#D3171B'>{</span>
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Integer idComprobante=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_idComprobantePago"</span>);
+        	
+        	<span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante!=null&&idComprobante&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+        		<span style='color:#3F7F5F'>//--generacion de codigo QR : INICIO
+</span>        		<span style='color:#3F7F5F'>/*
+        		String path=request.getServletContext().getRealPath("/");
+        		System.out.println(path);
+        		
+        		RegistroFacturaBo bo=new RegistroFacturaBo();
+        		QRComprobante qrcomprobante=bo.obtenerQRComprobante(idComprobante);
+     		    CodeQRWrite qr=new CodeQRWrite(qrcomprobante);
+     		    String pathQRImage=qr.writeQRCode(path);
+     		    */</span>
+     		    <span style='color:#3F7F5F'>//--generacion de codigo QR : FIN
+</span>     		    
+        		String jasperDir = <span style='color:#2A00FF'>"/jasper/"</span>;
+                String realPathtoJasper =  request.getServletContext().getRealPath(jasperDir);
+                <span style='color:#3F7F5F'>//System.out.println(realPathtoJasper);
+</span>                
+                <span style='font-weight:bold;color:#7B0052;'>final</span> String fontePadrao = <span style='color:#2A00FF'>"SansSerif"</span>;
+                <span style='font-weight:bold;color:#7B0052;'>final</span> DefaultJasperReportsContext contexto = DefaultJasperReportsContext.getInstance();
+                JRPropertiesUtil.getInstance(contexto).setProperty(<span style='color:#2A00FF'>"net.sf.jasperreports.awt.ignore.missing.font"</span>, <span style='color:#2A00FF'>"true"</span>);
+                JRPropertiesUtil.getInstance(contexto).setProperty(<span style='color:#2A00FF'>"net.sf.jasperreports.default.font.name"</span>, fontePadrao);
+                
+            	JasperReport reporte = (JasperReport) JRLoader.loadObject(<span style='font-weight:bold;color:#7B0052;'>new</span> File(realPathtoJasper+<span style='color:#2A00FF'>"/cab_comp_lav.jasper"</span>));
+            	
+                Map&lt;String, Object&gt; parametros = <span style='font-weight:bold;color:#7B0052;'>new</span> HashMap&lt;String, Object&gt;();
+                parametros.put(<span style='color:#2A00FF'>"P_ID_COMPROBANTE"</span>,idComprobante);
+                parametros.put(<span style='color:#2A00FF'>"P_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+                parametros.put(<span style='color:#2A00FF'>"P_SUBREPORT_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/"</span>);
+                parametros.put(<span style='color:#2A00FF'>"P_LISTA_GUIA"</span>,<span style='color:#2A00FF'>"1,2"</span>);
+                parametros.put(<span style='color:#2A00FF'>"P_QR_IMAGE_PATH"</span>, realPathtoJasper+<span style='color:#2A00FF'>"/3640.png"</span>);
+                <span style='color:#3F7F5F'>//parametros.put("P_QR_IMAGE_PATH",realPathtoJasper+"/logo.jpg");
+</span>                
+                Connection conn = ConnectionFactory.getInstance().getConnection();
+                
+                JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros,conn);
+                
+                JRPdfExporter pdfExporter = <span style='font-weight:bold;color:#7B0052;'>new</span> JRPdfExporter();
+                pdfExporter.setExporterInput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleExporterInput(jasperPrint));
+                ByteArrayOutputStream pdfReportStream = <span style='font-weight:bold;color:#7B0052;'>new</span> ByteArrayOutputStream();
+                pdfExporter.setExporterOutput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleOutputStreamExporterOutput(pdfReportStream));
+                pdfExporter.exportReport();
+
+                response.setContentType(<span style='color:#2A00FF'>"application/pdf"</span>);
+                response.setHeader(<span style='color:#2A00FF'>"Content-Length"</span>, String.valueOf(pdfReportStream.size()));
+                response.addHeader(<span style='color:#2A00FF'>"Content-Disposition"</span>, <span style='color:#2A00FF'>"inline; filename=jasper.pdf;"</span>);
+
+                OutputStream responseOutputStream = response.getOutputStream();
+                responseOutputStream.write(pdfReportStream.toByteArray());
+                responseOutputStream.close();
+                pdfReportStream.close();
+        	<span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+    
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/impresion-boleta-pago"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span>  impresionBoleta(HttpServletRequest request, HttpServletResponse response) <span style='font-weight:bold;color:#D3171B'>{</span>
+		 <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+	        	Integer idComprobante=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_idComprobantePago"</span>);
+	        	String sListaGuia=<span style='color:#2A00FF'>""</span>;
+	        	<span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante!=null&&idComprobante&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+	        		
+	        		<span style='color:#3F7F5F'>//--generacion de codigo QR : INICIO
+</span>	        		<span style='color:#3F7F5F'>/*
+	        		String path=request.getServletContext().getRealPath("/");
+	        		System.out.println(path);
+	        		
+	        		RegistroFacturaBo bo=new RegistroFacturaBo();
+	        		QRComprobante qrcomprobante=bo.obtenerQRComprobante(idComprobante);
+	     		    CodeQRWrite qr=new CodeQRWrite(qrcomprobante);
+	     		    String pathQRImage=qr.writeQRCode(path);
+	     		    */</span>
+	     		    <span style='color:#3F7F5F'>//--generacion de codigo QR : FIN
+</span>	     		    
+	        		String jasperDir = <span style='color:#2A00FF'>"/jasper/"</span>;
+	                String realPathtoJasper =  request.getServletContext().getRealPath(jasperDir);
+	               <span style='color:#3F7F5F'>// System.out.println(realPathtoJasper);
+</span>	                
+	                <span style='font-weight:bold;color:#7B0052;'>final</span> String fontePadrao = <span style='color:#2A00FF'>"SansSerif"</span>;
+	                <span style='font-weight:bold;color:#7B0052;'>final</span> DefaultJasperReportsContext contexto = DefaultJasperReportsContext.getInstance();
+	                JRPropertiesUtil.getInstance(contexto).setProperty(<span style='color:#2A00FF'>"net.sf.jasperreports.awt.ignore.missing.font"</span>, <span style='color:#2A00FF'>"true"</span>);
+	                JRPropertiesUtil.getInstance(contexto).setProperty(<span style='color:#2A00FF'>"net.sf.jasperreports.default.font.name"</span>, fontePadrao);
+	                
+	            	JasperReport reporte = (JasperReport) JRLoader.loadObject(<span style='font-weight:bold;color:#7B0052;'>new</span> File(realPathtoJasper+<span style='color:#2A00FF'>"/cab_comp_lav.jasper"</span>));
+
+	                Map&lt;String, Object&gt; parametros = <span style='font-weight:bold;color:#7B0052;'>new</span> HashMap&lt;String, Object&gt;();
+	                parametros.put(<span style='color:#2A00FF'>"P_ID_COMPROBANTE"</span>,idComprobante);
+	                parametros.put(<span style='color:#2A00FF'>"P_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+	                parametros.put(<span style='color:#2A00FF'>"P_SUBREPORT_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/"</span>);
+	                parametros.put(<span style='color:#2A00FF'>"P_LISTA_GUIA"</span>,<span style='color:#2A00FF'>"1"</span>);
+	                parametros.put(<span style='color:#2A00FF'>"P_QR_IMAGE_PATH"</span>, realPathtoJasper+<span style='color:#2A00FF'>"/3640.png"</span>);
+	                <span style='color:#3F7F5F'>//parametros.put("P_QR_IMAGE_PATH",realPathtoJasper+"/logo.jpg");
+</span>	                
+	                Connection conn = ConnectionFactory.getInstance().getConnection();
+	                
+	                JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros,conn);
+	                
+	                JRPdfExporter pdfExporter = <span style='font-weight:bold;color:#7B0052;'>new</span> JRPdfExporter();
+	                pdfExporter.setExporterInput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleExporterInput(jasperPrint));
+	                ByteArrayOutputStream pdfReportStream = <span style='font-weight:bold;color:#7B0052;'>new</span> ByteArrayOutputStream();
+	                pdfExporter.setExporterOutput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleOutputStreamExporterOutput(pdfReportStream));
+	                pdfExporter.exportReport();
+
+	                response.setContentType(<span style='color:#2A00FF'>"application/pdf"</span>);
+	                response.setHeader(<span style='color:#2A00FF'>"Content-Length"</span>, String.valueOf(pdfReportStream.size()));
+	                response.addHeader(<span style='color:#2A00FF'>"Content-Disposition"</span>, <span style='color:#2A00FF'>"inline; filename=jasper.pdf;"</span>);
+
+	                OutputStream responseOutputStream = response.getOutputStream();
+	                responseOutputStream.write(pdfReportStream.toByteArray());
+	                responseOutputStream.close();
+	                pdfReportStream.close();
+	        	<span style='font-weight:bold;color:#D3171B'>}</span>
+	        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+	            e.printStackTrace();
+	        <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/consulta-reporte-pagos"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView  consultaReportePagos(String fechaGuiaIni,String fechaGuiaFin,Integer idFormaPago,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   ReportesBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> ReportesBo();
+	   List&lt;ConsultaPagos&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaPagos&gt;();
+		   
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(fechaGuiaIni.trim().length()&gt;0 && fechaGuiaFin.trim().length()&gt;0 )<span style='font-weight:bold;color:#D3171B'>{</span>
+		   lista=bo.buscarReportePagosByFechaGuia(fechaGuiaIni, fechaGuiaFin,0,idFormaPago);
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"p_fechaGuiaIni"</span>,fechaGuiaIni);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"p_fechaGuiaFin"</span>,fechaGuiaFin);
+	   request.getSession().setAttribute(<span style='color:#2A00FF'>"p_idFormaPago"</span>,idFormaPago);
+	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"reporte-pagos-tabla"</span>);
+       mv.addObject(<span style='color:#2A00FF'>"lista"</span>,lista);
+       <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/impresion-reporte-pagos"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span>  consultaReportePagos(HttpServletRequest request, HttpServletResponse response) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    
+		<span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+			String fechaGuiaIni=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_fechaGuiaIni"</span>);
+			String fechaGuiaFin=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_fechaGuiaFin"</span>);
+			Integer idFormaPago=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_idFormaPago"</span>);
+			
+        	<span style='font-weight:bold;color:#7B0052;'>if</span>(fechaGuiaIni!=null&&fechaGuiaFin!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+        		String jasperDir = <span style='color:#2A00FF'>"/jasper/"</span>;
+                String realPathtoJasper =  request.getServletContext().getRealPath(jasperDir);
+                System.out.println(realPathtoJasper);
+                
+            	JasperReport reporte = (JasperReport) JRLoader.loadObject(<span style='font-weight:bold;color:#7B0052;'>new</span> File(realPathtoJasper+<span style='color:#2A00FF'>"/reporte_pago_lav.jasper"</span>));
+
+                Map&lt;String, Object&gt; parametros = <span style='font-weight:bold;color:#7B0052;'>new</span> HashMap&lt;String, Object&gt;();
+                parametros.put(<span style='color:#2A00FF'>"P_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+                
+                parametros.put(<span style='color:#2A00FF'>"P_FECHA_INICIO"</span>,fechaGuiaIni);
+                parametros.put(<span style='color:#2A00FF'>"P_FECHA_FIN"</span>,fechaGuiaFin);
+                parametros.put(<span style='color:#2A00FF'>"P_FORMA_PAGO"</span>,idFormaPago);
+                
+                Connection conn = ConnectionFactory.getInstance().getConnection();
+                
+                JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros,conn);
+                
+                JRPdfExporter pdfExporter = <span style='font-weight:bold;color:#7B0052;'>new</span> JRPdfExporter();
+                pdfExporter.setExporterInput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleExporterInput(jasperPrint));
+                ByteArrayOutputStream pdfReportStream = <span style='font-weight:bold;color:#7B0052;'>new</span> ByteArrayOutputStream();
+                pdfExporter.setExporterOutput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleOutputStreamExporterOutput(pdfReportStream));
+                pdfExporter.exportReport();
+
+                response.setContentType(<span style='color:#2A00FF'>"application/pdf"</span>);
+                response.setHeader(<span style='color:#2A00FF'>"Content-Length"</span>, String.valueOf(pdfReportStream.size()));
+                response.addHeader(<span style='color:#2A00FF'>"Content-Disposition"</span>, <span style='color:#2A00FF'>"inline; filename=reporte_pago_lav.pdf;"</span>);
+
+                OutputStream responseOutputStream = response.getOutputStream();
+                responseOutputStream.write(pdfReportStream.toByteArray());
+                responseOutputStream.close();
+                pdfReportStream.close();
+        	<span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+		
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	
+	
+	
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

@@ -1,0 +1,322 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='color:#3F7F5F'>/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */</span>
+<span style='font-weight:bold;color:#7B0052;'>package</span> com.org.factories;
+
+<span style='color:#3F5FBF'>/**
+ *
+ * @author oswaldo
+ */</span>
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.FileInputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.security.MessageDigest;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Arrays;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Properties;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.ResourceBundle;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.crypto.Cipher;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.crypto.spec.SecretKeySpec;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.commons.codec.binary.Base64;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> Util <span style='font-weight:bold;color:#D3171B'>{</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>static</span> String eq[][] = <span style='font-weight:bold;color:#D3171B'>{</span> <span style='color:#3F7F5F'>//equivalencia
+</span>        <span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"2"</span>, <span style='color:#2A00FF'>"03"</span>, <span style='color:#2A00FF'>"Boleta"</span><span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>;
+
+    <span style='font-weight:bold;color:#7B0052;'>static</span> String rutaini = <span style='color:#2A00FF'>"/home/certificado/"</span>;
+    <span style='font-weight:bold;color:#7B0052;'>static</span> String rutafin = <span style='color:#2A00FF'>"/sunat/sunat-docs/config/"</span>;
+
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPathZipFilesEnvio(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"pathFilesEnvio"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPathZipFilesRecepcion(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"pathFilesRecepcion"</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getpathFilesRecepcion: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPathJasperFiles(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"pathFilesJasper"</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getpathFilesRecepcion: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPathFilesLogo(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"pathFilesLogo"</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getpathFilesRecepcion: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPurl(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"p_url"</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getpathFilesRecepcion: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPResolucion(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"p_resolucion"</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getpathFilesRecepcion: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getFtpServer(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"subirFtpServer"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getFtpUser(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"subirFtpUser"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getFtpPass(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"subirFtpPass"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getFtpBase(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"subirFtpBase"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getPropertyValue(String paramName,String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(paramName);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFiles: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String equivalenciaTipo(String tipo) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String result = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>for</span> (<span style='font-weight:bold;color:#7B0052;'>int</span> i = 0; i &lt; eq.length; i++) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (eq[i][0].equals(tipo)) <span style='font-weight:bold;color:#D3171B'>{</span>
+                result = eq[i][1];
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> result;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String equivalenciaTipoDocNombre(String tipo) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String result = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>for</span> (<span style='font-weight:bold;color:#7B0052;'>int</span> i = 0; i &lt; eq.length; i++) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (eq[i][0].equals(tipo)) <span style='font-weight:bold;color:#D3171B'>{</span>
+                result = eq[i][2];
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> result;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> String Desencriptar(String textoEncriptado) <span style='font-weight:bold;color:#7B0052;'>throws</span> Exception <span style='font-weight:bold;color:#D3171B'>{</span>
+        String secretKey = <span style='color:#2A00FF'>"imperiocore"</span>;
+        String base64EncryptedString = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> message[] = Base64.decodeBase64(textoEncriptado.getBytes(<span style='color:#2A00FF'>"utf-8"</span>));
+        MessageDigest md = MessageDigest.getInstance(<span style='color:#2A00FF'>"MD5"</span>);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> digestOfPassword[] = md.digest(secretKey.getBytes(<span style='color:#2A00FF'>"utf-8"</span>));
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> keyBytes[] = Arrays.copyOf(digestOfPassword, 24);
+        javax.crypto.SecretKey key = <span style='font-weight:bold;color:#7B0052;'>new</span> SecretKeySpec(keyBytes, <span style='color:#2A00FF'>"DESede"</span>);
+        Cipher decipher = Cipher.getInstance(<span style='color:#2A00FF'>"DESede"</span>);
+        decipher.init(2, key);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> plainText[] = decipher.doFinal(message);
+        base64EncryptedString = <span style='font-weight:bold;color:#7B0052;'>new</span> String(plainText, <span style='color:#2A00FF'>"UTF-8"</span>);
+        <span style='font-weight:bold;color:#7B0052;'>return</span> base64EncryptedString;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> String Encriptar(String texto) <span style='font-weight:bold;color:#7B0052;'>throws</span> Exception <span style='font-weight:bold;color:#D3171B'>{</span>
+        String secretKey = <span style='color:#2A00FF'>"imperiocore"</span>;
+        String base64EncryptedString = <span style='color:#2A00FF'>""</span>;
+        MessageDigest md = MessageDigest.getInstance(<span style='color:#2A00FF'>"MD5"</span>);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> digestOfPassword[] = md.digest(secretKey.getBytes(<span style='color:#2A00FF'>"utf-8"</span>));
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> keyBytes[] = Arrays.copyOf(digestOfPassword, 24);
+        javax.crypto.SecretKey key = <span style='font-weight:bold;color:#7B0052;'>new</span> SecretKeySpec(keyBytes, <span style='color:#2A00FF'>"DESede"</span>);
+        Cipher cipher = Cipher.getInstance(<span style='color:#2A00FF'>"DESede"</span>);
+        cipher.init(1, key);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> plainTextBytes[] = texto.getBytes(<span style='color:#2A00FF'>"utf-8"</span>);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> buf[] = cipher.doFinal(plainTextBytes);
+        <span style='font-weight:bold;color:#7B0052;'>byte</span> base64Bytes[] = Base64.encodeBase64(buf);
+        base64EncryptedString = <span style='font-weight:bold;color:#7B0052;'>new</span> String(base64Bytes);
+        <span style='font-weight:bold;color:#7B0052;'>return</span> base64EncryptedString;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailHost(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.server.host"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailPort(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.server.port"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailSsl(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.enable.ssl"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailAuth(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.auth"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailUser(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.username"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getMailPass(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"mail.password"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getWsOpcion(String vruc) <span style='font-weight:bold;color:#D3171B'>{</span>
+        String msg = <span style='color:#2A00FF'>""</span>;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            Properties propiedades = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+            propiedades.load(<span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(rutaini + vruc + rutafin + <span style='color:#2A00FF'>"property.properties"</span>));
+
+            msg = <span style='color:#2A00FF'>""</span> + propiedades.getProperty(<span style='color:#2A00FF'>"wsopcion"</span>);
+
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            msg = <span style='color:#2A00FF'>"Error en getPathFilesEnvio: "</span> + ex.getMessage();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> msg;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

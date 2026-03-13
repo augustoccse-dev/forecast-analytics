@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report1" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="803dca59-adae-4532-93aa-687e9d06e74a">
+	<property name="ireport.zoom" value="1.9487171000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\claudio\\19102018\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_IMAGE_PATH" class="java.lang.String"/>
+	<parameter name="P_SUBREPORT_PATH" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT CUENTA
+      ,MONEDA
+      ,BANCO
+      ,MONTO
+      ,CANTIDAD
+  FROM db_cheque.dbo.V_CARTERA_CUENTA ORDER BY BANCO]]>
+	</queryString>
+	<field name="CUENTA" class="java.lang.String"/>
+	<field name="MONEDA" class="java.lang.String"/>
+	<field name="BANCO" class="java.lang.String"/>
+	<field name="MONTO" class="java.math.BigDecimal"/>
+	<field name="CANTIDAD" class="java.lang.Integer"/>
+	<variable name="SUM_MONTO" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{MONTO}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CANTIDAD" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{CANTIDAD}]]></variableExpression>
+	</variable>
+	<variable name="V_FECHA_HORA" class="java.util.Date">
+		<variableExpression><![CDATA[new SimpleDateFormat("MM-dd-yyyy HH:mm:ss z").format(new Date())]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="45">
+			<staticText>
+				<reportElement x="137" y="19" width="302" height="22" uuid="d9b700ae-34e7-4fbc-91af-5bf9708600e6"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE CHEQUES EN CARTERA]]></text>
+			</staticText>
+			<image>
+				<reportElement x="2" y="2" width="135" height="39" uuid="16a221ab-388d-4e11-9ec6-93d29f58b222"/>
+				<imageExpression><![CDATA[$P{P_IMAGE_PATH}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="421" y="2" width="134" height="12" uuid="3c561a32-2a52-4294-bdef-4c335a1476d6"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy hh:mm aa").format(new Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="20" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="65" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="33" height="20" uuid="8a5b93d6-3ad8-4c34-9b14-d30bc5125399"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CUENTA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="33" y="0" width="522" height="20" uuid="3cedfca7-b28b-4dd6-8c6c-e5ba1ecbd8a2"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BANCO}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="20" width="555" height="45" uuid="f819f98f-8eb9-49fa-83ed-9a2019858351"/>
+				<subreportParameter name="P_CUENTA">
+					<subreportParameterExpression><![CDATA[$F{CUENTA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{P_SUBREPORT_PATH} + "/reporte_cartera_detalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="22">
+			<textField>
+				<reportElement x="125" y="0" width="164" height="22" uuid="e0172cb4-27a1-4642-b166-7a7cd33c04a1"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pagina "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="289" y="0" width="120" height="22" uuid="6f092937-0a37-49b7-9f10-e6be49002633"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

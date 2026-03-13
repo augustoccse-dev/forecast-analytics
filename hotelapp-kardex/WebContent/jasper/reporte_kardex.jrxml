@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_kardex" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="eb2e8f32-ec40-4776-a672-97af56f6f2c8">
+	<property name="ireport.zoom" value="2.593742460100004"/>
+	<property name="ireport.x" value="529"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\Sistema_kardex\\FuentesFinal\\WebContent\\jasper\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_IMAGE_PATH" class="java.lang.String"/>
+	<parameter name="P_ID_GTT_KARDEX" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT DISTINCT ART_ID,NVL(TO_CHAR(ART_COD),'-') ART_COD,ART_NAME,VPK_NR,VPK_NAME, ART_INFO,KST_NAME,TO_CHAR(FEC_FIN_PER,'MM/YYYY') PERIODO
+FROM MCDATA.GTT_KARDEX_VALORIZADO_REAL WHERE ID_GTT_KARDEX=$P{P_ID_GTT_KARDEX}
+ORDER BY ART_NAME ASC]]>
+	</queryString>
+	<field name="ART_ID" class="java.lang.Integer"/>
+	<field name="ART_COD" class="java.lang.String"/>
+	<field name="ART_NAME" class="java.lang.String"/>
+	<field name="VPK_NR" class="java.math.BigDecimal"/>
+	<field name="VPK_NAME" class="java.lang.String"/>
+	<field name="ART_INFO" class="java.lang.String"/>
+	<field name="KST_NAME" class="java.lang.String"/>
+	<field name="PERIODO" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<detail>
+		<band height="48" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="802" height="48" uuid="b52eeced-35c6-4f7a-881d-65e248636c85"/>
+				<subreportParameter name="P_ART_NAME">
+					<subreportParameterExpression><![CDATA[$F{ART_NAME}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="P_ART_ID">
+					<subreportParameterExpression><![CDATA[$F{ART_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "reporte_kardex_detalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="11" splitType="Stretch">
+			<textField>
+				<reportElement x="348" y="0" width="68" height="11" uuid="d858bf82-6538-4ea0-9f03-72c2f806c548"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pag. "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="416" y="0" width="40" height="11" uuid="44cefba1-e165-4d42-b362-0418427421a1"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

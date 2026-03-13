@@ -1,0 +1,553 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.org.ws;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.parsers.DocumentBuilder;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.parsers.DocumentBuilderFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.Transformer;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.TransformerFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.dom.DOMSource;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.stream.StreamResult;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.Document;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.Element;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.NamedNodeMap;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.Node;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.NodeList;
+
+<span style='color:#3F5FBF'>/**
+ * Conversion del xml ubl 2.0 a xml ubl 2.1 para micros 9700 HMS
+ * @author master
+ */</span>
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> ConvertUBL20toUBL21Final <span style='font-weight:bold;color:#D3171B'>{</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> <span style='font-weight:bold;color:#7B0052;'>final</span> String xmlFilePath_ubl20 = <span style='color:#2A00FF'>"D:\\test\\factura_micros_20.xml"</span>;
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> <span style='font-weight:bold;color:#7B0052;'>final</span> String xmlFilePath_ubl21 = <span style='color:#2A00FF'>"D:\\test\\factura_micros9700_21_result.xml"</span>;
+	 
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> <span style='font-weight:bold;color:#7B0052;'>void</span> main(String argv[]) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	ConvertUBL20toUBL21Final t =<span style='font-weight:bold;color:#7B0052;'>new</span> ConvertUBL20toUBL21Final();
+    	t.convert();
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> convert()<span style='font-weight:bold;color:#D3171B'>{</span>
+    	<span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            File xmlFile = <span style='font-weight:bold;color:#7B0052;'>new</span> File(xmlFilePath_ubl20);
+ 
+            DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+ 
+            DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
+ 
+            Document doc = documentBuilder.parse(xmlFile);
+ 
+            doc.getDocumentElement().normalize();
+ 
+            System.out.println(<span style='color:#2A00FF'>"Root element :"</span> + doc.getDocumentElement().getNodeName());
+ 
+            NodeList nodeList = doc.getElementsByTagName(<span style='color:#2A00FF'>"sac:AdditionalInformation"</span>);
+            
+            System.out.println(<span style='color:#2A00FF'>"==============================================================="</span>);
+            
+            
+            <span style='color:#3F7F5F'>/*
+             * create node
+            &lt;sac:AdditionalMonetaryTotal&gt;
+            	&lt;cbc:ID&gt;2005&lt;/cbc:ID&gt;
+            	&lt;cbc:PayableAmount currencyID="PEN"&gt;0.0&lt;/cbc:PayableAmount&gt;
+            &lt;/sac:AdditionalMonetaryTotal&gt;
+            */</span>
+            Node additionalInformation = doc.getElementsByTagName(<span style='color:#2A00FF'>"sac:AdditionalInformation"</span>).item(0);
+            
+	            Element addNode = doc.createElement(<span style='color:#2A00FF'>"sac:AdditionalMonetaryTotal"</span>);
+	            additionalInformation.appendChild(addNode);
+		            Element cbcID = doc.createElement(<span style='color:#2A00FF'>"cbc:ID"</span>);
+		            cbcID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"2005"</span>));
+		            addNode.appendChild(cbcID);
+		            
+		            Element cbcPayableAmount = doc.createElement(<span style='color:#2A00FF'>"cbc:PayableAmount"</span>);
+		            cbcPayableAmount.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+		            cbcPayableAmount.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+		            
+		            cbcPayableAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"0.0"</span>));
+			            NamedNodeMap attribute = cbcPayableAmount.getAttributes();
+			            Node nodeAttr = attribute.getNamedItem(<span style='color:#2A00FF'>"currencyID"</span>);
+			            
+			            nodeAttr.setTextContent(<span style='color:#2A00FF'>"PEN"</span>);
+		            addNode.appendChild(cbcPayableAmount);
+            
+		    <span style='color:#3F7F5F'>/*
+		     * change value
+		    &lt;cbc:UBLVersionID&gt;2.1&lt;/cbc:UBLVersionID&gt;       
+		    */</span>
+		    Node UBLVersionID = doc.getElementsByTagName(<span style='color:#2A00FF'>"cbc:UBLVersionID"</span>).item(0);
+		    UBLVersionID.setTextContent(<span style='color:#2A00FF'>"2.1"</span>);         
+		    
+		    <span style='color:#3F7F5F'>/*
+		     * change value 
+		     * add attribute schemeAgencyName
+		    &lt;cbc:CustomizationID schemeAgencyName="PE:SUNAT"&gt;2.0&lt;/cbc:CustomizationID&gt;
+		    */</span>
+		    Node CustomizationID = doc.getElementsByTagName(<span style='color:#2A00FF'>"cbc:CustomizationID"</span>).item(0);
+		    CustomizationID.setTextContent(<span style='color:#2A00FF'>"2.0"</span>);
+		    
+		    ((Element)CustomizationID).setAttribute(<span style='color:#2A00FF'>"schemeAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+            
+		    <span style='color:#3F7F5F'>/*
+		     * create node into Invoice
+		    &lt;cbc:IssueTime&gt;14:56:12.0Z&lt;/cbc:IssueTime&gt; 
+		    */</span>
+		    Node Invoice = doc.getElementsByTagName(<span style='color:#2A00FF'>"Invoice"</span>).item(0);
+            
+            Element IssueTime = doc.createElement(<span style='color:#2A00FF'>"cbc:IssueTime"</span>);
+            IssueTime.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"16:00:00.0Z"</span>));
+            Invoice.appendChild(IssueTime);
+            
+            <span style='color:#3F7F5F'>/*
+             * add attribute
+             * &lt;cbc:InvoiceTypeCode listID="0101" listAgencyName="PE:SUNAT" listName="Tipo de Documento" name="Tipo de Operacion" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01" listSchemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo51"&gt;01&lt;/cbc:InvoiceTypeCode&gt;
+             */</span>
+            Node InvoiceTypeCode = doc.getElementsByTagName(<span style='color:#2A00FF'>"cbc:InvoiceTypeCode"</span>).item(0);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"listID"</span>, <span style='color:#2A00FF'>"0101"</span>);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Tipo de Documento"</span>);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"name"</span>, <span style='color:#2A00FF'>"Tipo de Operacion"</span>);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"listURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01"</span>);
+		    ((Element)InvoiceTypeCode).setAttribute(<span style='color:#2A00FF'>"listSchemeURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo51"</span>);
+		    
+		    <span style='color:#3F7F5F'>/*
+		     * add attribute
+		     * &lt;cbc:DocumentCurrencyCode listID="ISO 4217 Alpha" listAgencyName="United Nations Economic Commission for Europe" listName="Currency"&gt;PEN&lt;/cbc:DocumentCurrencyCode&gt;
+		     */</span>
+		    Node DocumentCurrencyCode = doc.getElementsByTagName(<span style='color:#2A00FF'>"cbc:DocumentCurrencyCode"</span>).item(0);
+		    ((Element)DocumentCurrencyCode).setAttribute(<span style='color:#2A00FF'>"listID"</span>, <span style='color:#2A00FF'>"ISO 4217 Alpha"</span>);
+		    ((Element)DocumentCurrencyCode).setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"United Nations Economic Commission for Europe"</span>);
+		    ((Element)DocumentCurrencyCode).setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Currency"</span>);
+		    
+	        Node AccountingSupplierParty = doc.getElementsByTagName(<span style='color:#2A00FF'>"cac:AccountingSupplierParty"</span>).item(0);
+            NodeList nodeNodesSupplier = AccountingSupplierParty.getChildNodes();
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodeNodesSupplier != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> i=0;i&lt;nodeNodesSupplier.getLength();i++)<span style='font-weight:bold;color:#D3171B'>{</span>
+            		Node childNode = nodeNodesSupplier.item(i);
+            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNode.getNodeName().equals(<span style='color:#2A00FF'>"cac:Party"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+            			Element PartyIdentification = doc.createElement(<span style='color:#2A00FF'>"cac:PartyIdentification"</span>);
+            			childNode.appendChild(PartyIdentification);
+            	            Element cbcIDpi = doc.createElement(<span style='color:#2A00FF'>"cbc:ID"</span>);
+            	            cbcIDpi.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"0000000000"</span>));<span style='color:#3F7F5F'>//RUC PROVEEDOR
+</span>            	            PartyIdentification.appendChild(cbcIDpi);
+            	            
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeID"</span>, <span style='color:#2A00FF'>"6"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeName"</span>, <span style='color:#2A00FF'>"Documento de Identidad"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06"</span>);
+            	        
+            	        NodeList nodeNodesParty=childNode.getChildNodes();
+            	        <span style='font-weight:bold;color:#7B0052;'>if</span> (nodeNodesParty != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+                        	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> j=0;j&lt;nodeNodesParty.getLength();j++)<span style='font-weight:bold;color:#D3171B'>{</span>
+                        		Node childNodeParty = nodeNodesParty.item(j);
+                        		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNodeParty.getNodeName().equals(<span style='color:#2A00FF'>"cac:PostalAddress"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+                        			<span style='color:#3F7F5F'>//&lt;cbc:CitySubdivisionName&gt;DEFAULT PARAMETER&lt;/cbc:CitySubdivisionName&gt;
+</span>                        			Element CitySubdivisionName = doc.createElement(<span style='color:#2A00FF'>"cbc:CitySubdivisionName"</span>);
+                        			CitySubdivisionName.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"DEFAULT PARAMETER"</span>));
+                        			childNodeParty.appendChild(CitySubdivisionName);
+                        	            
+                        			<span style='color:#3F7F5F'>//&lt;cbc:CountrySubentity&gt;SAN ISIDRO - LIMA&lt;/cbc:CountrySubentity&gt;
+</span>                        			Element CountrySubentity = doc.createElement(<span style='color:#2A00FF'>"cbc:CountrySubentity"</span>);
+                        			CountrySubentity.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"SAN ISIDRO - LIMA"</span>));
+                        			childNodeParty.appendChild(CountrySubentity);
+                        			
+                        			<span style='color:#3F7F5F'>//&lt;cbc:District&gt;DEFAULT PARAMETER&lt;/cbc:District&gt;
+</span>                        			Element District = doc.createElement(<span style='color:#2A00FF'>"cbc:District"</span>);
+                        			District.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"DEFAULT PARAMETER"</span>));
+                        			childNodeParty.appendChild(District);
+                        		<span style='font-weight:bold;color:#D3171B'>}</span>
+                        		
+                        		
+                        		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNodeParty.getNodeName().equals(<span style='color:#2A00FF'>"cac:PartyLegalEntity"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+                        			<span style='color:#3F7F5F'>//&lt;cac:RegistrationAddress&gt;
+</span>                        			Element RegistrationAddress = doc.createElement(<span style='color:#2A00FF'>"cac:RegistrationAddress"</span>);
+                        			childNodeParty.appendChild(RegistrationAddress);
+                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:AddressTypeCode listAgencyName="PE:SUNAT" listName="Establecimientos anexos"&gt;0000&lt;/cbc:AddressTypeCode&gt;
+</span>	                        			Element AddressTypeCode = doc.createElement(<span style='color:#2A00FF'>"cbc:AddressTypeCode"</span>);
+	                        			AddressTypeCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"0000"</span>));
+	                        			RegistrationAddress.appendChild(AddressTypeCode);
+	                        				AddressTypeCode.setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+	                        				AddressTypeCode.setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Establecimientos anexos"</span>);
+	                        		
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:CitySubdivisionName&gt;DEFAULT PARAMETER&lt;/cbc:CitySubdivisionName&gt;
+</span>	                        			Element CitySubdivisionName = doc.createElement(<span style='color:#2A00FF'>"cbc:CitySubdivisionName"</span>);
+	                        			CitySubdivisionName.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"DEFAULT PARAMETER"</span>));
+	                        			RegistrationAddress.appendChild(CitySubdivisionName);
+	                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:CityName&gt;SAN ISIDRO - LIMA&lt;/cbc:CityName&gt;
+</span>	                        			Element CityName = doc.createElement(<span style='color:#2A00FF'>"cbc:CityName"</span>);
+	                        			CityName.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"SAN ISIDRO - LIMA"</span>));
+	                        			RegistrationAddress.appendChild(CityName);
+	                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:CountrySubentity&gt;SAN ISIDRO - LIMA&lt;/cbc:CountrySubentity&gt;
+</span>	                        			Element CountrySubentity = doc.createElement(<span style='color:#2A00FF'>"cbc:CountrySubentity"</span>);
+	                        			CountrySubentity.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"SAN ISIDRO - LIMA"</span>));
+	                        			RegistrationAddress.appendChild(CountrySubentity);
+                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:CountrySubentityCode listAgencyName="PE:INEI" listName="Ubigeos"&gt;150131&lt;/cbc:CountrySubentityCode&gt;
+</span>	                        			Element CountrySubentityCode = doc.createElement(<span style='color:#2A00FF'>"cbc:CountrySubentityCode"</span>);
+	                        			CountrySubentityCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"150131"</span>));
+	                        			RegistrationAddress.appendChild(CountrySubentityCode);
+		                        			AddressTypeCode.setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"PE:INEI"</span>);
+	                        				AddressTypeCode.setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Ubigeos"</span>);
+	                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:District&gt;DEFAULT PARAMETER&lt;/cbc:District&gt;
+</span>	                        			Element District = doc.createElement(<span style='color:#2A00FF'>"cbc:District"</span>);
+	                        			District.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"DEFAULT PARAMETER"</span>));
+	                        			RegistrationAddress.appendChild(District);
+	                        			
+	                        			<span style='color:#3F7F5F'>/*
+	                        			&lt;cac:AddressLine&gt;
+	                                    	&lt;cbc:Line&gt;CALLE NNN SAN ISIDRO - LIMA&lt;/cbc:Line&gt;
+	                                 	&lt;/cac:AddressLine&gt;
+	                                 	*/</span>
+	                        			Element AddressLine = doc.createElement(<span style='color:#2A00FF'>"cac:AddressLine"</span>);
+	                        			RegistrationAddress.appendChild(AddressLine);
+		                        			Element Line = doc.createElement(<span style='color:#2A00FF'>"cbc:Line"</span>);
+		                        			Line.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"CALLE NNN SAN ISIDRO - LIMA"</span>));
+		                        			AddressLine.appendChild(Line);
+	                        			
+	                        			<span style='color:#3F7F5F'>/*
+	                        			&lt;cac:Country&gt;
+						                   &lt;cbc:IdentificationCode listID="ISO 3166-1" listAgencyName="United Nations Economic Commission for Europe" listName="Country"&gt;PE&lt;/cbc:IdentificationCode&gt;
+						                &lt;/cac:Country&gt;
+	                                 	*/</span>
+	                        			Element Country = doc.createElement(<span style='color:#2A00FF'>"cac:Country"</span>);
+	                        			RegistrationAddress.appendChild(Country);
+		                        			Element IdentificationCode = doc.createElement(<span style='color:#2A00FF'>"cbc:IdentificationCode"</span>);
+		                        			IdentificationCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"PE"</span>));
+		                        			Country.appendChild(IdentificationCode);
+			                        			IdentificationCode.setAttribute(<span style='color:#2A00FF'>"listID"</span>, <span style='color:#2A00FF'>"ISO 3166-1"</span>);
+			                        			IdentificationCode.setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"United Nations Economic Commission for Europe"</span>);
+			                        			IdentificationCode.setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Country"</span>);
+			                        			
+                        		<span style='font-weight:bold;color:#D3171B'>}</span>
+                        		
+                        		
+                        	<span style='font-weight:bold;color:#D3171B'>}</span>
+            	        <span style='font-weight:bold;color:#D3171B'>}</span>
+            	            
+            		<span style='font-weight:bold;color:#D3171B'>}</span>
+            	<span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+	             
+            
+            Node AccountingCustomerParty = doc.getElementsByTagName(<span style='color:#2A00FF'>"cac:AccountingCustomerParty"</span>).item(0);
+            NodeList nodeNodesCustomer = AccountingCustomerParty.getChildNodes();
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodeNodesCustomer != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> i=0;i&lt;nodeNodesCustomer.getLength();i++)<span style='font-weight:bold;color:#D3171B'>{</span>
+            		Node childNode = nodeNodesCustomer.item(i);
+            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNode.getNodeName().equals(<span style='color:#2A00FF'>"cac:Party"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+            			<span style='color:#3F7F5F'>/*
+            			* &lt;cac:PartyIdentification&gt;
+            				&lt;cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06"&gt;20559622193&lt;/cbc:ID&gt;
+         					&lt;/cac:PartyIdentification&gt;
+            			*/</span>
+            			Element PartyIdentification = doc.createElement(<span style='color:#2A00FF'>"cac:PartyIdentification"</span>);
+            			childNode.appendChild(PartyIdentification);
+            	            Element cbcIDpi = doc.createElement(<span style='color:#2A00FF'>"cbc:ID"</span>);
+            	            cbcIDpi.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"9999999999"</span>));<span style='color:#3F7F5F'>//RUC CLIENTE
+</span>            	            PartyIdentification.appendChild(cbcIDpi);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeID"</span>, <span style='color:#2A00FF'>"6"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeName"</span>, <span style='color:#2A00FF'>"Documento de Identidad"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+            	            cbcIDpi.setAttribute(<span style='color:#2A00FF'>"schemeURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06"</span>);
+            	        
+            	        <span style='color:#3F7F5F'>/*
+            	        *&lt;cac:PartyName&gt;
+				            &lt;cbc:Name&gt;MAXIMA SEGURIDAD ATENAS SAC&lt;/cbc:Name&gt;
+				         &lt;/cac:PartyName&gt; 
+            	        */</span>
+        	            Element PartyName = doc.createElement(<span style='color:#2A00FF'>"cac:PartyName"</span>);
+            			childNode.appendChild(PartyName);
+            	            Element Name = doc.createElement(<span style='color:#2A00FF'>"cbc:Name"</span>);
+            	            Name.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"CLIENTE S.A."</span>));<span style='color:#3F7F5F'>//RAZON SOCIAL CLIENTE
+</span>            	            PartyName.appendChild(Name);
+            	        
+            	            
+            	        NodeList nodeNodesParty = childNode.getChildNodes();    
+            	        <span style='font-weight:bold;color:#7B0052;'>if</span> (nodeNodesParty != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+                        	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> j=0;j&lt;nodeNodesParty.getLength();j++)<span style='font-weight:bold;color:#D3171B'>{</span>
+                        		Node childNodeParty = nodeNodesParty.item(j);
+                        		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNodeParty.getNodeName().equals(<span style='color:#2A00FF'>"cac:PartyLegalEntity"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+                        			
+                        			Element RegistrationAddress = doc.createElement(<span style='color:#2A00FF'>"cac:RegistrationAddress"</span>);
+                        			childNodeParty.appendChild(RegistrationAddress);
+                        			
+	                        			<span style='color:#3F7F5F'>//&lt;cbc:CityName&gt;AREQUIPA&lt;/cbc:CityName&gt;
+</span>	                        			Element CityName = doc.createElement(<span style='color:#2A00FF'>"cbc:CityName"</span>);
+	                        			CityName.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"AREQUIPA"</span>));
+	                        			RegistrationAddress.appendChild(CityName);
+	                        			
+	                        			<span style='color:#3F7F5F'>/*&lt;cac:AddressLine&gt;
+	                                    *&lt;cbc:Line&gt;CALLE NNN - AREQUIPA&lt;/cbc:Line&gt;
+	                                    *&lt;/cac:AddressLine&gt;
+	                                    */</span>
+	                        			Element AddressLine = doc.createElement(<span style='color:#2A00FF'>"cac:AddressLine"</span>);
+	                        			RegistrationAddress.appendChild(AddressLine);
+		                        			Element Line = doc.createElement(<span style='color:#2A00FF'>"cbc:Line"</span>);
+		                        			Line.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"CALLE NNN - AREQUIPA"</span>));
+		                        			AddressLine.appendChild(Line);
+                        		<span style='font-weight:bold;color:#D3171B'>}</span>
+                        	<span style='font-weight:bold;color:#D3171B'>}</span>
+            	        <span style='font-weight:bold;color:#D3171B'>}</span>
+            	        
+            		<span style='font-weight:bold;color:#D3171B'>}</span>
+            	<span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            NodeList nodesInvoice = Invoice.getChildNodes();
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesInvoice != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> i=0;i&lt;nodesInvoice.getLength();i++)<span style='font-weight:bold;color:#D3171B'>{</span>
+            		Node childNode = nodesInvoice.item(i);
+            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNode.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxTotal"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+            			
+                        NodeList nodesTaxTotal = childNode.getChildNodes();
+                        <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxTotal != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+                        	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> m=0;m&lt;nodesTaxTotal.getLength();m++)<span style='font-weight:bold;color:#D3171B'>{</span>
+                        		Node childNodeTaxTotal = nodesTaxTotal.item(m);
+                        		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNodeTaxTotal.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxSubtotal"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+            			
+				            			<span style='color:#3F7F5F'>//&lt;cbc:TaxableAmount currencyID="PEN"&gt;150.79&lt;/cbc:TaxableAmount&gt;
+</span>				            			Element TaxableAmount = doc.createElement(<span style='color:#2A00FF'>"cbc:TaxableAmount"</span>);
+				            			TaxableAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"150.79"</span>));
+				            			childNodeTaxTotal.appendChild(TaxableAmount);
+				            			TaxableAmount.setAttribute(<span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+				            			
+				        			 	NodeList nodesTaxSubTotal = childNodeTaxTotal.getChildNodes();
+				        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxSubTotal != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+				        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> j=0;j&lt;nodesTaxSubTotal.getLength();j++)<span style='font-weight:bold;color:#D3171B'>{</span>
+				        	            		Node childTaxTotal = nodesTaxSubTotal.item(j);
+				        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childTaxTotal.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxCategory"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+				        	            			
+				        	            			NodeList nodesTaxCategory = childTaxTotal.getChildNodes();
+				        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxCategory != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+				        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> k=0;k&lt;nodesTaxCategory.getLength();k++)<span style='font-weight:bold;color:#D3171B'>{</span>
+				        	        	            		Node childTaxCategory = nodesTaxCategory.item(k);
+				        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childTaxCategory.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxScheme"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+				        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Codigo de tributos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05"&gt;1000&lt;/cbc:ID&gt;
+</span>				        	        	            			
+				        	        	            			NodeList nodesTaxSchema = childTaxCategory.getChildNodes();
+							        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxSchema != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+							        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> x=0;x&lt;nodesTaxSchema.getLength();x++)<span style='font-weight:bold;color:#D3171B'>{</span>
+							        	        	            		Node childTaxScheme = nodesTaxSchema.item(x);
+							        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childTaxScheme.getNodeName().equals(<span style='color:#2A00FF'>"cbc:ID"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+							        	        	            			((Element)childTaxScheme).setAttribute(<span style='color:#2A00FF'>"schemeAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+							        	        	            			((Element)childTaxScheme).setAttribute(<span style='color:#2A00FF'>"schemeName"</span>, <span style='color:#2A00FF'>"Codigo de tributos"</span>);
+							        	        	            			((Element)childTaxScheme).setAttribute(<span style='color:#2A00FF'>"schemeURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05"</span>);
+							        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+							        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+							        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+				        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+				        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+				        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+				        	            			
+				        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+				        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+				        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+            			
+			            		<span style='font-weight:bold;color:#D3171B'>}</span>
+			            	<span style='font-weight:bold;color:#D3171B'>}</span>
+			            <span style='font-weight:bold;color:#D3171B'>}</span>
+            		<span style='font-weight:bold;color:#D3171B'>}</span>
+            		
+            		<span style='font-weight:bold;color:#7B0052;'>if</span>(childNode.getNodeName().equals(<span style='color:#2A00FF'>"cac:LegalMonetaryTotal"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+            			<span style='color:#3F7F5F'>//&lt;cbc:LineExtensionAmount currencyID="PEN"&gt;150.79&lt;/cbc:LineExtensionAmount&gt;
+</span>            			Element LineExtensionAmount = doc.createElement(<span style='color:#2A00FF'>"cbc:LineExtensionAmount"</span>);
+            			LineExtensionAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"150.79"</span>));
+            			childNode.appendChild(LineExtensionAmount);
+            			LineExtensionAmount.setAttribute(<span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            		<span style='font-weight:bold;color:#D3171B'>}</span>
+            		
+            	<span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            <span style='color:#3F7F5F'>//Invoce Lines
+</span>            NodeList listInvoiceLine = doc.getElementsByTagName(<span style='color:#2A00FF'>"cac:InvoiceLine"</span>);
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (listInvoiceLine != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	
+            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> t=0;t&lt;listInvoiceLine.getLength();t++)<span style='font-weight:bold;color:#D3171B'>{</span>
+            		Node nodeInvoiceLine = listInvoiceLine.item(t);
+            		
+            		NodeList nodesInvoiceLine = nodeInvoiceLine.getChildNodes();
+            		<span style='font-weight:bold;color:#7B0052;'>if</span> (nodesInvoiceLine != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+            			<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> i=0;i&lt;nodesInvoiceLine.getLength();i++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	            		Node node = nodesInvoiceLine.item(i);
+    	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(node.getNodeName().equals(<span style='color:#2A00FF'>"cac:PricingReference"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	            			
+    	            			NodeList nodesPricingReference = node.getChildNodes();
+    	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesPricingReference != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> k=0;k&lt;nodesPricingReference.getLength();k++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            		
+    	        	            		Node nodePricingReference = nodesPricingReference.item(k);
+    	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodePricingReference.getNodeName().equals(<span style='color:#2A00FF'>"cac:AlternativeConditionPrice"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            			
+    	        	            			NodeList nodesAlternativeConditionPrice = nodePricingReference.getChildNodes();
+    	        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesAlternativeConditionPrice != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> m=0;m&lt;nodesAlternativeConditionPrice.getLength();m++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            		Node nodeAlternativeConditionPrice = nodesAlternativeConditionPrice.item(m);
+    	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeAlternativeConditionPrice.getNodeName().equals(<span style='color:#2A00FF'>"cbc:PriceTypeCode"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:PriceTypeCode listAgencyName="PE:SUNAT" listName="Tipo de Precio" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo16"&gt;01&lt;/cbc:PriceTypeCode&gt;
+</span>    	        	        	            			
+    	        	        	            			((Element)nodeAlternativeConditionPrice).setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+    	        	        	            			((Element)nodeAlternativeConditionPrice).setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Tipo de Precio"</span>);
+    	        	        	            			((Element)nodeAlternativeConditionPrice).setAttribute(<span style='color:#2A00FF'>"listURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo16"</span>);
+    	        	        	            			
+    	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            
+    	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	            		
+    	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(node.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxTotal"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	            			
+    	            			NodeList nodesTaxTotal = node.getChildNodes();
+    	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxTotal != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> k=0;k&lt;nodesTaxTotal.getLength();k++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            		
+    	        	            		Node nodeTaxTotal = nodesTaxTotal.item(k);
+    	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeTaxTotal.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxSubtotal"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            			
+    	        	            			<span style='color:#3F7F5F'>//&lt;cbc:TaxableAmount currencyID="PEN"&gt;15.63&lt;/cbc:TaxableAmount&gt;	
+</span>    	        	            			Element TaxableAmount = doc.createElement(<span style='color:#2A00FF'>"cbc:TaxableAmount"</span>);
+    	        	            			TaxableAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"15.63"</span>));
+    	        	            			nodeTaxTotal.appendChild(TaxableAmount);
+    	        	            			TaxableAmount.setAttribute(<span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+    	        	            			
+    	        	            			NodeList nodesTaxSubtotal = nodeTaxTotal.getChildNodes();
+    	        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxSubtotal != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> m=0;m&lt;nodesTaxSubtotal.getLength();m++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            		
+    	        	        	            		Node nodeTaxSubtotal = nodesTaxSubtotal.item(m);
+    	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeTaxSubtotal.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxCategory"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            			
+    	        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:Percent&gt;18.0&lt;/cbc:Percent&gt;
+</span>    	        	        	            			Element Percent = doc.createElement(<span style='color:#2A00FF'>"cbc:Percent"</span>);
+    	        	        	            			Percent.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"18.00"</span>));
+    	        	        	            			nodeTaxSubtotal.appendChild(Percent);
+    	        	        	            			
+    	        	        	            			NodeList nodesTaxCategory = nodeTaxSubtotal.getChildNodes();
+    	        	        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxCategory != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> z=0;z&lt;nodesTaxCategory.getLength();z++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	            		
+    	        	        	        	            		Node nodeTaxCategory = nodesTaxCategory.item(z);
+    	        	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeTaxCategory.getNodeName().equals(<span style='color:#2A00FF'>"cbc:TaxExemptionReasonCode"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:TaxExemptionReasonCode listAgencyName="PE:SUNAT" listName="Afectacion del IGV" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo07"&gt;10&lt;/cbc:TaxExemptionReasonCode&gt;
+</span>    	        	        	        	            			((Element)nodeTaxCategory).setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+    	        	        	        	            			((Element)nodeTaxCategory).setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Afectacion del IGV"</span>);
+    	        	        	        	            			((Element)nodeTaxCategory).setAttribute(<span style='color:#2A00FF'>"listURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo07"</span>);
+    	        	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	            		
+    	        	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeTaxCategory.getNodeName().equals(<span style='color:#2A00FF'>"cac:TaxScheme"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	            			
+    	        	        	        	            			NodeList nodesTaxSchema = nodeTaxCategory.getChildNodes();
+    	        	        	        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesTaxSchema != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> p=0;p&lt;nodesTaxSchema.getLength();p++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	        	            		
+    	        	        	        	        	            		Node nodeTaxSchema = nodesTaxSchema.item(p);
+    	        	        	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeTaxSchema.getNodeName().equals(<span style='color:#2A00FF'>"cbc:ID"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Codigo de tributos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05"&gt;1000&lt;/cbc:ID&gt;
+</span>    	        	        	        	        	            			((Element)nodeTaxSchema).setAttribute(<span style='color:#2A00FF'>"schemeAgencyName"</span>, <span style='color:#2A00FF'>"PE:SUNAT"</span>);
+    	        	        	        	        	            			((Element)nodeTaxSchema).setAttribute(<span style='color:#2A00FF'>"schemeName"</span>, <span style='color:#2A00FF'>"Codigo de tributos"</span>);
+    	        	        	        	        	            			((Element)nodeTaxSchema).setAttribute(<span style='color:#2A00FF'>"schemeURI"</span>, <span style='color:#2A00FF'>"urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo05"</span>);
+    	        	        	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	            			
+    	        	        	        	            			
+    	        	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	            		
+    	        	        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            			
+    	        	        	            			
+    	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            		
+    	        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            
+    	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	
+    	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(node.getNodeName().equals(<span style='color:#2A00FF'>"cac:Item"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	            			<span style='color:#3F7F5F'>/*
+    	            			 * &lt;cac:CommodityClassification&gt;
+    	            			 * 	&lt;cbc:ItemClassificationCode listID="UNSPSC" listAgencyName="GS1 US" listName="Item Classification"&gt;90101501&lt;/cbc:ItemClassificationCode&gt;
+    	         				 * &lt;/cac:CommodityClassification&gt;
+    	            			 */</span>
+    	            			Element CommodityClassification = doc.createElement(<span style='color:#2A00FF'>"cac:CommodityClassification"</span>);
+    	         	            node.appendChild(CommodityClassification);
+    	         		            Element ItemClassificationCode = doc.createElement(<span style='color:#2A00FF'>"cbc:ItemClassificationCode"</span>);
+    	         		            ItemClassificationCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"90101501"</span>));<span style='color:#3F7F5F'>//CODIGO DE PRODUCTO - 90101501-RESTAURANTES
+</span>    	         		            <span style='color:#3F7F5F'>//90-SERVICIOS DE VIAJES, ALIMENTACIÓN, ALOJAMIENTO Y ENTRETENIMIENTO
+</span>    	         		            <span style='color:#3F7F5F'>//9010-RESTAURANTES Y CATERING (SERVICIOS DE COMIDAS Y BEBIDAS)
+</span>    	         		            <span style='color:#3F7F5F'>//901015-ESTABLECIMIENTOS PARA COMER Y BEBER
+</span>    	         		            CommodityClassification.appendChild(ItemClassificationCode);
+    	         		            
+    	         		            ItemClassificationCode.setAttribute(<span style='color:#2A00FF'>"listID"</span>, <span style='color:#2A00FF'>"UNSPSC"</span>);<span style='color:#3F7F5F'>//UNSPSC - Clasificador de Bienes y Servicios
+</span>    	         		            ItemClassificationCode.setAttribute(<span style='color:#2A00FF'>"listAgencyName"</span>, <span style='color:#2A00FF'>"GS1 US"</span>);
+    	         		            ItemClassificationCode.setAttribute(<span style='color:#2A00FF'>"listName"</span>, <span style='color:#2A00FF'>"Item Classification"</span>);
+    	            			
+    	            			NodeList nodesItem = node.getChildNodes();
+    	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesItem != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> k=0;k&lt;nodesItem.getLength();k++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            		
+    	        	            		Node nodeItem = nodesItem.item(k);
+    	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeItem.getNodeName().equals(<span style='color:#2A00FF'>"cac:SellersItemIdentification"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	            			
+    	        	            			NodeList nodesSellersItemIdentification = nodeItem.getChildNodes();
+    	        	        	            <span style='font-weight:bold;color:#7B0052;'>if</span> (nodesSellersItemIdentification != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            	<span style='font-weight:bold;color:#7B0052;'>for</span>(<span style='font-weight:bold;color:#7B0052;'>int</span> m=0;m&lt;nodesSellersItemIdentification.getLength();m++)<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            		
+    	        	        	            		Node nodeSellersItemIdentification = nodesSellersItemIdentification.item(m);
+    	        	        	            		<span style='font-weight:bold;color:#7B0052;'>if</span>(nodeSellersItemIdentification.getNodeName().equals(<span style='color:#2A00FF'>"cbc:ID"</span>))<span style='font-weight:bold;color:#D3171B'>{</span>
+    	        	        	            			<span style='color:#3F7F5F'>//&lt;cbc:ID&gt;2210004&lt;/cbc:ID&gt;
+</span>    	        	        	            			nodeSellersItemIdentification.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"2210004"</span>));
+    	        	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	        	            
+    	        	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+    	        	            <span style='font-weight:bold;color:#D3171B'>}</span>
+    	            			
+    	            		<span style='font-weight:bold;color:#D3171B'>}</span>
+    	            	<span style='font-weight:bold;color:#D3171B'>}</span>
+            		<span style='font-weight:bold;color:#D3171B'>}</span>
+            		
+            	<span style='font-weight:bold;color:#D3171B'>}</span>
+	            	
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            
+		    <span style='color:#3F7F5F'>// create the xml file
+</span>            <span style='color:#3F7F5F'>//transform the DOM Object to an XML File
+</span>		    TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource domSource = <span style='font-weight:bold;color:#7B0052;'>new</span> DOMSource(doc);
+            StreamResult streamResult = <span style='font-weight:bold;color:#7B0052;'>new</span> StreamResult(<span style='font-weight:bold;color:#7B0052;'>new</span> File(xmlFilePath_ubl21));
+ 
+            <span style='color:#3F7F5F'>// If you use
+</span>            <span style='color:#3F7F5F'>// StreamResult result = new StreamResult(System.out);
+</span>            <span style='color:#3F7F5F'>// the output will be pushed to the standard output ...
+</span>            <span style='color:#3F7F5F'>// You can use that for debugging 
+</span>            transformer.transform(domSource, streamResult);
+            
+            System.out.println(<span style='color:#2A00FF'>"Done creating XML File"</span>);
+		            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

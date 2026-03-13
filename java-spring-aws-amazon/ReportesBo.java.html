@@ -1,0 +1,786 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.business;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.CallableStatement;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.Connection;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.PreparedStatement;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.ResultSet;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.SQLException;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.ArrayList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.Constante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.Empresa;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.dao.ConnectionFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ConsultaDetalleOrdenes;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ConsultaEstadoOrdenes;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ConsultaPagos;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> ReportesBo <span style='font-weight:bold;color:#D3171B'>{</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;Integer&gt; listarIdComprobante(String fechaIni,String fechaFin)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;Integer&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;Integer&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+	
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT c.id_comprobante "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.comprobante c "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE c.fecha_comprobante BETWEEN convert(datetime, ?, 103) AND convert(datetime, ?, 103) and c.estado=2 "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setString(1, fechaIni);
+            ps.setString(2, fechaFin);
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	Integer idComprobante=rs.getInt(<span style='color:#2A00FF'>"id_comprobante"</span>);
+            	lista.add(idComprobante);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaPagos&gt; buscarReportePagosByFechaGuia(String fechaGuiaInicio,String fechaGuiaFin,Integer idListaPrecio,Integer idFormaPago)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaPagos&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaPagos&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+	
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT p.id_pago,c.id_comprobante,c.seq_mes,td.denominacion tipo_documento,e.nro_documento,e.denominacion denominacion_cliente,    "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),c.fecha_comprobante,103) fecha_comprobante,c.numero_comprobante,f.denominacion denominacion_forma_pago, "</span>); 
+            query.append(<span style='color:#2A00FF'>"ISNULL(j.denominacion,'') denominacion_tipo_tarjeta,p.numero_tarjeta, "</span>); 
+            query.append(<span style='color:#2A00FF'>"t.denominacion denominacion_tipo_moneda,  "</span>);
+            query.append(<span style='color:#2A00FF'>"dbo.getDateTimeAMPM(p.fechahora_pago)fechahora_pago, "</span>); 
+            query.append(<span style='color:#2A00FF'>"COALESCE(c.total_general,0) monto_pago, "</span>); 
+            query.append(<span style='color:#2A00FF'>"u.username,c.id_tipo_comprobante  "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.comprobante c "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.cliente e ON (e.id_cliente=c.id_cliente)  "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.tipo_documento td ON (td.id_tipo_documento=e.id_tipo_documento) "</span>); 
+            query.append(<span style='color:#2A00FF'>"left JOIN dbo.pago p ON (c.id_comprobante=p.id_comprobante)  "</span>);
+            query.append(<span style='color:#2A00FF'>"left JOIN dbo.forma_pago f ON (p.id_forma_pago=f.id_forma_pago)  "</span>);
+            query.append(<span style='color:#2A00FF'>"left JOIN dbo.tipo_moneda t ON (t.id_tipo_moneda=p.id_tipo_moneda) "</span>); 
+            query.append(<span style='color:#2A00FF'>"left JOIN dbo.usuario u ON (u.id_usuario=p.audit_usuarioid)  "</span>);
+            query.append(<span style='color:#2A00FF'>"LEFT JOIN dbo.tipo_tarjeta j ON (j.id_tipo_tarjeta=p.id_tipo_tarjeta) "</span>); 
+            query.append(<span style='color:#2A00FF'>"WHERE c.estado=2 and c.fecha_comprobante BETWEEN ? AND ? "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND e.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_lista_precio = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idFormaPago!=null&&idFormaPago&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND p.id_forma_pago = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            query.append(<span style='color:#2A00FF'>"ORDER BY c.seq_mes DESC "</span>);
+            
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=1;
+            ps = conn.prepareStatement(query.toString());
+            ps.setDate(index++,Util.stringToDate(fechaGuiaInicio));
+            ps.setDate(index++,Util.stringToDate(fechaGuiaFin));
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idListaPrecio);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idFormaPago!=null&&idFormaPago&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idFormaPago);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaPagos consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaPagos(); 
+            	consulta.setIdPago(rs.getInt(<span style='color:#2A00FF'>"id_pago"</span>));
+            	consulta.setIdComprobante(rs.getInt(<span style='color:#2A00FF'>"id_comprobante"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaComprobante(rs.getString(<span style='color:#2A00FF'>"fecha_comprobante"</span>));
+            	consulta.setNumeroComprobante(rs.getString(<span style='color:#2A00FF'>"numero_comprobante"</span>));
+            	consulta.setDenominacionFormaPago(rs.getString(<span style='color:#2A00FF'>"denominacion_forma_pago"</span>));
+            	consulta.setDenominacionTipoTarjeta(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_tarjeta"</span>));
+            	consulta.setNumeroTarjeta(rs.getString(<span style='color:#2A00FF'>"numero_tarjeta"</span>));
+            	consulta.setDenominacionTipoMoneda(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_moneda"</span>));
+            	consulta.setFechaHoraPago(rs.getString(<span style='color:#2A00FF'>"fechahora_pago"</span>));
+            	consulta.setMontoPago(rs.getDouble(<span style='color:#2A00FF'>"monto_pago"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"username"</span>));
+            	<span style='color:#3F7F5F'>//--
+</span>            	consulta.setSeqMes(rs.getInt(<span style='color:#2A00FF'>"seq_mes"</span>));
+            	consulta.setIdTipoComprobante(rs.getInt(<span style='color:#2A00FF'>"id_tipo_comprobante"</span>));
+            	<span style='color:#3F7F5F'>//--
+</span>            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaEstadoOrdenes&gt; buscarReporteEstadoOrdenesByIdGuia(Integer idGuiaIni,Integer idGuiaFin,Integer idListaPrecio,Integer estadoEntrega)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaEstadoOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaEstadoOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+	
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,dbo.getDateTimeAMPM(g.fecha_entrega) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"lp.denominacion denominacion_lista_precio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion denominacion_prioridad,g.comentario, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.total_descuento,g.total_recargo,g.total_general,g.totalneto, "</span>);
+            query.append(<span style='color:#2A00FF'>"u.usuario "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia g "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.lista_precio lp ON (g.id_lista_precio=lp.id_lista_precio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.prioridad p ON (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE g.id_guia BETWEEN ? AND ? "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_lista_precio = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND isnull(g.estado_entrega,0) = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            query.append(<span style='color:#2A00FF'>" AND g.estado = 2 "</span>);<span style='color:#3F7F5F'>//Completado
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, idGuiaIni.intValue());
+            ps.setInt(2, idGuiaFin.intValue());
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=3;
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idListaPrecio);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, estadoEntrega);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaEstadoOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaEstadoOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setListaPrecio(rs.getString(<span style='color:#2A00FF'>"denominacion_lista_precio"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"denominacion_prioridad"</span>));
+            	consulta.setComentario(rs.getString(<span style='color:#2A00FF'>"comentario"</span>));
+            	consulta.setTotalDescuento(rs.getDouble(<span style='color:#2A00FF'>"total_descuento"</span>));
+            	consulta.setTotalRecargo(rs.getDouble(<span style='color:#2A00FF'>"total_recargo"</span>));
+            	consulta.setTotalGeneral(rs.getDouble(<span style='color:#2A00FF'>"total_general"</span>));
+            	consulta.setTotalNeto(rs.getDouble(<span style='color:#2A00FF'>"totalneto"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"usuario"</span>));
+            	
+            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaEstadoOrdenes&gt; buscarReporteEstadoOrdenesByFechaGuia(String fechaGuiaIni,String fechaGuiaFin,Integer idListaPrecio,Integer estadoEntrega)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaEstadoOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaEstadoOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,dbo.getDateTimeAMPM(g.fecha_entrega) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"lp.denominacion denominacion_lista_precio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion denominacion_prioridad,g.comentario, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.total_descuento,g.total_recargo,g.total_general,g.totalneto, "</span>);
+            query.append(<span style='color:#2A00FF'>"u.username "</span>);
+            query.append(<span style='color:#2A00FF'>",(CASE WHEN ISNULL(g.estado_entrega,0)=1 THEN 'ENTREGADO' WHEN ISNULL(g.estado_entrega,0)=2 THEN 'PREPARADO' ELSE 'PENDIENTE' END) estado_entrega "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia g "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.lista_precio lp ON (g.id_lista_precio=lp.id_lista_precio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.prioridad p ON (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE g.fecha_guia BETWEEN ? AND ? "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_lista_precio = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND isnull(g.estado_entrega,0) = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            query.append(<span style='color:#2A00FF'>" AND g.estado = 2 "</span>);<span style='color:#3F7F5F'>//Completado
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setDate(1, Util.stringToDate(fechaGuiaIni));
+            ps.setDate(2, Util.stringToDate(fechaGuiaFin));
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=3;
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idListaPrecio);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, estadoEntrega);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaEstadoOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaEstadoOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setListaPrecio(rs.getString(<span style='color:#2A00FF'>"denominacion_lista_precio"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"denominacion_prioridad"</span>));
+            	consulta.setComentario(rs.getString(<span style='color:#2A00FF'>"comentario"</span>));
+            	consulta.setTotalDescuento(rs.getDouble(<span style='color:#2A00FF'>"total_descuento"</span>));
+            	consulta.setTotalRecargo(rs.getDouble(<span style='color:#2A00FF'>"total_recargo"</span>));
+            	consulta.setTotalGeneral(rs.getDouble(<span style='color:#2A00FF'>"total_general"</span>));
+            	consulta.setTotalNeto(rs.getDouble(<span style='color:#2A00FF'>"totalneto"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"username"</span>));
+            	consulta.setEstadoEntrega(rs.getString(<span style='color:#2A00FF'>"estado_entrega"</span>));
+            	
+            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaDetalleOrdenes&gt; buscarReporteDetalleOrdenesByIdGuia(Integer idGuiaIni,Integer idGuiaFin,Integer idListaPrecio,Integer estadoEntrega,Integer idClasificacion)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaDetalleOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaDetalleOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+	
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT gd.id_guia_detalle,g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,convert(varchar(20),g.fecha_entrega,103) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.comentario comentario_guia,u.usuario, "</span>);
+            query.append(<span style='color:#2A00FF'>"s.denominacion servicio,s.descripcion descripcion_servicio, "</span>);
+            query.append(<span style='color:#2A00FF'>"gd.cantidad,gd.descripcion detalle_servicio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion prioridad,s.marca clase "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia_detalle gd "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.servicio s ON (s.id_servicio=gd.id_servicio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.guia g ON (gd.id_guia=G.id_guia) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.prioridad p on (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE g.id_guia BETWEEN ? AND ? "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND s.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_lista_precio = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND isnull(g.estado_entrega,0) = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, idGuiaIni.intValue());
+            ps.setInt(2, idGuiaFin.intValue());
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=3;
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idListaPrecio);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, estadoEntrega);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaDetalleOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaDetalleOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"prioridad"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"usuario"</span>));
+            	
+            	consulta.setIdDetalleGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia_detalle"</span>));
+            	consulta.setComentarioGuia(rs.getString(<span style='color:#2A00FF'>"comentario_guia"</span>));
+            	consulta.setServicio(rs.getString(<span style='color:#2A00FF'>"servicio"</span>));
+            	consulta.setDescripcionServicio(rs.getString(<span style='color:#2A00FF'>"descripcion_servicio"</span>));
+            	consulta.setCantidad(rs.getDouble(<span style='color:#2A00FF'>"cantidad"</span>));
+            	consulta.setDetalleServicio(rs.getString(<span style='color:#2A00FF'>"detalle_servicio"</span>));
+            	
+            	consulta.setClase(rs.getString(<span style='color:#2A00FF'>"clase"</span>));
+            	
+            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaDetalleOrdenes&gt; buscarReporteDetalleOrdenesByFechaGuia(String fechaGuiaIni,String fechaGuiaFin,Integer idListaPrecio,Integer estadoEntrega,Integer idClasificacion)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaDetalleOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaDetalleOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+	
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT gd.id_guia_detalle,g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,convert(varchar(20),g.fecha_entrega,103) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.comentario comentario_guia,u.username, "</span>);
+            query.append(<span style='color:#2A00FF'>"s.denominacion servicio,s.descripcion descripcion_servicio, "</span>);
+            query.append(<span style='color:#2A00FF'>"gd.cantidad,gd.descripcion detalle_servicio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion prioridad,s.marca clase "</span>);
+            query.append(<span style='color:#2A00FF'>",(CASE WHEN ISNULL(g.estado_entrega,0)=1 THEN 'ENTREGADO' WHEN ISNULL(g.estado_entrega,0)=2 THEN 'PREPARADO' ELSE 'PENDIENTE' END) estado_entrega "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia_detalle gd "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.servicio s ON (s.id_servicio=gd.id_servicio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.guia g ON (gd.id_guia=G.id_guia) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.prioridad p on (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE g.fecha_guia BETWEEN ? AND ? "</span>);
+            query.append(<span style='color:#2A00FF'>"AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND s.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_lista_precio = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND isnull(g.estado_entrega,0) = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idClasificacion!=null&&idClasificacion&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND s.marca = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            query.append(<span style='color:#2A00FF'>" AND g.estado = 2 and gd.estado=1 "</span>);<span style='color:#3F7F5F'>//Completado
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setDate(1, Util.stringToDate(fechaGuiaIni));
+            ps.setDate(2, Util.stringToDate(fechaGuiaFin));
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=3;
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idListaPrecio!=null&&idListaPrecio&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idListaPrecio);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(estadoEntrega!=null&&estadoEntrega&lt;9)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, estadoEntrega);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idClasificacion!=null&&idClasificacion&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setString(index++, idClasificacion==1?Constante.DEN_CLASIF_VALET_EXT:Constante.DEN_CLASIF_ADREDOMERO);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaDetalleOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaDetalleOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"prioridad"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"username"</span>));
+            	
+            	consulta.setIdDetalleGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia_detalle"</span>));
+            	consulta.setComentarioGuia(rs.getString(<span style='color:#2A00FF'>"comentario_guia"</span>));
+            	consulta.setServicio(rs.getString(<span style='color:#2A00FF'>"servicio"</span>));
+            	consulta.setDescripcionServicio(rs.getString(<span style='color:#2A00FF'>"descripcion_servicio"</span>));
+            	consulta.setCantidad(rs.getDouble(<span style='color:#2A00FF'>"cantidad"</span>));
+            	consulta.setDetalleServicio(rs.getString(<span style='color:#2A00FF'>"detalle_servicio"</span>));
+            	
+            	consulta.setClase(rs.getString(<span style='color:#2A00FF'>"clase"</span>));
+            	consulta.setEstadoEntrega(rs.getString(<span style='color:#2A00FF'>"estado_entrega"</span>));
+            	
+            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	
+	
+	
+	
+	
+	
+	<span style='color:#3F5FBF'>/**
+	 * corregir esta vaina
+	 */</span>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<span style='color:#3F5FBF'>/**
+	 * Lista de guias 
+	 */</span>
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaEstadoOrdenes&gt; buscarListaGuiaByFechaGuia(Integer idCliente,Integer idGrupo)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaEstadoOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaEstadoOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,dbo.getDateTimeAMPM(g.fecha_entrega) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"lp.denominacion denominacion_lista_precio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion denominacion_prioridad,g.comentario, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.total_descuento,g.total_recargo,g.total_general,g.totalneto, "</span>);
+            query.append(<span style='color:#2A00FF'>"u.username, "</span>);
+            query.append(<span style='color:#2A00FF'>"c.id_cliente "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia g "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.lista_precio lp ON (g.id_lista_precio=lp.id_lista_precio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.prioridad p ON (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"left join dbo.guia_comprobante gc ON (gc.id_guia=g.id_guia) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE (ISNULL(gc.id_guia,0)=0) "</span>);
+            query.append(<span style='color:#2A00FF'>"AND g.id_guia NOT IN (SELECT id_guia from dbo.guia_grupo where id_grupo=? and estado=1) "</span>);
+            query.append(<span style='color:#2A00FF'>" AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idCliente!=null&&idCliente&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	query.append(<span style='color:#2A00FF'>" AND g.id_cliente = ? "</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            	
+            query.append(<span style='color:#2A00FF'>" AND g.estado = 2 "</span>);<span style='color:#3F7F5F'>//Completado
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            
+            <span style='font-weight:bold;color:#7B0052;'>int</span> index=1;
+            ps.setInt(index++, idGrupo);
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(idCliente!=null&&idCliente&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ps.setInt(index++, idCliente);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaEstadoOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaEstadoOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setListaPrecio(rs.getString(<span style='color:#2A00FF'>"denominacion_lista_precio"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"denominacion_prioridad"</span>));
+            	consulta.setComentario(rs.getString(<span style='color:#2A00FF'>"comentario"</span>));
+            	consulta.setTotalDescuento(rs.getDouble(<span style='color:#2A00FF'>"total_descuento"</span>));
+            	consulta.setTotalRecargo(rs.getDouble(<span style='color:#2A00FF'>"total_recargo"</span>));
+            	consulta.setTotalGeneral(rs.getDouble(<span style='color:#2A00FF'>"total_general"</span>));
+            	consulta.setTotalNeto(rs.getDouble(<span style='color:#2A00FF'>"totalneto"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"username"</span>));
+            	consulta.setIdCliente(rs.getInt(<span style='color:#2A00FF'>"id_cliente"</span>));
+            	lista.add(consulta);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> List&lt;ConsultaEstadoOrdenes&gt; listarGuiaByGrupo(Integer idGrupo)<span style='font-weight:bold;color:#D3171B'>{</span>
+		List&lt;ConsultaEstadoOrdenes&gt; lista = <span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;ConsultaEstadoOrdenes&gt;();
+		
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT g.id_guia,g.seq_guia numero_guia,tc.abreviado denominacion_tipo_cliente,td.denominacion denominacion_tipo_documento,c.nro_documento ,c.denominacion denominacion_cliente, "</span>);
+            query.append(<span style='color:#2A00FF'>"convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,dbo.getDateTimeAMPM(g.fecha_entrega) fecha_entrega, "</span>);
+            query.append(<span style='color:#2A00FF'>"lp.denominacion denominacion_lista_precio, "</span>);
+            query.append(<span style='color:#2A00FF'>"p.denominacion denominacion_prioridad,g.comentario, "</span>);
+            query.append(<span style='color:#2A00FF'>"g.total_descuento,g.total_recargo,g.total_general,g.totalneto, "</span>);
+            query.append(<span style='color:#2A00FF'>"u.username "</span>);
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia g "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.guia_grupo gg ON (gg.id_guia=g.id_guia and gg.estado=1) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.cliente c ON (c.id_cliente=g.id_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_cliente tc ON (tc.id_tipo_cliente=c.id_tipo_cliente) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.tipo_documento td ON (td.id_tipo_documento=c.id_tipo_documento) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.lista_precio lp ON (g.id_lista_precio=lp.id_lista_precio) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.prioridad p ON (p.id_prioridad=g.id_prioridad) "</span>);
+            query.append(<span style='color:#2A00FF'>"inner join dbo.usuario u ON (u.id_usuario=g.audit_usuarioid) "</span>);
+            query.append(<span style='color:#2A00FF'>"WHERE gg.id_grupo=? "</span>);<span style='color:#3F7F5F'>//Completado
+</span>            query.append(<span style='color:#2A00FF'>" AND c.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>" AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            query.append(<span style='color:#2A00FF'>"AND u.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, idGrupo);
+            
+            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>while</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	ConsultaEstadoOrdenes consulta=<span style='font-weight:bold;color:#7B0052;'>new</span> ConsultaEstadoOrdenes(); 
+            	consulta.setIdGuia(rs.getInt(<span style='color:#2A00FF'>"id_guia"</span>));
+            	consulta.setNroGuia(rs.getString(<span style='color:#2A00FF'>"numero_guia"</span>));
+            	consulta.setTipoCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_cliente"</span>));
+            	consulta.setTipoDocumento(rs.getString(<span style='color:#2A00FF'>"denominacion_tipo_documento"</span>));
+            	consulta.setNroDocumento(rs.getString(<span style='color:#2A00FF'>"nro_documento"</span>));
+            	consulta.setDenominacionCliente(rs.getString(<span style='color:#2A00FF'>"denominacion_cliente"</span>));
+            	consulta.setFechaGuia(rs.getString(<span style='color:#2A00FF'>"fecha_guia"</span>));
+            	consulta.setFechaComprometida(rs.getString(<span style='color:#2A00FF'>"fecha_comprometida"</span>));
+            	consulta.setFechaEntrega(rs.getString(<span style='color:#2A00FF'>"fecha_entrega"</span>));
+            	consulta.setListaPrecio(rs.getString(<span style='color:#2A00FF'>"denominacion_lista_precio"</span>));
+            	consulta.setPrioridad(rs.getString(<span style='color:#2A00FF'>"denominacion_prioridad"</span>));
+            	consulta.setComentario(rs.getString(<span style='color:#2A00FF'>"comentario"</span>));
+            	consulta.setTotalDescuento(rs.getDouble(<span style='color:#2A00FF'>"total_descuento"</span>));
+            	consulta.setTotalRecargo(rs.getDouble(<span style='color:#2A00FF'>"total_recargo"</span>));
+            	consulta.setTotalGeneral(rs.getDouble(<span style='color:#2A00FF'>"total_general"</span>));
+            	consulta.setTotalNeto(rs.getDouble(<span style='color:#2A00FF'>"totalneto"</span>));
+            	consulta.setUsuario(rs.getString(<span style='color:#2A00FF'>"username"</span>));
+           		lista.add(consulta);	
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> lista;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> Integer getIdGrupo()<span style='font-weight:bold;color:#D3171B'>{</span>
+		CallableStatement cs = <span style='font-weight:bold;color:#7B0052;'>null</span>;
+		
+		Integer idGrupo=0;
+		
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"{ call dbo.GET_ID_GRUPO(?) }"</span>);
+            
+            cs = conn.prepareCall(query.toString());
+            cs.registerOutParameter(1, java.sql.Types.VARCHAR);  
+            <span style='color:#3F7F5F'>//--
+</span>            cs.execute();
+            idGrupo=cs.getInt(1);
+              
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (cs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>cs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> idGrupo;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> Integer obtenerClienteGrupo(Integer pidGrupo)<span style='font-weight:bold;color:#D3171B'>{</span>
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		Integer pk=0;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"SELECT isnull(max(g.id_cliente),0) id_cliente "</span>); 
+            query.append(<span style='color:#2A00FF'>"FROM dbo.guia_grupo gg  "</span>);
+            query.append(<span style='color:#2A00FF'>"INNER JOIN dbo.guia g on (g.id_guia=gg.id_guia) "</span>); 
+            query.append(<span style='color:#2A00FF'>"WHERE gg.id_grupo=? "</span>);
+            query.append(<span style='color:#2A00FF'>" AND g.id_empresa="</span>).append(Empresa.getInstance().ID_EMPRESA).append(<span style='color:#2A00FF'>" "</span>);<span style='color:#3F7F5F'>//-- FILTRO POR EMPRESA
+</span>            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, pidGrupo);
+            <span style='color:#3F7F5F'>//--
+</span>            rs = ps.executeQuery();
+            
+            <span style='font-weight:bold;color:#7B0052;'>if</span>(rs.next())<span style='font-weight:bold;color:#D3171B'>{</span>
+            	pk=rs.getInt(<span style='color:#2A00FF'>"id_cliente"</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> pk;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> Integer registraGrupoGuia(Integer idGuia,Integer idGrupo,Usuario pUsuario)<span style='font-weight:bold;color:#D3171B'>{</span>
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		Integer pk=0;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"INSERT INTO dbo.guia_grupo(id_guia,id_grupo,audit_fecha,estado)VALUES(?,?,getdate(),1) "</span>);
+            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, idGuia);
+            ps.setInt(2, idGrupo);
+            <span style='color:#3F7F5F'>//--
+</span>            <span style='font-weight:bold;color:#7B0052;'>if</span>(ps.executeUpdate()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> pk;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> Integer eliminaGrupoGuia(Integer idGuia,Integer idGrupo,Usuario pUsuario)<span style='font-weight:bold;color:#D3171B'>{</span>
+		PreparedStatement ps=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		ResultSet rs=<span style='font-weight:bold;color:#7B0052;'>null</span>;
+		Integer pk=0;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Connection conn = ConnectionFactory.getInstance().getConnection();
+            
+            StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            query.append(<span style='color:#2A00FF'>"DELETE FROM dbo.guia_grupo where id_guia=? and id_grupo=? "</span>);
+            
+            ps = conn.prepareStatement(query.toString());
+            ps.setInt(1, idGuia);
+            ps.setInt(2, idGrupo);
+            <span style='color:#3F7F5F'>//--
+</span>            <span style='font-weight:bold;color:#7B0052;'>if</span>(ps.executeUpdate()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(e);
+        <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>finally</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	<span style='font-weight:bold;color:#7B0052;'>if</span> (ps != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>ps.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (rs != <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span><span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>rs.close();<span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (SQLException e) <span style='font-weight:bold;color:#D3171B'>{</span>e.printStackTrace();<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        
+        <span style='font-weight:bold;color:#7B0052;'>return</span> pk;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

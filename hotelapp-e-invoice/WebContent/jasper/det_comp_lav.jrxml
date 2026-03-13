@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cab_fact_lav_subreport1" language="groovy" pageWidth="421" pageHeight="595" columnWidth="421" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="c68fb69b-448f-498d-9d8e-208018fb1e88">
+	<property name="ireport.zoom" value="2.1435888100000016"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_ID_COMPROBANTE_PADRE" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select d.cantidad,s.denominacion denominacion_servicio,d.precio_unitario,d.descuento,d.total_linea subtotal
+from dbo.comprobante_detalle d
+inner join dbo.servicio s on (s.id_servicio=d.id_servicio)
+where d.id_comprobante=$P{P_ID_COMPROBANTE_PADRE}]]>
+	</queryString>
+	<field name="cantidad" class="java.lang.Integer"/>
+	<field name="denominacion_servicio" class="java.lang.String"/>
+	<field name="precio_unitario" class="java.math.BigDecimal"/>
+	<field name="subtotal" class="java.math.BigDecimal"/>
+	<group name="cantidad">
+		<groupExpression><![CDATA[$F{cantidad}]]></groupExpression>
+	</group>
+	<group name="denominacion_servicio">
+		<groupExpression><![CDATA[$F{denominacion_servicio}]]></groupExpression>
+	</group>
+	<group name="precio_unitario">
+		<groupExpression><![CDATA[$F{precio_unitario}]]></groupExpression>
+	</group>
+	<group name="subtotal">
+		<groupExpression><![CDATA[$F{subtotal}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement x="5" y="1" width="30" height="8" uuid="bfd40bb0-b31e-4ecb-8d17-f552ea158530"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="52" y="1" width="201" height="8" uuid="9ae48c29-8ec5-45ae-b2a8-344c99090e0f"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion_servicio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="253" y="1" width="30" height="8" uuid="208d0fd1-6130-4134-8772-debdabf23e04"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{precio_unitario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="343" y="1" width="30" height="8" uuid="9ba99a66-1107-40ca-b94c-aac2d12db418"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

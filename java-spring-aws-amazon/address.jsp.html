@@ -1,0 +1,132 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'>&lt;%@page contentType=<span style='color:#2A00FF'>"text/html; charset=UTF-8"</span> pageEncoding=<span style='color:#2A00FF'>"UTF-8"</span> %&gt;
+&lt;%@ include file=<span style='color:#2A00FF'>"/common/taglibs.jsp"</span>%&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=<span style='color:#2A00FF'>"en"</span>&gt;
+&lt;head&gt;
+	&lt;meta http-equiv=<span style='color:#2A00FF'>"Content-Type"</span> content=<span style='color:#2A00FF'>"text/html; charset=UTF-8"</span>&gt;
+	&lt;link id=<span style='color:#2A00FF'>"contextPathHolder"</span> data-contextPath=<span style='color:#2A00FF'>"${pageContext.request.contextPath}"</span>/&gt;
+	&lt;meta http-equiv=<span style='color:#2A00FF'>"X-UA-Compatible"</span> content=<span style='color:#2A00FF'>"IE=edge"</span>&gt;
+
+	&lt;title&gt;EFACTURE | Java JEE - Spring & AWS Amazon&lt;/title&gt;
+	&lt;meta http-equiv=<span style='color:#2A00FF'>"X-UA-Compatible"</span> content=<span style='color:#2A00FF'>"IE=edge"</span>&gt;
+	&lt;meta charset=<span style='color:#2A00FF'>"utf-8"</span>&gt;
+	&lt;meta name=<span style='color:#2A00FF'>"title"</span> content=<span style='color:#2A00FF'>"EFACTURE | Java JEE - Spring & AWS Amazon"</span>&gt;
+	&lt;meta name=<span style='color:#2A00FF'>"viewport"</span> content=<span style='color:#2A00FF'>"width=device-width, initial-scale=1"</span> /&gt;
+	&lt;meta name=<span style='color:#2A00FF'>"description"</span> content=<span style='color:#2A00FF'>"Desarrolla aplicaciones web empresariales a partir de un framework profesional Java JEE - Spring | Garantiza el desempeño y la disponibilidad de tus aplicaciones web con AWS Amazon Cloud | Protege los datos e incrementa la confianza de tus aplicaciones web con certificados SSL para HTTPS."</span> /&gt;
+	&lt;meta name=<span style='color:#2A00FF'>"author"</span> content=<span style='color:#2A00FF'>""</span> /&gt;
+	&lt;meta http-equiv=<span style='color:#2A00FF'>"Content-Type"</span> content=<span style='color:#2A00FF'>"text/html; charset=UTF-8"</span>&gt;
+
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jquery-ui/css/no-theme/jquery-ui-1.10.3.custom.min.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/font-icons/entypo/css/entypo.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/bootstrap.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/neon-core.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/neon-theme.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/neon-forms.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/custom.css<span style='color:#2A00FF'>"/&gt;"</span>&gt;
+	
+	&lt;script type=<span style='color:#2A00FF'>"text/javascript"</span> src=<span style='color:#2A00FF'>"https://code.jquery.com/jquery-1.12.4.js"</span>&gt;&lt;/script&gt;
+	
+	&lt;style&gt;
+		.green-border <span style='font-weight:bold;color:#D3171B'>{</span>
+		  border: 1px solid green !important;  
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		
+		input:required:focus <span style='font-weight:bold;color:#D3171B'>{</span>
+		  border: 2px solid red;
+		  outline: none;
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		
+		select:required:focus <span style='font-weight:bold;color:#D3171B'>{</span>
+		  border: 2px solid red;
+		  outline: none;
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		
+		textarea:required:focus <span style='font-weight:bold;color:#D3171B'>{</span>
+		  border: 2px solid red;
+		  outline: none;
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		
+		.pac-container <span style='font-weight:bold;color:#D3171B'>{</span>
+		   z-index: 10000 !important;
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		.ui-autocomplete <span style='font-weight:bold;color:#D3171B'>{</span>
+		    z-index: 1051 !important;
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+	&lt;/style&gt;
+	
+&lt;/head&gt;
+
+&lt;body class=<span style='color:#2A00FF'>"page-body"</span>&gt;
+		&lt;div class=<span style='color:#2A00FF'>"container"</span>&gt;
+			&lt;div class=<span style='color:#2A00FF'>"row"</span>&gt;
+				&lt;div class=<span style='color:#2A00FF'>"col-md-12"</span>&gt;
+					&lt;div class=<span style='color:#2A00FF'>"form-group"</span>&gt;
+						    &lt;label class=<span style='color:#2A00FF'>"control-label control-label-left col-sm-3"</span> &gt;Direccion:&lt;/label&gt;
+							&lt;div class=<span style='color:#2A00FF'>"controls col-sm-9"</span>&gt;
+								&lt;input id=<span style='color:#2A00FF'>"map-search"</span> placeholder=<span style='color:#2A00FF'>""</span> required=<span style='color:#2A00FF'>"required"</span> size=<span style='color:#2A00FF'>"100"</span> maxlength=<span style='color:#2A00FF'>"100"</span> type=<span style='color:#2A00FF'>"text"</span> class=<span style='color:#2A00FF'>"form-control k-textbox"</span> data-role=<span style='color:#2A00FF'>"text"</span> style=<span style='color:#2A00FF'>"text-transform: uppercase"</span>&gt;
+			            	&lt;/div&gt;
+					&lt;/div&gt;
+				&lt;/div&gt;
+			&lt;/div&gt;
+			
+			&lt;div class=<span style='color:#2A00FF'>"row"</span>&gt;
+				&lt;div class=<span style='color:#2A00FF'>"col-md-12"</span>&gt;
+					&lt;div class=<span style='color:#2A00FF'>"form-group"</span>&gt;
+						&lt;div class=<span style='color:#2A00FF'>"controls col-sm-12"</span> style=<span style='color:#2A00FF'>"width:100%;height:200px"</span>  id=<span style='color:#2A00FF'>"map-canvas"</span>&gt;&lt;/div&gt;
+						&lt;input type=<span style='color:#2A00FF'>"hidden"</span> id=<span style='color:#2A00FF'>"hLatitude"</span> class=<span style='color:#2A00FF'>"latitude"</span>&gt;
+						&lt;input type=<span style='color:#2A00FF'>"hidden"</span> id=<span style='color:#2A00FF'>"hLongitude"</span> class=<span style='color:#2A00FF'>"longitude"</span>&gt;
+						&lt;input type=<span style='color:#2A00FF'>"hidden"</span> class=<span style='color:#2A00FF'>"reg-input-city"</span> placeholder=<span style='color:#2A00FF'>"City"</span>&gt;
+					&lt;/div&gt;
+				&lt;/div&gt;
+			&lt;/div&gt;	
+		&lt;/div&gt;			
+
+	&lt;script&gt;
+			$(function()<span style='font-weight:bold;color:#D3171B'>{</span>
+		        $(<span style='color:#2A00FF'>'input:required,textarea:required,select:required'</span>).on(<span style='color:#2A00FF'>'blur'</span>, function()<span style='font-weight:bold;color:#D3171B'>{</span>
+		        <span style='font-weight:bold;color:#D3171B'>}</span>);
+		  <span style='font-weight:bold;color:#D3171B'>}</span>);
+	&lt;/script&gt;
+	
+	&lt;!-- Imported styles on <span style='font-weight:bold;color:#7B0052;'>this</span> page --&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jvectormap/jquery-jvectormap-1.2.2.css<span style='color:#2A00FF'>" /&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/rickshaw/rickshaw.min.css<span style='color:#2A00FF'>" /&gt;"</span>&gt;
+	&lt;link rel=<span style='color:#2A00FF'>"stylesheet"</span> href=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/css/font-icons/font-awesome/css/font-awesome.min.css<span style='color:#2A00FF'>" /&gt;"</span>&gt;
+
+	&lt;!-- Bottom scripts (common) --&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/gsap/TweenMax.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jquery-ui/js/jquery-ui-1.10.3.minimal.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/bootstrap.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/joinable.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/resizeable.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/neon-api.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jvectormap/jquery-jvectormap-1.2.2.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+
+	&lt;!-- Imported scripts on <span style='font-weight:bold;color:#7B0052;'>this</span> page --&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jvectormap/jquery-jvectormap-europe-merc-en.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/jquery.sparkline.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/rickshaw/vendor/d3.v3.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/rickshaw/rickshaw.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/raphael-min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/morris.min.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/toastr.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+
+	&lt;!-- JavaScripts initializations and stuff --&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/neon-custom.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+
+	&lt;!-- Demo Settings --&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/assets/js/neon-demo.js<span style='color:#2A00FF'>" /&gt;"</span>&gt;&lt;/script&gt;
+	
+	
+	&lt;!-- google map --&gt; 
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/address/javascript.js?1<span style='color:#2A00FF'>"/&gt;"</span>&gt;&lt;/script&gt;
+	&lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/address/jquery-min.js<span style='color:#2A00FF'>"/&gt;"</span>&gt;&lt;/script&gt;
+    &lt;script src=<span style='color:#2A00FF'>"&lt;c:url value="</span>/resources/address/bpopup.js<span style='color:#2A00FF'>"/&gt;"</span>&gt;&lt;/script&gt;
+    
+	&lt;script src=<span style='color:#2A00FF'>"https://maps.googleapis.com/maps/api/js?key=AIzaSyBZD0CeTHZ4qA9-hHj0AYKV8FxJTxte_mk&libraries=places&callback=initMap"</span>
+        async defer&gt;&lt;/script&gt;
+    &lt;!-- google map --&gt;
+	
+&lt;/body&gt;
+&lt;/html&gt;</pre>

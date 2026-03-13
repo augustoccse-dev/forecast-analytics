@@ -1,0 +1,1278 @@
+<!DOCTYPE html><!--[if IE]>  <html class="ie"> <![endif]-->
+<html>
+	<head>
+		<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<link rel="stylesheet" href="base.min.css"/>
+<link rel="stylesheet" href="fancy.min.css"/>
+<link rel="stylesheet" href="main.css"/>
+
+	<title>Sistema de recaudación tributaria municipal Perú</title>
+	<meta name="description" content="Sistema de recaudación tributaria municipal Perú"/>
+	<meta name="keywords" content="java,spring,jee,tomcat,aws,amazon,web,services,deploy,desarrollo,despliegue,curso,taller,manual,libro,ebook,fuentes,descargar,demo,sistema,software,recaudacion,tributaria,municipal,peru,arbitrios,predial"/>
+	<meta name="author" content="Fox Mulder" />
+	<meta name="copyright" content="Fox Mulder Corp." />
+	<link rel="canonical" href="https://operapmscode.com/recaudacion-tributaria-municipal-peru"/>
+	<meta name="robots" content="index"/>
+	<meta name="robots" content="follow"/>
+	
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4B7FR6WT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H4B7FR6WT5');
+</script>
+		<link rel="stylesheet" type="text/css" href="index_files/style.css" />
+	</head>
+	<body>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_02.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_02.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="visibility:hidden;word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:28.6782em;top:52.5755em;"><span class="stl_10 stl_08 stl_11" style="word-spacing:0.009em;">MANUAL DE USUARIO &nbsp;</span></div>
+					<div class="stl_01" style="left:12.2376em;top:55.5145em;"><span class="stl_10 stl_08 stl_12" style="word-spacing:0.0036em;">MÓDULO DE CONTROL Y COBRANZA ORDINARIA &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">1</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_03.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_03.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:22.5443em;top:7.0019em;"><span class="stl_18 stl_19 stl_20">ÍNDICE &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:12.8114em;"><span class="stl_21 stl_08 stl_22" style="word-spacing:0.98em;">1. INTRODUCCIÓN &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:12.8114em;"><span class="stl_21 stl_08 stl_15">4</span></div>
+					<div class="stl_01" style="left:41.9982em;top:14.5982em;"><span class="stl_23 stl_08 stl_15">4</span></div>
+					<div class="stl_01" style="left:8.025em;top:14.5982em;"><span class="stl_23 stl_08 stl_24" style="word-spacing:1.2616em;">1.1. Propósito &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:16.385em;"><span class="stl_23 stl_08 stl_22" style="word-spacing:1.2587em;">1.2. Alcance &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:16.385em;"><span class="stl_23 stl_08 stl_15">4</span></div>
+					<div class="stl_01" style="left:8.025em;top:18.1718em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.3. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_26" style="word-spacing:0.0033em;">de Procesos-Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:19.9587em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.4. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_27" style="word-spacing:0.0025em;">de Procesos- Resoluciones de Determinación de Arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:21.7455em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.5. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_27" style="word-spacing:0.0026em;">de Procesos-Resoluciones de Sanción &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:23.5323em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.6. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_28" style="word-spacing:0.006em;">de Procesos-Órdenes de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:25.3191em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.7. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_24" style="word-spacing:0.0049em;">de Procesos-Esquelas Informativas &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:27.106em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:1.261em;">1.8. Diagrama</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0019em;">&nbsp;</span><span class="stl_23 stl_08 stl_29" style="word-spacing:0.0022em;">de Procesos-Notificaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:28.8928em;"><span class="stl_23 stl_08 stl_30" style="word-spacing:1.2583em;">1.9. Definición</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0005em;">&nbsp;</span><span class="stl_23 stl_08 stl_31" style="word-spacing:0.0141em;">de Términos Básicos &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:18.1718em;"><span class="stl_23 stl_08 stl_15">5</span></div>
+					<div class="stl_01" style="left:41.9982em;top:19.9587em;"><span class="stl_23 stl_08 stl_15">6</span></div>
+					<div class="stl_01" style="left:41.9982em;top:21.7455em;"><span class="stl_23 stl_08 stl_15">7</span></div>
+					<div class="stl_01" style="left:41.9982em;top:23.5323em;"><span class="stl_23 stl_08 stl_15">8</span></div>
+					<div class="stl_01" style="left:41.9982em;top:25.3191em;"><span class="stl_23 stl_08 stl_15">9</span></div>
+					<div class="stl_01" style="left:41.534em;top:27.106em;"><span class="stl_23 stl_08 stl_32">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:28.8928em;"><span class="stl_23 stl_08 stl_32">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:30.6796em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:0.753em;">1.10. Generalidades &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:31.9664em;"><span class="stl_23 stl_08 stl_34" style="word-spacing:1.0144em;">1.10.1. Login &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:30.6796em;"><span class="stl_23 stl_08 stl_32">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:31.9664em;"><span class="stl_23 stl_08 stl_32">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:33.2533em;"><span class="stl_23 stl_08 stl_32">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:33.2533em;"><span class="stl_23 stl_08 stl_35" style="word-spacing:1.021em;">1.10.2. Pantalla</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0031em;">&nbsp;</span><span class="stl_23 stl_08 stl_34">Principal &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:35.0401em;"><span class="stl_21 stl_08 stl_36" style="word-spacing:0.982em;">2. FUNCIONALIDAD</span><span class="stl_21 stl_08 stl_15" style="word-spacing:0.0016em;">&nbsp;</span><span class="stl_21 stl_08 stl_37" style="word-spacing:0.0008em;">DEL SISTEMA. &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:35.0401em;"><span class="stl_21 stl_08 stl_32">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:36.8269em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:1.2594em;">2.1. Resoluciones</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0011em;">&nbsp;</span><span class="stl_23 stl_08 stl_26" style="word-spacing:0.0032em;">de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:36.8269em;"><span class="stl_23 stl_08 stl_32">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:38.1137em;"><span class="stl_23 stl_08 stl_32">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:39.4005em;"><span class="stl_23 stl_08 stl_32">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:38.1137em;"><span class="stl_23 stl_08 stl_34">2.1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:39.4005em;"><span class="stl_23 stl_08 stl_34">2.1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:38.1137em;"><span class="stl_23 stl_08 stl_36" style="word-spacing:0.0039em;">Listado de lotes de Resoluciones de Determinación Predial. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:39.4005em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0048em;">Registro de lotes de Resoluciones de Determinación Predial. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:41.1874em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:1.2594em;">2.2. Resoluciones</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0011em;">&nbsp;</span><span class="stl_23 stl_08 stl_30" style="word-spacing:0.0015em;">de Determinación de Arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:41.1874em;"><span class="stl_23 stl_08 stl_32">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:42.4742em;"><span class="stl_23 stl_08 stl_32">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:43.761em;"><span class="stl_23 stl_08 stl_32">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:42.4742em;"><span class="stl_23 stl_08 stl_34">2.2.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:43.761em;"><span class="stl_23 stl_08 stl_34">2.2.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:42.4742em;"><span class="stl_23 stl_08 stl_12" style="word-spacing:0.0031em;">Listado de lotes de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:43.761em;"><span class="stl_23 stl_08 stl_39" style="word-spacing:0.0041em;">Registro de lote de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:45.5479em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:1.2594em;">2.3. Resoluciones</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0011em;">&nbsp;</span><span class="stl_23 stl_08 stl_33" style="word-spacing:0.0026em;">de Sanción Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:45.5479em;"><span class="stl_23 stl_08 stl_32">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:46.8347em;"><span class="stl_23 stl_08 stl_32">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:48.1215em;"><span class="stl_23 stl_08 stl_32">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:46.8347em;"><span class="stl_23 stl_08 stl_34">2.3.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:48.1215em;"><span class="stl_23 stl_08 stl_34">2.3.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:46.8347em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0037em;">Listado de lotes de Resoluciones de Sanción Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:48.1215em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0048em;">Registro de lote de Resoluciones de Sanción Pecuniaria. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:49.9083em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:1.2594em;">2.4. Resoluciones</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0011em;">&nbsp;</span><span class="stl_23 stl_08 stl_27" style="word-spacing:0.0025em;">de Sanción No Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:49.9083em;"><span class="stl_23 stl_08 stl_32">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:51.1952em;"><span class="stl_23 stl_08 stl_32">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:52.482em;"><span class="stl_23 stl_08 stl_32">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:51.1952em;"><span class="stl_23 stl_08 stl_34">2.4.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:52.482em;"><span class="stl_23 stl_08 stl_34">2.4.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:51.1952em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0036em;">Listado de lotes de Resoluciones de Sanción No Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:52.482em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0047em;">Registro de lote de Resoluciones de Sanción No Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:54.2688em;"><span class="stl_23 stl_08 stl_26" style="word-spacing:1.26em;">2.5. Órdenes</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0014em;">&nbsp;</span><span class="stl_23 stl_08 stl_41" style="word-spacing:0.0144em;">de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:54.2688em;"><span class="stl_23 stl_08 stl_32">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:55.5556em;"><span class="stl_23 stl_08 stl_32">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:56.8424em;"><span class="stl_23 stl_08 stl_32">29 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:55.5556em;"><span class="stl_23 stl_08 stl_34">2.5.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:56.8424em;"><span class="stl_23 stl_08 stl_34">2.5.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:55.5556em;"><span class="stl_23 stl_08 stl_42" style="word-spacing:0.0071em;">Listado de lotes de Órdenes de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:56.8424em;"><span class="stl_23 stl_08 stl_43" style="word-spacing:0.0086em;">Registro de lote de Órdenes de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:58.6293em;"><span class="stl_23 stl_08 stl_34" style="word-spacing:1.2569em;">2.6. Esquelas</span><span class="stl_23 stl_08 stl_15" style="word-spacing:-0.0001em;">&nbsp;</span><span class="stl_23 stl_08 stl_11">Informativas. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:60.4161em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:1.2615em;">2.7. Generar</span><span class="stl_23 stl_08 stl_15" style="word-spacing:0.0022em;">&nbsp;</span><span class="stl_23 stl_08 stl_34" style="word-spacing:0.0001em;">Deuda Exigible. &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:58.6293em;"><span class="stl_23 stl_08 stl_32">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:60.4161em;"><span class="stl_23 stl_08 stl_32">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_13 stl_14 stl_15">2</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_04.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_04.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:21.1085em;top:7.208em;"><span class="stl_21 stl_08 stl_32" style="word-spacing:0.0002em;">ÍNDICE DE FIGURAS &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:10.615em;"><span class="stl_23 stl_08 stl_34" style="word-spacing:0.0002em;">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:11.9018em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0043em;">Fig. 2: Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:13.1886em;"><span class="stl_23 stl_08 stl_24" style="word-spacing:0.005em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:14.4755em;"><span class="stl_23 stl_08 stl_44" style="word-spacing:0.009em;">Fig. 4: Pantalla Control y Cobranza &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:10.615em;"><span class="stl_23 stl_08 stl_32">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:11.9018em;"><span class="stl_23 stl_08 stl_32">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:13.1886em;"><span class="stl_23 stl_08 stl_32">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:14.4755em;"><span class="stl_23 stl_08 stl_32">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:15.7623em;"><span class="stl_23 stl_08 stl_32">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:17.0491em;"><span class="stl_23 stl_08 stl_32">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:18.3359em;"><span class="stl_23 stl_08 stl_32">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:19.6228em;"><span class="stl_23 stl_08 stl_32">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:20.9096em;"><span class="stl_23 stl_08 stl_32">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:22.1964em;"><span class="stl_23 stl_08 stl_32">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:23.4832em;"><span class="stl_23 stl_08 stl_32">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:24.77em;"><span class="stl_23 stl_08 stl_32">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:26.0569em;"><span class="stl_23 stl_08 stl_32">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:27.3437em;"><span class="stl_23 stl_08 stl_32">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:28.6305em;"><span class="stl_23 stl_08 stl_32">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:29.9174em;"><span class="stl_23 stl_08 stl_32">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:31.2042em;"><span class="stl_23 stl_08 stl_32">23 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:32.491em;"><span class="stl_23 stl_08 stl_32">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:33.7778em;"><span class="stl_23 stl_08 stl_32">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:35.0647em;"><span class="stl_23 stl_08 stl_32">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:36.3515em;"><span class="stl_23 stl_08 stl_32">25 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:37.6383em;"><span class="stl_23 stl_08 stl_32">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:38.9251em;"><span class="stl_23 stl_08 stl_32">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:40.2119em;"><span class="stl_23 stl_08 stl_32">27 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:41.4988em;"><span class="stl_23 stl_08 stl_32">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:42.7856em;"><span class="stl_23 stl_08 stl_32">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:44.0724em;"><span class="stl_23 stl_08 stl_32">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:45.3593em;"><span class="stl_23 stl_08 stl_32">29 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:46.6461em;"><span class="stl_23 stl_08 stl_32">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:47.9329em;"><span class="stl_23 stl_08 stl_32">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:49.2197em;"><span class="stl_23 stl_08 stl_32">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:50.5066em;"><span class="stl_23 stl_08 stl_32">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:51.7934em;"><span class="stl_23 stl_08 stl_32">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:15.7623em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0037em;">Fig. 5: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:17.0491em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0037em;">Fig. 6: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:18.3359em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0037em;">Fig. 7: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:19.6228em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0043em;">Fig. 8: Registro de resoluciones de determinación predial &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:20.9096em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0037em;">Fig. 9: Resolución de Determinación Predial Generada &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:22.1964em;"><span class="stl_23 stl_08 stl_33" style="word-spacing:0.0027em;">Fig. 10: Listado de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:23.4832em;"><span class="stl_23 stl_08 stl_45" style="word-spacing:0.0029em;">Fig. 11: Listado de lotes de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:24.77em;"><span class="stl_23 stl_08 stl_39" style="word-spacing:0.004em;">Fig. 12: Pantalla Listado de lotes de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:26.0569em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0042em;">Fig. 13: Pantalla de registro de resoluciones de determinación de arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:27.3437em;"><span class="stl_23 stl_08 stl_27" style="word-spacing:0.0026em;">Fig. 14: Resoluciones de Determinación de Arbitrios Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:28.6305em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0046em;">Fig. 15: Pantalla Listado de lotes de Resoluciones de Sanción Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:29.9174em;"><span class="stl_23 stl_08 stl_26" style="word-spacing:0.0033em;">Fig. 16: Listado de lotes de Resoluciones de Sanción Pecuniaria. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:31.2042em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0043em;">Fig. 17: Pantalla de Resoluciones de Sanción Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:32.491em;"><span class="stl_23 stl_08 stl_46" style="word-spacing:0.0046em;">Fig. 18: Pantalla Listado de lotes de Resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:33.7778em;"><span class="stl_23 stl_08 stl_24" style="word-spacing:0.005em;">Fig. 19: Pantalla de registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:35.0647em;"><span class="stl_23 stl_08 stl_24" style="word-spacing:0.005em;">Fig. 20: Pantalla de registro de resoluciones de sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:36.3515em;"><span class="stl_23 stl_08 stl_24" style="word-spacing:0.005em;">Fig. 21: Pantalla de registro de resoluciones de sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:37.6383em;"><span class="stl_23 stl_08 stl_46" style="word-spacing:0.0046em;">Fig. 22: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:38.9251em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0044em;">Fig. 23: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:40.2119em;"><span class="stl_23 stl_08 stl_39" style="word-spacing:0.0042em;">Fig. 24: Pantalla de Resoluciones de Sanción No Pecuniarias Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:41.4988em;"><span class="stl_23 stl_08 stl_25" style="word-spacing:0.0044em;">Fig. 25: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:42.7856em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0047em;">Fig. 26: Pantalla de registro de resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:44.0724em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0047em;">Fig. 27: Pantalla de registro de resoluciones de sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:45.3593em;"><span class="stl_23 stl_08 stl_38" style="word-spacing:0.0047em;">Fig. 28: Pantalla de registro de resoluciones de sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:46.6461em;"><span class="stl_23 stl_08 stl_47" style="word-spacing:0.0056em;">Fig. 30: Listado de lotes de Órdenes de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:47.9329em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0038em;">Fig. 31: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:49.2197em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0038em;">Fig. 32: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:50.5066em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0038em;">Fig. 33: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:51.7934em;"><span class="stl_23 stl_08 stl_40" style="word-spacing:0.0038em;">Fig. 34: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_13 stl_14 stl_15">3</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_05.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_05.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.025em;top:8.0543em;"><span class="stl_48 stl_19 stl_49" style="word-spacing:0.5258em;">1. INTRODUCCIÓN &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:12.22em;"><span class="stl_48 stl_19 stl_34">1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:12.22em;"><span class="stl_48 stl_19 stl_32">Propósito &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:14.2655em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.8475em;">El presente documento dará una visión específica del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:15.4777em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">funcionamiento del módulo de control y cobranza. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.284em;top:17.5232em;"><span class="stl_50 stl_19 stl_34">Objetivo: &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:19.5688em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">- Orientar al usuario para el correcto uso del sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:23.6598em;"><span class="stl_48 stl_19 stl_34">1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:23.6598em;"><span class="stl_48 stl_19 stl_32">Alcance &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:25.7053em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1023em;">Este documento aplica a la cobertura de los servicios que brinda &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:26.9175em;"><span class="stl_50 stl_19 stl_51" style="word-spacing:0.0955em;">el Sistema de Información para Gestión Tributaria (Sistema) para &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:28.1297em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">el módulo de control y cobranza. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">4</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_07.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_07.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.7848em;top:8.0149em;"><span class="stl_23 stl_08 stl_34">1.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.7848em;top:7.9824em;"><span class="stl_52 stl_19 stl_15">Diagrama de Procesos-Resoluciones de Determinación &nbsp;</span></div>
+					<div class="stl_01" style="left:27.2607em;top:9.3246em;"><span class="stl_52 stl_19 stl_15">Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">5</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_09.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_09.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_34">1.4. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.2729em;">Diagrama de Procesos- Resoluciones de Determinación de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.302em;"><span class="stl_48 stl_19 stl_34">Arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">6</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_11.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_11.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_34">1.5. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Diagrama de Procesos-Resoluciones de Sanción &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">7</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_13.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_13.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_34">1.6. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Diagrama de Procesos-Órdenes de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">8</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_15.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_15.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_34">1.7. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0899em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Diagrama de Procesos-Esquelas Informativas &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_15">9</span></div>
+					<div class="stl_01" style="left:23.8227em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_17.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_17.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0543em;"><span class="stl_48 stl_19 stl_34">1.8. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0543em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Diagrama de Procesos-Notificaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_18.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_18.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:8.0543em;"><span class="stl_48 stl_19 stl_34">1.9. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:8.0543em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Definición de Términos Básicos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:12.1454em;"><span class="stl_48 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:12.1454em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Resolución de Determinación. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:13.3575em;"><span class="stl_50 stl_19 stl_29" style="word-spacing:0.7266em;">Acto por el cual la Administración Tributaria pone en &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:14.5697em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.4007em;">conocimiento del deudor tributario el resultado de su labor &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:15.7819em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5164em;">destinada a controlar el cumplimiento de las obligaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:16.9941em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.191em;">tributarias, y establece la existencia del crédito o de la deuda &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:18.2063em;"><span class="stl_50 stl_19 stl_34">tributaria. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:20.6307em;"><span class="stl_48 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:25.4795em;"><span class="stl_48 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.6307em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Resolución de Sanción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.8428em;"><span class="stl_50 stl_19 stl_22" style="word-spacing:0.4366em;">Acto por el cual la Administración Tributaria sanciona una &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.0551em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">infracción cometida. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.4795em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Orden de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.6916em;"><span class="stl_50 stl_19 stl_22" style="word-spacing:0.3428em;">Acto en virtud del cual la Administración Tributaria exige al &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:27.9039em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0834em;">deudor tributario la cancelación de su deuda tributaria relativa a &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.116em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">tributos autoliquidados por el deudor tributario, sin necesidad de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.3282em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">emitirse previamente una Resolución de Determinación. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.7526em;"><span class="stl_48 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.7526em;"><span class="stl_48 stl_19 stl_34">Notificaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.9647em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0607em;">Acto administrativo que pone fin a un procedimiento cuyo objeto &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.177em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.082em;">es el de garantizar que el contenido de otro acto administrativo, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.3891em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">llegue a conocimiento del contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:42.0713em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.7047em;">1.10. Generalidades &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:45.329em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0512em;">La presente información que contiene este documento está sujeta &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:46.5411em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">a proporcionar vistas generales y específicas. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:50.7104em;"><span class="stl_48 stl_19 stl_34">1.10.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:50.6349em;"><span class="stl_52 stl_19 stl_15">Login &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:53.7653em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.4178em;">El usuario debe identificarse para poder acceder al sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:54.9775em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">ingresando su usuario y contraseña. </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 1) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_21.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_21.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9666em;top:18.6484em;"><span class="stl_55 stl_08 stl_15">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:22.5336em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0137em;">La siguiente pantalla se presenta al no ingresar los datos correctos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:23.7457em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">para el acceso al sistema, </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 2) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.9606em;top:43.1657em;"><span class="stl_55 stl_08 stl_40" style="word-spacing:0.0042em;">Fig. 2: Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:51.2911em;"><span class="stl_48 stl_19 stl_34">1.10.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:51.2911em;"><span class="stl_48 stl_19 stl_34" style="word-spacing:0.0001em;">Pantalla Principal &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:52.3452em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0304em;">A continuación se muestra la pantalla principal del sistema, dentro &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:53.9263em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">del cual se encuentran diversas opciones como:</span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 3) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:56.3407em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:57.5841em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:58.8276em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:60.0709em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:61.3143em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:62.5576em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:56.3407em;"><span class="stl_50 stl_19 stl_56">Tributación. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:57.5841em;"><span class="stl_50 stl_19 stl_34">Fiscalización. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:58.8276em;"><span class="stl_50 stl_19 stl_32">Papeletas. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:60.0709em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Procesos Contenciosos y no Contenciosos &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:61.3143em;"><span class="stl_50 stl_19 stl_32">Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:62.5576em;z-index:416;"><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.009em;">Administración de </span><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">a</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">blas y Parámetros &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_23.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_23.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:5.9341em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:7.1776em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:8.4209em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:5.9341em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">Control y cobranza. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:7.1776em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Consultas y Reportes &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:8.4209em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Cobranza Coactiva &nbsp;</span></div>
+					<div class="stl_01" style="left:19.2327em;top:45.4914em;"><span class="stl_55 stl_08 stl_39" style="word-spacing:0.0046em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:49.3765em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.3638em;">En el menú de opciones se selecciona la opción </span><span class="stl_58 stl_19 stl_32" style="word-spacing:0.3991em;">Control y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:50.9576em;"><span class="stl_58 stl_19 stl_32">Cobranza</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">, el mismo que despliega una lista de opciones. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:53.372em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1365em;">Al seleccionar la opción </span><span class="stl_58 stl_19 stl_32" style="word-spacing:0.1491em;">Control y Cobranza, </span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">se despliegan una &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:54.9532em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">serie de opciones propias del módulo. </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 4) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:57.3676em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7552em;">● Resoluciones</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:58.9487em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7552em;">● Resoluciones</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.0275em;">de Determinación Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:60.5298em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7552em;">● Resoluciones</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">de Sanción Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:62.1109em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7552em;">● Resoluciones</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">de Sanción No Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_26.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_26.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:5.9341em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7553em;">● Órdenes</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:7.5153em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7553em;">● Esquelas</span><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_50 stl_19 stl_34">Informativas &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:9.0964em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.7553em;">● Generar</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Deuda Exigible &nbsp;</span></div>
+					<div class="stl_01" style="left:19.5176em;top:24.4869em;"><span class="stl_55 stl_08 stl_59" style="word-spacing:0.0079em;">Fig. 4: Pantalla Control y Cobranza &nbsp;</span></div>
+					<div class="stl_01" style="left:10.025em;top:28.372em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.5258em;">2. FUNCIONALIDAD</span><span class="stl_48 stl_19 stl_15" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_48 stl_19 stl_49" style="word-spacing:-0.0178em;">DEL SISTEMA. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:30.4175em;"><span class="stl_48 stl_19 stl_34">1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:32.463em;"><span class="stl_48 stl_19 stl_34">1.1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:34.5712em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.3375em;top:30.4175em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:32.463em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Listado de lotes de Resoluciones de Determinación &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:33.5171em;"><span class="stl_48 stl_19 stl_34">Predial. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:34.5712em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2501em;">Esta pantalla permite listar los lotes generados además de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:35.7833em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.2729em;">búsqueda de Resoluciones de Determinación Predial por</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.823em;">&nbsp;</span><span class="stl_50 stl_19 stl_34">los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:36.9956em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">siguientes criterios de búsqueda: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:39.42em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:40.6321em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:39.42em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Nro. de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:40.6321em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de Contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:43.0565em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.0565em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6052em;">En la parte superior del formulario de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.2687em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1194em;">Determinación Predial se visualizan los criterios de búsqueda y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.4808em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.4297em;">en la parte inferior el resultado de la búsqueda, de lotes &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.6931em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">registrados en el Sistema. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 5)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">. Para realizar la búsqueda &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.9052em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.038em;">del lote registrado, ingresar el criterio de búsqueda y seleccionar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.1175em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0em;">la opción </span><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_29.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_29.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:17.6814em;top:5.9181em;"><span class="stl_55 stl_08 stl_45" style="word-spacing:0.0034em;">Fig. 5: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:8.9252em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.9252em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Se muestran datos básicos del lote generado. </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 5) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:11.0153em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:12.2276em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:13.4397em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:14.6519em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:15.8641em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:17.0763em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:18.2885em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:19.5007em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:20.7129em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:21.9251em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:23.1373em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:11.0153em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:12.2276em;"><span class="stl_50 stl_19 stl_32">Código. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:13.4397em;"><span class="stl_50 stl_19 stl_61" style="word-spacing:0.0237em;">Número de Valor. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:14.6519em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:0.0094em;">Tipo de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:15.8641em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:-0.0182em;">Tipo de Acto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:17.0763em;"><span class="stl_50 stl_19 stl_32">Concepto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:18.2885em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:19.5007em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Hora de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:20.7129em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de la Programación de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:21.9251em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Número de registros. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:23.1373em;z-index:332;"><span class="stl_50 stl_19 stl_32" style="word-spacing:-0.0179em;">Monto </span><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_34">tal &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:25.5616em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:25.5616em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Para ver la Resolución de Determinación Predial existente en un &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:27.539em;"><span class="stl_50 stl_19 stl_25" style="word-spacing:0.0042em;">lote, seleccione el ícono de Ver detalle</span><span class="stl_50 stl_19 stl_15" style="word-spacing:1.7745em;">&nbsp;</span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 6). &nbsp;</span></div>
+					<div class="stl_01" style="left:17.5251em;top:43.0118em;"><span class="stl_55 stl_08 stl_45" style="word-spacing:0.0034em;">Fig. 6: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:49.1679em;"><span class="stl_63 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.0171em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1296em;">Se muestra la siguiente pantalla con los datos de la resolución &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.2294em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.0124em;">de determinación predial generada. </span><span class="stl_63 stl_19 stl_64" style="word-spacing:0.0276em;">(Ver. Fig. 5) &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:52.2749em;"><span class="stl_48 stl_19 stl_34">1.1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:52.2749em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Registro de lotes de Resoluciones de Determinación &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:53.329em;"><span class="stl_48 stl_19 stl_34">Predial. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:54.383em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:54.383em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.8865em;">Seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.8865em;">“Registro de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:55.5952em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.1366em;">Determinación” </span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">del formulario Listado de lotes de Resoluciones &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:56.8073em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">de Determinación Predial. </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 7) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_32.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_32.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.7439em;top:17.9163em;"><span class="stl_55 stl_08 stl_45" style="word-spacing:0.0034em;">Fig. 7: Listado de lotes de Resoluciones de Determinación Predial &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:21.8013em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:21.8013em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5456em;">Se mostrará el formulario de registro de resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:23.0136em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">determinación predial: </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 8) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.0113em;top:38.0034em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0038em;">Fig. 8: Registro de resoluciones de determinación predial &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:40.8225em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:42.9306em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:45.0388em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.8225em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">Ingresar el código del contribuyente. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.9306em;"><span class="stl_50 stl_19 stl_47" style="word-spacing:0.0054em;">Ingresar el periodo a generar.</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.2802em;">&nbsp;</span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 8) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.0388em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1961em;">Para registrar un nuevo lote, seleccionar la opción </span><span class="stl_48 stl_19 stl_32">“Guardar” &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.0928em;"><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 8). &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:50.4672em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:53.6294em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.4672em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1985em;">Para ver los datos previos de la RD de predial seleccionar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.5214em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">“Generación Preliminar” </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 9). &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.6294em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.144em;">Para generar un número de resolución correlativo y un archivo &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.6836em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3956em;">.pdf de descarga con todos los datos de la resolución de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.7377em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6956em;">determinación predial seleccionar la opción </span><span class="stl_48 stl_19 stl_32">“Generación &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.7917em;"><span class="stl_48 stl_19 stl_65" style="word-spacing:0.0159em;">Valores” </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 9). &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_34.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_34.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.4702em;top:18.6957em;"><span class="stl_55 stl_08 stl_45" style="word-spacing:0.0034em;">Fig. 9: Resolución de Determinación Predial Generada &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.6728em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.6728em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1364em;">A continuación se muestran datos básicos de la RD de predial &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.915em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0004em;">generada. </span><span class="stl_53 stl_19 stl_54" style="word-spacing:0.0279em;">(Ver. Fig. 9) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:25.0051em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:26.2173em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:27.4296em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:28.6416em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:29.8539em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:31.0661em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:32.2783em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:33.4904em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:34.7026em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:35.9149em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:37.127em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:25.0051em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de persona. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:26.2173em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Apellidos y Nombres / Razón Social. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:27.4296em;"><span class="stl_50 stl_19 stl_34">Dirección. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:28.6416em;"><span class="stl_50 stl_19 stl_66">Sector. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:29.8539em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Base Imponible. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:31.0661em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:-0.0551em;">Base Afecta. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:32.2783em;"><span class="stl_50 stl_19 stl_32">Impuesto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:33.4904em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Base Imponible</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.4752em;">&nbsp;</span><span class="stl_50 stl_19 stl_34">Fiscalizada. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:34.7026em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.0275em;">Base Afecta Fiscalizada. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:35.9149em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Impuesto Fiscalizado. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:37.127em;"><span class="stl_50 stl_19 stl_61" style="word-spacing:0.0237em;">Número de Valor. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:39.5513em;"><span class="stl_48 stl_19 stl_34">1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:39.5513em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:-0.0091em;">Resoluciones de Determinación de Arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:41.5969em;"><span class="stl_67 stl_19 stl_34">1.2.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:41.5969em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Listado de lotes de Resoluciones de Determinación de &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:42.6509em;"><span class="stl_48 stl_19 stl_34">Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:43.705em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:43.705em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2501em;">Esta pantalla permite listar los lotes generados además de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:44.9174em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1072em;">búsqueda de resoluciones de determinación de arbitrios por</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.4139em;">&nbsp;</span><span class="stl_50 stl_19 stl_34">los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:46.1294em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">siguientes criterios de búsqueda: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:48.5538em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:49.7661em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:48.5538em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Nro. de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:49.7661em;"><span class="stl_50 stl_19 stl_34">Periodo. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:52.1904em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.1904em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6052em;">En la parte superior del formulario de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.4026em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6526em;">Determinación de arbitrios se visualizan los criterios de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.6148em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1117em;">búsqueda y en la parte inferior el resultado de la búsqueda, de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.827em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2047em;">lotes registrados en el Sistema. </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.1587em;">(Ver. Fig. 10)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1365em;">. Para realizar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.0391em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1517em;">búsqueda del lote registrado, colocar el criterio de búsqueda y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.2513em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">seleccionar la opción </span><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_38.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_38.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:18.0612em;top:17.6663em;"><span class="stl_55 stl_08 stl_22" style="word-spacing:0.0024em;">Fig. 10: Listado de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.5813em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.5813em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Se muestran datos básicos del lote generado. </span><span class="stl_53 stl_19 stl_69" style="word-spacing:0.0413em;">(Ver. Fig. 11) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:23.6716em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:24.8838em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:26.0959em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:27.3081em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:28.5204em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:29.7325em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:30.9447em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:32.1568em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:33.3691em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:34.5813em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:35.7934em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:23.6716em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:24.8838em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:0.0094em;">Tipo de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:26.0959em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:-0.0182em;">Tipo de Acto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:27.3081em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:28.5204em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Hora de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:29.7325em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">Estado del Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:30.9447em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Fecha de Programación. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:32.1568em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Hora de Programación. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:33.3691em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de la Programación de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:34.5813em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Documentos Generados. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:35.7934em;z-index:364;"><span class="stl_50 stl_19 stl_32" style="word-spacing:-0.0179em;">Monto </span><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_70">tal. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:38.2178em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:38.2178em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.604em;">Para ver las Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:40.0077em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1876em;">existentes en un lote, seleccione el ícono de Actualización. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:41.2198em;"><span class="stl_53 stl_19 stl_71" style="word-spacing:0.0372em;">(Ver. Fig. 11). &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.0601em;"><span class="stl_55 stl_08 stl_72" style="word-spacing:0.0027em;">Fig. 11: Listado de lotes de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:58.9452em;"><span class="stl_48 stl_19 stl_34">1.2.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:58.9452em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Registro de lote de Resoluciones de Determinación de &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:59.9992em;"><span class="stl_48 stl_19 stl_34">Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_41.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_41.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:5.9341em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:5.9341em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.8865em;">Seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.8865em;">“Registro de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:7.1464em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.341em;">Determinación Arbitrios” </span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.341em;">del formulario Listado de lotes de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:8.3584em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Resoluciones de Determinación Arbitrios. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 12) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4034em;top:22.9109em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0037em;">Fig. 12: Pantalla Listado de lotes de Resoluciones de Determinación de Arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:25.8881em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.8881em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5029em;">Se mostrará el formulario de registro de resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.9421em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">determinación de arbitrios: </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 13) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:29.0503em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:31.3165em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.0503em;"><span class="stl_50 stl_19 stl_47" style="word-spacing:0.0055em;">Ingresar el periodo a generar. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 13) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.3165em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4623em;">Ingresar el estado de Ubicación: RD Ubicables (1) o RD &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.3706em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">Inubicables (0). </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 13) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:34.6368em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:34.6368em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0559em;">Para ver los datos previos de las RDs de arbitrios seleccionar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.6909em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">“Generación Preliminar” </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 13). &nbsp;</span></div>
+					<div class="stl_01" style="left:16.2162em;top:52.927em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0038em;">Fig. 13: Pantalla de registro de resoluciones de determinación de arbitrios. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:54.6919em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:56.8002em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.6919em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1961em;">Para registrar un nuevo lote, seleccionar la opción </span><span class="stl_48 stl_19 stl_32">“Guardar” &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.7461em;"><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 13). &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.8002em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2814em;">Para generar un número de resolución correlativo para cada &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.8542em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">resolución de determinación de arbitrios y un archivo .pdf con el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.9083em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1252em;">total de RDs seleccionar la opción </span><span class="stl_48 stl_19 stl_35" style="word-spacing:0.0748em;">“Generación Valores” </span><span class="stl_53 stl_19 stl_73">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.9624em;"><span class="stl_53 stl_19 stl_34" style="word-spacing:0.0003em;">Fig. 14)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_43.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_43.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.5137em;top:20.1332em;"><span class="stl_55 stl_08 stl_22" style="word-spacing:0.0024em;">Fig. 14: Resoluciones de Determinación de Arbitrios Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:23.1104em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.1104em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0819em;">A continuación se muestran datos básicos de la RD de arbitrios &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.3525em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0004em;">generada. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 14) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:26.4426em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:27.6548em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:28.8671em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:30.0791em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:31.2914em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:32.5036em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:33.7159em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:34.9279em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:36.14em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:26.4426em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de persona. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:27.6548em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Apellidos y Nombres / Razón Social. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:28.8671em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">N° de documento &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:30.0791em;"><span class="stl_50 stl_19 stl_34">Dirección. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:31.2914em;"><span class="stl_50 stl_19 stl_66">Sector. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:32.5036em;"><span class="stl_50 stl_19 stl_34">Insoluto &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:33.7159em;"><span class="stl_50 stl_19 stl_34">Interés &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:34.9279em;z-index:294;"><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_34">tal &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:36.14em;"><span class="stl_50 stl_19 stl_74" style="word-spacing:0.015em;">Número de Valor &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:38.5645em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:38.5645em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Si la tabla está vacía mostrara el siguiente mensaje: “No se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:39.7767em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">encontró información para esta búsqueda”. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 14) &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:42.2012em;"><span class="stl_48 stl_19 stl_34">1.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:42.2012em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Resoluciones de Sanción Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:44.2466em;"><span class="stl_67 stl_19 stl_34">1.3.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:44.2466em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Listado de lotes de Resoluciones de Sanción Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:45.3008em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:45.3008em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2501em;">Esta pantalla permite listar los lotes generados además de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:46.5129em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1365em;">búsqueda de lotes de resoluciones sanción pecuniarias por</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.4821em;">&nbsp;</span><span class="stl_50 stl_19 stl_34">los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:47.725em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">siguientes criterios de búsqueda: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:50.1495em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:51.3617em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:52.5738em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:50.1495em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Nro. de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:51.3617em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Creación. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:52.5738em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:54.9983em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.9983em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1062em;">En la parte superior del formulario de Resoluciones de Sanción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.2103em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0682em;">pecuniarias se visualizan los criterios de búsqueda y en la parte &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.4226em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1638em;">inferior el resultado de la búsqueda, de lotes registrados en el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.6348em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4094em;">Sistema. </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.4314em;">(Ver. Fig. 15)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3979em;">. Para realizar la búsqueda del lote &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.8471em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1138em;">registrado, colar el criterio de búsqueda y seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.0591em;"><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_47.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_47.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.7617em;top:18.1663em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.004em;">Fig. 15: Pantalla Listado de lotes de Resoluciones de Sanción Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.1734em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.1734em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Se muestran datos básicos del lote generado. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 16) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:23.2636em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:24.4758em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:25.6879em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:26.9001em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:28.1123em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:29.3246em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:30.5367em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:31.7489em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:32.961em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:34.1732em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:23.2636em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:24.4758em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:0.0094em;">Tipo de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:25.6879em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:-0.0182em;">Tipo de Acto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:26.9001em;"><span class="stl_50 stl_19 stl_32">Concepto &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:28.1123em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:29.3246em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Hora de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:30.5367em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de la Programación de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:31.7489em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Resoluciones Generadas. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:32.961em;z-index:327;"><span class="stl_50 stl_19 stl_32" style="word-spacing:-0.0179em;">Monto </span><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_70">tal. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:34.1732em;"><span class="stl_50 stl_19 stl_34">Ubicación &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:36.5977em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:36.5977em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0939em;">Para ver las Resoluciones de Sanción Pecuniarias existentes en &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:38.3875em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.0091em;">un lote, seleccione el ícono de Actualización &nbsp;</span></div>
+					<div class="stl_01" style="left:35.572em;top:38.3875em;"><span class="stl_50 stl_19 stl_15" style="word-spacing:-0.0004em;">. </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 16). &nbsp;</span></div>
+					<div class="stl_01" style="left:15.0023em;top:53.7524em;"><span class="stl_55 stl_08 stl_29" style="word-spacing:0.0028em;">Fig. 16: Listado de lotes de Resoluciones de Sanción Pecuniaria. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:58.6293em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.6293em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6213em;">Se muestra la siguiente pantalla con los datos de las &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.8414em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2924em;">resoluciones de sanción generadas. Si no tiene resoluciones &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.0536em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">saldrá el mensaje: </span><span class="stl_76 stl_19 stl_34" style="word-spacing:0.0002em;">No hay RS, verifique!!! </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 17). &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_50.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_50.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.2395em;top:28.5396em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0039em;">Fig. 17: Pantalla de Resoluciones de Sanción Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.4249em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:36.389em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.4249em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.5457em;">Para Descargar el resumen de todas las RS generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.9648em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">seleccionar el ícono</span><span class="stl_50 stl_19 stl_15" style="word-spacing:1.8456em;">&nbsp;</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">de </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Exportar a pdf</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.389em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0126em;">Para descargar el total o un bloque de RS generadas, ingresar el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:37.6013em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2605em;">primer registro y el último del bloque en los campos que se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.8135em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">indican. Luego seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0003em;">“Descargar RS”. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:41.2377em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.2377em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.1242em;">Si el rango ingresado es mayor a los 3500 registros el sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.4501em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4859em;">mostrará un mensaje indicando que ingrese un rango de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.6622em;"><span class="stl_50 stl_19 stl_43" style="word-spacing:0.0086em;">impresión menor. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:45.7077em;"><span class="stl_67 stl_19 stl_34">1.3.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.7125em;top:45.7077em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Registro de lote de Resoluciones de Sanción Pecuniaria. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:47.974em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:47.974em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5683em;">Seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.5456em;">“Nuevo Lote de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:49.1861em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.3411em;">Sanción” </span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2728em;">del formulario Listado de lotes de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:50.3985em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.278em;">Sanción. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 18) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_54.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_54.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3758em;top:17.6038em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.004em;">Fig. 18: Pantalla Listado de lotes de Resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:20.5809em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:20.5809em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0887em;">Se mostrará el formulario de registro del lote de resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:21.793em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">sanción: </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 19) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.2115em;top:35.783em;"><span class="stl_55 stl_08 stl_40" style="word-spacing:0.0042em;">Fig. 19: Pantalla de registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.6019em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:41.764em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.6019em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1161em;">Seleccionar el estado de lote a generar es decir RS Ubicables, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.656em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">RS Inubicables S/N o RS Inubicables OTROS. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 20) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.764em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3138em;">Para ver los datos previos de las RS seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.8182em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">“Generación Preliminar” </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 21). &nbsp;</span></div>
+					<div class="stl_01" style="left:16.2391em;top:57.525em;"><span class="stl_55 stl_08 stl_40" style="word-spacing:0.0042em;">Fig. 20: Pantalla de registro de resoluciones de sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">23 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_56.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_56.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.2391em;top:19.206em;"><span class="stl_55 stl_08 stl_40" style="word-spacing:0.0042em;">Fig. 21: Pantalla de registro de resoluciones de sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:22.0251em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:25.1874em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.0251em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0152em;">A continuación debe registrar un nuevo lote, seleccione la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.0791em;"><span class="stl_48 stl_19 stl_32">“Guardar”. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.1874em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2814em;">Para generar un número de resolución correlativo para cada &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.2414em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3163em;">resolución de sanción y un archivo .pdf con el total de RS &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:27.2955em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">seleccionar la opción </span><span class="stl_48 stl_19 stl_35" style="word-spacing:0.0066em;">“Generación Valores” &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:29.5617em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.5617em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0683em;">A continuación se muestran datos básicos de las RS generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.7738em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5748em;">con buscadores por código de contribuyente, apellidos y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.9862em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.3703em;">nombres/ razón social, número de documento de identidad, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.1983em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4161em;">número de papeleta y por número de valor o número de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:34.4105em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">resolución generado. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:36.4561em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:37.6682em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:38.8804em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:40.0927em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:41.3047em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:42.517em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:43.7292em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:44.9415em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:36.4561em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de persona. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:37.6682em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Apellidos y Nombres / Razón Social. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:38.8804em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Documento de Identidad. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:40.0927em;"><span class="stl_50 stl_19 stl_34">Dirección. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:41.3047em;"><span class="stl_50 stl_19 stl_32">Placa. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:42.517em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Papeleta. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:43.7292em;z-index:636;"><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0004em;">tal Deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:44.9415em;"><span class="stl_50 stl_19 stl_74" style="word-spacing:0.015em;">Número de Valor &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:48.0763em;"><span class="stl_23 stl_08 stl_34">1.4. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:48.0438em;"><span class="stl_52 stl_19 stl_15">Resoluciones de Sanción No Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:50.2165em;"><span class="stl_67 stl_19 stl_34">1.4.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:50.2165em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Listado de lotes de Resoluciones de Sanción No &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:51.2706em;"><span class="stl_48 stl_19 stl_32">Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:52.3246em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:52.3246em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2501em;">Esta pantalla permite listar los lotes generados además de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:53.5368em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2047em;">búsqueda de lotes de resoluciones sanción no pecuniarias por &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:54.7491em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">los siguientes criterios de búsqueda: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:57.1734em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:57.1734em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Nro. de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:59.5977em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:59.5977em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1441em;">En la parte superior del formulario de Resoluciones de Sanción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:60.8099em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2046em;">no Pecuniarias se visualizan los criterios de búsqueda y en la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:62.0222em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0478em;">parte inferior el resultado de la búsqueda, de lotes registrados en &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">24 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_59.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_59.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:5.9341em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.3413em;">el Sistema. </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.2951em;">(Ver. Fig. 22)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2729em;">. Para realizar la búsqueda del lote &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:7.1464em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1517em;">registrado, colar el criterio de búsqueda y seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:8.3584em;"><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.1658em;top:22.7218em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.0039em;">Fig. 22: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniaria &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:25.7289em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:25.7289em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Se muestran datos básicos del lote generado. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 22) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:27.8191em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:29.0313em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:30.2435em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:31.4556em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:32.6679em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:33.8801em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:35.0922em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:36.3044em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:37.5166em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:38.7289em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:27.8191em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:29.0313em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:0.0094em;">Tipo de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:30.2435em;"><span class="stl_50 stl_19 stl_62" style="word-spacing:-0.0182em;">Tipo de Acto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:31.4556em;"><span class="stl_50 stl_19 stl_32">Concepto &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:32.6679em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:33.8801em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Hora de Registro. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:35.0922em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de la Programación de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:36.3044em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Resoluciones Generadas. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:37.5166em;z-index:446;"><span class="stl_50 stl_19 stl_32" style="word-spacing:-0.0179em;">Monto </span><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_70">tal. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:38.7289em;"><span class="stl_50 stl_19 stl_34">Ubicación &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:41.1532em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:41.1532em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">Para ver las Resoluciones de Sanción No Pecuniarias existentes &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:42.943em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1462em;">en un lote, seleccione el ícono de Actualización &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:44.1553em;"><span class="stl_53 stl_19 stl_34">23). &nbsp;</span></div>
+					<div class="stl_01" style="left:38.0329em;top:42.943em;"><span class="stl_50 stl_19 stl_15" style="word-spacing:0.136em;">. </span><span class="stl_53 stl_19 stl_77" style="word-spacing:0.1682em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.9786em;top:57.2454em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0038em;">Fig. 23: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:60.2225em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:60.2225em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.6213em;">Se muestra la siguiente pantalla con los datos de las &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.4346em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.145em;">resoluciones de sanción no pecuniarias generadas. Si no tiene &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">25 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_61.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_61.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:5.9341em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5457em;">resoluciones saldrá el mensaje: </span><span class="stl_76 stl_19 stl_43" style="word-spacing:0.5201em;">No hay RS por mostrar, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.1464em;"><span class="stl_76 stl_19 stl_34" style="word-spacing:0.0002em;">verifique!!! </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 24). &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8423em;top:35.2131em;"><span class="stl_55 stl_08 stl_12" style="word-spacing:0.0037em;">Fig. 24: Pantalla de Resoluciones de Sanción No Pecuniarias Generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.1903em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:42.1545em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.1903em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.5457em;">Para Descargar el resumen de todas las RS generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.7301em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">seleccionar el ícono</span><span class="stl_50 stl_19 stl_15" style="word-spacing:1.8456em;">&nbsp;</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">de </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Exportar a pdf</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.1545em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0126em;">Para descargar el total o un bloque de RS generadas, ingresar el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.3666em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2605em;">primer registro y el último del bloque en los campos que se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.5788em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">indican. Luego seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0003em;">“Descargar RS”. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.0033em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.0033em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.1242em;">Si el rango ingresado es mayor a los 3500 registros el sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.2154em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4859em;">mostrará un mensaje indicando que ingrese un rango de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.4276em;"><span class="stl_50 stl_19 stl_43" style="word-spacing:0.0086em;">impresión menor. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:52.6853em;"><span class="stl_67 stl_19 stl_34">1.4.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.7125em;top:52.6853em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Registro de lote de Resoluciones de Sanción No &nbsp;</span></div>
+					<div class="stl_01" style="left:17.7125em;top:53.7393em;"><span class="stl_48 stl_19 stl_32">Pecuniarias &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:56.0057em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:56.0057em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5683em;">Seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.5456em;">“Nuevo Lote de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:57.2178em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.3411em;">Sanción” </span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2728em;">del formulario Listado de lotes de Resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:58.4301em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.278em;">Sanción. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 25) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">26 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_65.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_65.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:12.9786em;top:26.0528em;"><span class="stl_55 stl_08 stl_26" style="word-spacing:0.0038em;">Fig. 25: Pantalla Listado de lotes de Resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:29.03em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:29.03em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0887em;">Se mostrará el formulario de registro del lote de resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:30.2422em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">sanción: </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 26) &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8143em;top:41.8323em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.0039em;">Fig. 26: Pantalla de registro de resoluciones de Sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:44.6514em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.8135em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.6514em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1161em;">Seleccionar el estado de lote a generar es decir RS Ubicables, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.7054em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">RS Inubicables S/N o RS Inubicables OTROS. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 27) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.8135em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3138em;">Para ver los datos previos de las RS seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.8676em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">“Generación Preliminar” </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 28). &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8419em;top:60.8622em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.0039em;">Fig. 27: Pantalla de registro de resoluciones de sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">27 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_67.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_67.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:13.8419em;top:22.5089em;"><span class="stl_55 stl_08 stl_75" style="word-spacing:0.0039em;">Fig. 28: Pantalla de registro de resoluciones de sanción No Pecuniarias. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:25.328em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:28.4903em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.328em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0152em;">A continuación debe registrar un nuevo lote, seleccione la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.382em;"><span class="stl_48 stl_19 stl_32">“Guardar”. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:28.4903em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2814em;">Para generar un número de resolución correlativo para cada &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.5443em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0249em;">resolución de sanción no pecuniaria y un archivo .pdf con el total &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.5984em;"><span class="stl_50 stl_19 stl_49" style="word-spacing:0.0003em;">de RS</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.2774em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">seleccionar la opción </span><span class="stl_48 stl_19 stl_35" style="word-spacing:0.0066em;">“Generación Valores” &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.8646em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.8646em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0683em;">A continuación se muestran datos básicos de las RS generadas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:34.0767em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5748em;">con buscadores por código de contribuyente, apellidos y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.2889em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.3703em;">nombres/ razón social, número de documento de identidad, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.5012em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.4161em;">número de papeleta y por número de valor o número de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:37.7133em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">resolución generado. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:39.7588em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:40.9711em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:42.1832em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:43.3956em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:44.6076em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:45.8197em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:47.0319em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:48.2442em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:39.7588em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de persona. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:40.9711em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Apellidos y Nombres / Razón Social. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:42.1832em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Documento de Identidad. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:43.3956em;"><span class="stl_50 stl_19 stl_34">Dirección. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:44.6076em;"><span class="stl_50 stl_19 stl_32">Placa. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:45.8197em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Papeleta. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:47.0319em;z-index:661;"><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0004em;">tal Deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:48.2442em;"><span class="stl_50 stl_19 stl_74" style="word-spacing:0.015em;">Número de Valor &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:51.5765em;"><span class="stl_48 stl_19 stl_34">1.5. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:51.5765em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0003em;">Órdenes de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:53.6221em;"><span class="stl_48 stl_19 stl_34">1.5.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:53.6221em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Listado de lotes de Órdenes de Pago &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:54.6762em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:54.6762em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2501em;">Esta pantalla permite listar los lotes generados además de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:55.8882em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.3703em;">búsqueda de lotes de órdenes de pago por</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.9594em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.341em;">los siguientes &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:57.1006em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">criterios de búsqueda: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:59.5248em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:60.737em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:61.9493em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:59.5248em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Nro. de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:60.737em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Fecha de Creación. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:61.9493em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Estado de Lote. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_13 stl_14 stl_34">28 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2642em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_70.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_70.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:5.9341em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:5.9341em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3751em;">En la parte superior del formulario de órdenes de pago se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:7.1464em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3341em;">visualizan los criterios de búsqueda y en la parte inferior el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:8.3584em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2426em;">resultado de la búsqueda, de lotes registrados en el Sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:9.5707em;"><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0905em;">(Ver. Fig. 29)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">. Para realizar la búsqueda del lote registrado, colar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:10.7829em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">el criterio de búsqueda y seleccionar la opción </span><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.65em;top:14.0406em;"><span class="stl_48 stl_19 stl_34">1.5.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:17.15em;top:14.0406em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Registro de lote de Órdenes de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:16.3068em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:16.3068em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2047em;">Seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.148em;">“Nuevo Lote de Órdenes de Pago” </span><span class="stl_50 stl_19 stl_32">del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:17.5191em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">formulario Listado de lotes de Órdenes de Pago. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 30) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.8961em;top:33.9464em;"><span class="stl_55 stl_08 stl_24" style="word-spacing:0.0053em;">Fig. 30: Listado de lotes de Órdenes de Pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:36.9235em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:36.9235em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0125em;">Se mostrará el formulario de registro de lotes de órdenes de pago &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:38.1358em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">dividido en tres secciones: </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 31). &nbsp;</span></div>
+					<div class="stl_01" style="left:17.9504em;top:61.5006em;"><span class="stl_55 stl_08 stl_27" style="word-spacing:0.0031em;">Fig. 31: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_13 stl_14 stl_34">29 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2641em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_73.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_73.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:10.9211em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:10.9211em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0063em;">En la sección de registro lote de órdenes de pago se seleccionan &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:11.9753em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2303em;">los parámetros básicos para el lote: concepto, subconcepto y &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:13.0293em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">tipo de persona. </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 32). &nbsp;</span></div>
+					<div class="stl_01" style="left:17.9504em;top:35.6698em;"><span class="stl_55 stl_08 stl_27" style="word-spacing:0.0031em;">Fig. 32: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.4887em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.4887em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2251em;">En la sección de criterios de agrupación se ingresa el monto &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.543em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0206em;">mínimo y máximo de las cuotas a generar además se selecciona &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.5969em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3865em;">el estado del lote a generar: Ubicables, Inubicables S/N e &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.6511em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">Inubicables Otros. </span><span class="stl_53 stl_19 stl_60" style="word-spacing:0.0248em;">(Ver. Fig. 33) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_13 stl_14 stl_34">30 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2641em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_75.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_75.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:17.9504em;top:5.9179em;"><span class="stl_55 stl_08 stl_27" style="word-spacing:0.0031em;">Fig. 33: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:10.3474em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:10.3474em;"><span class="stl_50 stl_19 stl_12" style="word-spacing:0.1509em;">En la sección Firmantes se ha incluido el año a generar, si se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:11.4016em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.091em;">quiere generar solo 1 inscripción y las cuotas establecidas para &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:12.4554em;"><span class="stl_50 stl_19 stl_45" style="word-spacing:0.2529em;">los conceptos predial y vehicular, el mismo que puede variar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:13.5098em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.1138em;">según el año o el concepto seleccionado. Para un determinado &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:14.5637em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0153em;">concepto y año seleccionado se puede generar órdenes de pago &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:15.6179em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.1051em;">por una cuota, dos cuotas como es el ejemplo o por el total de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:16.6719em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">cuotas </span><span class="stl_53 stl_19 stl_68" style="word-spacing:0.0223em;">(Ver. Fig. 34)</span><span class="stl_50 stl_19 stl_68" style="word-spacing:0.0223em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.4192em;top:39.8748em;"><span class="stl_55 stl_08 stl_27" style="word-spacing:0.0031em;">Fig. 34: Registro de resoluciones de Sanción. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:42.6937em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.6937em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0206em;">Para visualizar la lista de órdenes de pago a generar seleccionar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.7481em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0077em;">“Preliminar de OPs de acuerdo a criterios de selección” </span><span class="stl_53 stl_19 stl_73">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.802em;"><span class="stl_53 stl_19 stl_34" style="word-spacing:0.0003em;">Fig. 34)</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0003em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:46.9102em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:50.2305em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:46.9102em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0569em;">A continuación se debe guardar el lote de la lista de órdenes de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.9642em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">pago a generar y luego seleccionar la sección </span><span class="stl_48 stl_19 stl_32">“Guardar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.2305em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3941em;">Para finalizar el proceso se debe generar los números de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.2846em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2418em;">resolución y el archivo .pdf con la lista de órdenes de pago, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.3386em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2728em;">seleccione </span><span class="stl_48 stl_19 stl_35" style="word-spacing:0.2793em;">“Generación Valores</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2047em;">” y descargue el archivo .pdf &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.3928em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">que aparece. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:55.6592em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:55.6592em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2198em;">A continuación se muestran datos básicos de las órdenes de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.8713em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.2144em;">pago generadas con buscadores por código de contribuyente, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.0834em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">apellidos y nombres/ razón social. &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:60.129em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:61.341em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:62.5534em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:60.129em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">Código de persona. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:61.341em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Apellidos y Nombres / Razón Social. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:62.5534em;"><span class="stl_50 stl_19 stl_34">Dirección. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_13 stl_14 stl_34">31 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2641em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_76.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_76.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:5.934em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:7.1465em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:8.3586em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:9.5707em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:10.7829em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:5.934em;"><span class="stl_50 stl_19 stl_32">Concepto. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:7.1465em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Año deuda. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:8.3586em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de cuota. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:9.5707em;z-index:103;"><span class="stl_50 stl_19 stl_57">T</span><span class="stl_50 stl_19 stl_32">o</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0003em;">tal deuda por cuota. &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:10.7829em;"><span class="stl_50 stl_19 stl_78" style="word-spacing:0.0102em;">Número de valor. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:14.4193em;"><span class="stl_48 stl_19 stl_34">1.6. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:14.4193em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">Esquelas Informativas. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:17.6771em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:17.6771em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0598em;">Esta pantalla permite generar vistas de las esquelas informativas &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:18.8894em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">además de búsqueda por</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.2776em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0em;">los siguientes criterios: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:21.3137em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:21.3137em;"><span class="stl_50 stl_19 stl_44" style="word-spacing:0.6634em;">Tipo de Recordatorio.(Deuda por Vencer, Deuda &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:22.5258em;"><span class="stl_50 stl_19 stl_65">Vencida) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:23.7383em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:24.9504em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:23.7383em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Monto Mínimo. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:24.9504em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Estado la Ubicación.(Ubicables, Inubicables) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:27.3747em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:27.3747em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.341em;">En la parte superior del formulario de órdenes de pago se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:28.587em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.3em;">visualizan los criterios de búsqueda y en la parte inferior el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.799em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.5115em;">resultado de la búsqueda de esquelas, registradas en el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.0111em;"><span class="stl_50 stl_19 stl_38" style="word-spacing:0.0116em;">Sistema. (Ver. Fig. 38). Para realizar la búsqueda, colar el criterio &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.2234em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">de búsqueda y seleccionar la opción </span><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0001em;">“Generación Preliminar”</span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0001em;">. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.3375em;top:35.4812em;"><span class="stl_48 stl_19 stl_34">1.7. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:35.4812em;"><span class="stl_48 stl_19 stl_32" style="word-spacing:0.0002em;">Generar Deuda Exigible. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:37.5266em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.15em;top:42.3754em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.65em;top:37.5266em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">Esta pantalla permite buscar y registrar fechas de notificación de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:38.739em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.2274em;">multas, resoluciones de determinación predial, resoluciones de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:39.9512em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1365em;">determinación de arbitrios, resoluciones de sanción, órdenes de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:41.1633em;"><span class="stl_50 stl_19 stl_32">pago. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.65em;top:42.3754em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Los criterios para la búsqueda son</span><span class="stl_50 stl_19 stl_15" style="word-spacing:0.2774em;">&nbsp;</span><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">los siguientes: &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:44.7999em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:46.0119em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:47.224em;"><span class="stl_50 stl_19 stl_15">▪</span></div>
+					<div class="stl_01" style="left:19.8375em;top:44.7999em;"><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0002em;">Número de Lote &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:46.0119em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:-0.055em;">Notificar Acto. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:47.224em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">Código de Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:49.6486em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:56.9216em;"><span class="stl_50 stl_19 stl_15">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.6486em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0152em;">En la parte superior del formulario de notificaciones se visualizan &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.8607em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0683em;">los criterios de búsqueda y en la parte inferior el resultado de la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.073em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0911em;">búsqueda, de los datos registrados en el Sistema. Para realizar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.2852em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0002em;">la búsqueda, colar el criterio de búsqueda y seleccionar la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.4973em;"><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.9216em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.1024em;">Para el criterio de búsqueda de </span><span class="stl_48 stl_19 stl_34" style="word-spacing:0.0684em;">“Notificar Acto” </span><span class="stl_50 stl_19 stl_32" style="word-spacing:0.0683em;">debe ingresar &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.134em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0986em;">el número de resolución del acto administrativo y seleccionar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.3461em;"><span class="stl_50 stl_19 stl_34" style="word-spacing:0.0001em;">opción </span><span class="stl_48 stl_19 stl_32">“Buscar”</span><span class="stl_50 stl_19 stl_32">. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7961em;"><span class="stl_13 stl_14 stl_34">32 &nbsp;</span></div>
+					<div class="stl_01" style="left:24.3887em;top:66.2641em;"><span class="stl_16 stl_08 stl_17" style="word-spacing:0.0068em;">MANUAL DE USUARIO - MÓDULO CONTROL Y COBRANZA &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

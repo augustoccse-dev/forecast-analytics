@@ -1,0 +1,33 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.delfines.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.delfines.business.RegistroMicrosBo;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> CreateMicros2DBFConcar <span style='font-weight:bold;color:#D3171B'>{</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> <span style='font-weight:bold;color:#7B0052;'>void</span> main(String[] args) <span style='font-weight:bold;color:#D3171B'>{</span>
+    	<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+    		RegistroMicrosBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroMicrosBo();
+        	String fechaComp=bo.getDate();
+        	
+        	System.out.println(<span style='color:#2A00FF'>"INICIA CREA BDF MICROS - CONCAR "</span>+fechaComp);
+        	
+        	CreateMicros2DBFConcar concar=<span style='font-weight:bold;color:#7B0052;'>new</span> CreateMicros2DBFConcar();
+		    concar.create(fechaComp);
+		    
+		    System.out.println(<span style='color:#2A00FF'>"FINALIZA CREA BDF MICROS - CONCAR "</span>+fechaComp);
+    	<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+    		e.printStackTrace();
+    	<span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> create(String fechaComp)<span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			JavaMicros2DBFWrite dbfWrite=<span style='font-weight:bold;color:#7B0052;'>new</span> JavaMicros2DBFWrite(fechaComp);
+			Integer cantidad=dbfWrite.createDBFConcar(fechaComp);
+			System.out.println(cantidad);
+		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+			e.printStackTrace();
+	    <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

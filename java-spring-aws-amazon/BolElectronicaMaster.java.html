@@ -1,0 +1,538 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.org.ws;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.FileInputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.FileOutputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.security.KeyStore;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.security.PrivateKey;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.security.cert.X509Certificate;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.OutputKeys;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.Transformer;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.TransformerFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.dom.DOMSource;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.xml.transform.stream.StreamResult;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.commons.logging.Log;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.commons.logging.LogFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.xml.security.signature.XMLSignature;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.xml.security.transforms.Transforms;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.xml.security.utils.Constants;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.apache.xml.security.utils.ElementProxy;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.CDATASection;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.w3c.dom.Element;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> BolElectronicaMaster <span style='font-weight:bold;color:#D3171B'>{</span>
+
+    <span style='font-weight:bold;color:#7B0052;'>private</span> <span style='font-weight:bold;color:#7B0052;'>static</span> Log log = LogFactory.getLog(BolElectronicaMaster.class);
+
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String generarXMLZipiadoBoleta() <span style='font-weight:bold;color:#D3171B'>{</span>
+        log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Inicializamos el ambiente"</span>);
+        org.apache.xml.security.Init.init();
+        String resultado = <span style='color:#2A00FF'>""</span>;
+        String unidadEnvio; 
+        String pathXMLFile;
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Extraemos datos para preparar XML "</span>);
+            unidadEnvio = <span style='color:#2A00FF'>"d:\\libre\\"</span>;
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Ruita de directorios "</span> + unidadEnvio);
+
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Iniciamos cabecera "</span>);
+
+            
+            pathXMLFile = <span style='color:#2A00FF'>"d:\\libre\\20601491193-03-B001-88.xml"</span>;
+            ElementProxy.setDefaultPrefix(Constants.SignatureSpecNS, <span style='color:#2A00FF'>"ds"</span>);
+            <span style='color:#3F7F5F'>//Parametros del keystore
+</span>            String keystoreType = <span style='color:#2A00FF'>"JKS"</span>;
+            String keystoreFile = <span style='color:#2A00FF'>"d:\\libre\\MiAlmacen.jks"</span>;
+            String keystorePass = <span style='color:#2A00FF'>"miAlmacen"</span>;
+            String privateKeyAlias = <span style='color:#2A00FF'>"miAlmacen"</span>;
+            String privateKeyPass = <span style='color:#2A00FF'>"miAlmacen"</span>;
+            String certificateAlias = <span style='color:#2A00FF'>"miAlmacen"</span>;
+            
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Lectura de cerificado "</span>);
+            CDATASection cdata;
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Iniciamos la generacion del XML"</span>);
+            File signatureFile = <span style='font-weight:bold;color:#7B0052;'>new</span> File(pathXMLFile);
+            <span style='color:#3F7F5F'>///////////////////Creación del certificado//////////////////////////////
+</span>            KeyStore ks = KeyStore.getInstance(keystoreType);
+            FileInputStream fis = <span style='font-weight:bold;color:#7B0052;'>new</span> FileInputStream(keystoreFile);
+            ks.load(fis, keystorePass.toCharArray());
+            <span style='color:#3F7F5F'>//obtener la clave privada para firmar
+</span>            PrivateKey privateKey = (PrivateKey) ks.getKey(privateKeyAlias, privateKeyPass.toCharArray());
+            <span style='font-weight:bold;color:#7B0052;'>if</span> (privateKey == <span style='font-weight:bold;color:#7B0052;'>null</span>) <span style='font-weight:bold;color:#D3171B'>{</span>
+                <span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> RuntimeException(<span style='color:#2A00FF'>"Private key is null"</span>);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            X509Certificate cert = (X509Certificate) ks.getCertificate(certificateAlias);
+
+            javax.xml.parsers.DocumentBuilderFactory dbf = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+            <span style='color:#3F7F5F'>//Firma XML genera espacio para los nombres o tag
+</span>            dbf.setNamespaceAware(<span style='font-weight:bold;color:#7B0052;'>true</span>);
+            javax.xml.parsers.DocumentBuilder db = dbf.newDocumentBuilder();
+            org.w3c.dom.Document doc = db.newDocument();
+            <span style='color:#3F7F5F'>////////////////////////////////////////////////// 
+</span>
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - cabecera XML "</span>);
+            Element envelope = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"Invoice"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns"</span>, <span style='color:#2A00FF'>"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:cac"</span>, <span style='color:#2A00FF'>"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:cbc"</span>, <span style='color:#2A00FF'>"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:ccts"</span>, <span style='color:#2A00FF'>"urn:un:unece:uncefact:documentation:2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:ds"</span>, <span style='color:#2A00FF'>"http://www.w3.org/2000/09/xmldsig#"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:ext"</span>, <span style='color:#2A00FF'>"urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:qdt"</span>, <span style='color:#2A00FF'>"urn:oasis:names:specification:ubl:schema:xsd:QualifiedDatatypes-2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:sac"</span>, <span style='color:#2A00FF'>"urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:udt"</span>, <span style='color:#2A00FF'>"urn:un:unece:uncefact:data:specification:UnqualifiedDataTypesSchemaModule:2"</span>);
+            envelope.setAttributeNS(Constants.NamespaceSpecNS, <span style='color:#2A00FF'>"xmlns:xsi"</span>, <span style='color:#2A00FF'>"http://www.w3.org/2001/XMLSchema-instance"</span>);
+            envelope.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+            doc.appendChild(envelope);
+
+            Element UBLExtensions = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"ext:UBLExtensions"</span>);
+            envelope.appendChild(UBLExtensions);
+            Element UBLExtension2 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"ext:UBLExtension"</span>);
+            UBLExtension2.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+            Element ExtensionContent2 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"ext:ExtensionContent"</span>);
+            ExtensionContent2.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+            <span style='color:#3F7F5F'>//2do grupo
+</span>            Element UBLExtension = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"ext:UBLExtension"</span>);
+            envelope.appendChild(UBLExtension);
+            Element ExtensionContent = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"ext:ExtensionContent"</span>);
+            envelope.appendChild(ExtensionContent);
+
+            Element AdditionalInformation = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"sac:AdditionalInformation"</span>);
+            envelope.appendChild(AdditionalInformation);
+            AdditionalInformation.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+            <span style='color:#3F7F5F'>//agrupa1
+</span>            <span style='color:#3F7F5F'>//if (!items.getDocu_gravada().trim().equals("0.00")) {
+</span>            <span style='color:#3F7F5F'>//grabado
+</span>            Element AdditionalMonetaryTotal1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"sac:AdditionalMonetaryTotal"</span>);
+            envelope.appendChild(AdditionalMonetaryTotal1);
+            AdditionalMonetaryTotal1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            envelope.appendChild(ID1);
+            ID1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1001"</span>));
+
+            Element PayableAmount1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:PayableAmount"</span>);
+            PayableAmount1.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            PayableAmount1.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            envelope.appendChild(PayableAmount1);
+            PayableAmount1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"30782.55"</span>));
+
+            AdditionalInformation.appendChild(AdditionalMonetaryTotal1);
+            AdditionalMonetaryTotal1.appendChild(ID1);
+            AdditionalMonetaryTotal1.appendChild(PayableAmount1);
+
+
+            Element AdditionalProperty = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"sac:AdditionalProperty"</span>);
+            envelope.appendChild(AdditionalProperty);
+            AdditionalProperty.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            envelope.appendChild(ID);
+            ID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1000"</span>));
+
+            Element Value = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Value"</span>);
+            envelope.appendChild(Value);
+            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"TREINTISEIS MIL TRESCIENTOS VEINTITRES Y 41/100 SOLES"</span>);
+            Value.appendChild(cdata);
+
+            AdditionalInformation.appendChild(AdditionalProperty);
+            AdditionalProperty.appendChild(ID);
+            AdditionalProperty.appendChild(Value);
+            
+            <span style='color:#3F7F5F'>//El baseURI es la URI que se utiliza para anteponer a URIs relativos
+</span>            String BaseURI = signatureFile.toURI().toURL().toString();
+            <span style='color:#3F7F5F'>//Crea un XML Signature objeto desde el documento, BaseURI and signature algorithm (in this case RSA)
+</span>            <span style='color:#3F7F5F'>//XMLSignature sig = new XMLSignature(doc, BaseURI, XMLSignature.ALGO_ID_SIGNATURE_RSA); Cadena URI que se ajusta a la sintaxis URI y representa el archivo XML de entrada
+</span>            XMLSignature sig = <span style='font-weight:bold;color:#7B0052;'>new</span> XMLSignature(doc, BaseURI, XMLSignature.ALGO_ID_SIGNATURE_RSA);
+
+            ExtensionContent.appendChild(sig.getElement());
+            UBLExtension.appendChild(ExtensionContent);
+            UBLExtensions.appendChild(UBLExtension);
+            UBLExtensions.appendChild(UBLExtension2);
+            UBLExtension2.appendChild(ExtensionContent2);
+            ExtensionContent2.appendChild(AdditionalInformation);
+
+<span style='color:#3F7F5F'>//bloque1
+</span>            Element UBLVersionID = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:UBLVersionID"</span>);
+            envelope.appendChild(UBLVersionID);
+            UBLVersionID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"2.0"</span>));
+
+            Element CustomizationID = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:CustomizationID"</span>);
+            envelope.appendChild(CustomizationID);
+            CustomizationID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1.0"</span>));
+
+            Element ID5 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            envelope.appendChild(ID5);
+            ID5.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"B001-1"</span>));
+
+            Element IssueDate = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:IssueDate"</span>);
+            envelope.appendChild(IssueDate);
+            IssueDate.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"2017-10-15"</span>));
+
+            Element InvoiceTypeCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:InvoiceTypeCode"</span>);
+            envelope.appendChild(InvoiceTypeCode);
+            InvoiceTypeCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"03"</span>));
+
+            Element DocumentCurrencyCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:DocumentCurrencyCode"</span>);
+            envelope.appendChild(DocumentCurrencyCode);
+            DocumentCurrencyCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"PEN"</span>));
+
+<span style='color:#3F7F5F'>//bloque2 cac:Signature--------------------------------------------------------
+</span>            Element Signature = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Signature"</span>);
+            envelope.appendChild(Signature);
+            Signature.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID6 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            Signature.appendChild(ID6);
+            ID6.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"20601491193"</span>));
+
+            Element SignatoryParty = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:SignatoryParty"</span>);
+            Signature.appendChild(SignatoryParty);
+            SignatoryParty.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PartyIdentification = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PartyIdentification"</span>);
+            SignatoryParty.appendChild(PartyIdentification);
+            PartyIdentification.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID7 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            PartyIdentification.appendChild(ID7);
+            ID7.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"20601491193"</span>));
+
+            Element PartyName = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PartyName"</span>);
+            SignatoryParty.appendChild(PartyName);
+            PartyName.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element Name = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Name"</span>);
+            PartyName.appendChild(Name);
+            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"IMPERIO CORE  S.A.C."</span>);
+            Name.appendChild(cdata);
+
+            Element DigitalSignatureAttachment = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:DigitalSignatureAttachment"</span>);
+            Signature.appendChild(DigitalSignatureAttachment);
+            DigitalSignatureAttachment.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ExternalReference = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:ExternalReference"</span>);
+            DigitalSignatureAttachment.appendChild(ExternalReference);
+            ExternalReference.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element URI = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:URI"</span>);
+            ExternalReference.appendChild(URI);
+            URI.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"20601491193"</span>));
+            
+<span style='color:#3F7F5F'>//bloque3 cac:AccountingSupplierParty-----------------------------------------
+</span>
+            Element AccountingSupplierParty = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:AccountingSupplierParty"</span>);
+            envelope.appendChild(AccountingSupplierParty);
+            AccountingSupplierParty.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element CustomerAssignedAccountID = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:CustomerAssignedAccountID"</span>);
+            AccountingSupplierParty.appendChild(CustomerAssignedAccountID);
+            CustomerAssignedAccountID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"20601491193"</span>));
+
+            Element AdditionalAccountID = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:AdditionalAccountID"</span>);
+            AccountingSupplierParty.appendChild(AdditionalAccountID);
+            AdditionalAccountID.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"6"</span>));
+<span style='color:#3F7F5F'>//***********************************************************
+</span>            Element Party = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Party"</span>);
+            AccountingSupplierParty.appendChild(Party);
+            Party.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PartyName1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PartyName"</span>);
+            Party.appendChild(PartyName1);<span style='color:#3F7F5F'>//se anade al grupo party
+</span>            PartyName1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element Name2 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Name"</span>);
+            PartyName1.appendChild(Name2);<span style='color:#3F7F5F'>//se anade al grupo partyname1
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"IMPERIO CORE S.A.C."</span>);
+            Name2.appendChild(cdata);
+
+            Element PostalAddress = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PostalAddress"</span>);
+            Party.appendChild(PostalAddress);<span style='color:#3F7F5F'>//se anade al grupo party
+</span>            PostalAddress.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID8 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            PostalAddress.appendChild(ID8);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            ID8.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"150128"</span>));
+
+            Element StreetName = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:StreetName"</span>);
+            PostalAddress.appendChild(StreetName);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"AV. EL NARANJAL NRO. 1640 URB. LOS NARANJOS LIMA - LIMA - LOS OLIVOS"</span>);
+            StreetName.appendChild(cdata);
+
+            Element CityName = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:CityName"</span>);
+            PostalAddress.appendChild(CityName);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"LIMA"</span>);
+            CityName.appendChild(cdata);
+
+            Element CountrySubentity = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:CountrySubentity"</span>);
+            PostalAddress.appendChild(CountrySubentity);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"LIMA"</span>);
+            CountrySubentity.appendChild(cdata);
+
+            Element District = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:District"</span>);
+            PostalAddress.appendChild(District);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"LOS OLIVOS"</span>);
+            District.appendChild(cdata);
+
+            Element Country = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Country"</span>);
+            PostalAddress.appendChild(Country);<span style='color:#3F7F5F'>//se anade al grupo PostalAddress
+</span>            Country.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element IdentificationCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:IdentificationCode"</span>);
+            Country.appendChild(IdentificationCode);<span style='color:#3F7F5F'>//se anade al grupo Country
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"PE"</span>);
+            IdentificationCode.appendChild(cdata);
+
+            Element PartyLegalEntity = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PartyLegalEntity"</span>);
+            Party.appendChild(PartyLegalEntity);<span style='color:#3F7F5F'>//se anade al grupo party
+</span>            PartyLegalEntity.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element RegistrationName = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:RegistrationName"</span>);
+            PartyLegalEntity.appendChild(RegistrationName);<span style='color:#3F7F5F'>//se anade al grupo Country
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"IMPERIO CORE S.A.C."</span>);
+            RegistrationName.appendChild(cdata);
+
+<span style='color:#3F7F5F'>// bloque4
+</span>            Element AccountingCustomerParty = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:AccountingCustomerParty"</span>);
+            envelope.appendChild(AccountingCustomerParty);
+            AccountingCustomerParty.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element CustomerAssignedAccountID1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:CustomerAssignedAccountID"</span>);
+            AccountingCustomerParty.appendChild(CustomerAssignedAccountID1);<span style='color:#3F7F5F'>//se anade al grupo AccountingCustomerParty
+</span>            CustomerAssignedAccountID1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"12345678"</span>));
+
+            Element AdditionalAccountID1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:AdditionalAccountID"</span>);
+            AccountingCustomerParty.appendChild(AdditionalAccountID1);<span style='color:#3F7F5F'>//se anade al grupo AccountingCustomerParty
+</span>            AdditionalAccountID1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1"</span>));
+
+            Element Party1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Party"</span>);
+            AccountingCustomerParty.appendChild(Party1);<span style='color:#3F7F5F'>//se anade al grupo AccountingCustomerParty
+</span>            Party1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PartyLegalEntity1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PartyLegalEntity"</span>);
+            Party1.appendChild(PartyLegalEntity1);<span style='color:#3F7F5F'>//se anade al grupo Party1
+</span>            PartyLegalEntity1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+            Element RegistrationName1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:RegistrationName"</span>);
+            PartyLegalEntity1.appendChild(RegistrationName1);<span style='color:#3F7F5F'>//se anade al grupo PartyLegalEntity1
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"JOSE MANUEL ODRIA"</span>);
+            RegistrationName1.appendChild(cdata);
+            
+<span style='color:#3F7F5F'>//bloque 5
+</span>            Element TaxTotal = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxTotal"</span>);
+            envelope.appendChild(TaxTotal);
+            TaxTotal.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element TaxAmount = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxAmount"</span>);
+            TaxAmount.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>); <span style='color:#3F7F5F'>//USD
+</span>            TaxAmount.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            TaxTotal.appendChild(TaxAmount);<span style='color:#3F7F5F'>//se anade al grupo TaxTotal
+</span>            TaxAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"5540.86"</span>));
+
+            Element TaxSubtotal = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxSubtotal"</span>);
+            TaxTotal.appendChild(TaxSubtotal);<span style='color:#3F7F5F'>//se anade al grupo TaxTotal
+</span>            TaxSubtotal.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element TaxAmount1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxAmount"</span>);
+            TaxAmount1.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            TaxAmount1.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            TaxSubtotal.appendChild(TaxAmount1);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal
+</span>            TaxAmount1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"5540.86"</span>));
+
+            Element TaxCategory = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxCategory"</span>);
+            TaxSubtotal.appendChild(TaxCategory);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal
+</span>            TaxCategory.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element TaxScheme = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxScheme"</span>);
+            TaxCategory.appendChild(TaxScheme);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory
+</span>            TaxScheme.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID9 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            TaxScheme.appendChild(ID9);<span style='color:#3F7F5F'>//se anade al grupo TaxScheme
+</span>            ID9.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1000"</span>)); <span style='color:#3F7F5F'>///================================faltaba poner 1000
+</span>
+            Element Name3 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Name"</span>);
+            TaxScheme.appendChild(Name3);<span style='color:#3F7F5F'>//se anade al grupo TaxScheme
+</span>            Name3.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"IGV"</span>));
+
+            Element TaxTypeCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxTypeCode"</span>);
+            TaxScheme.appendChild(TaxTypeCode);<span style='color:#3F7F5F'>//se anade al grupo TaxScheme
+</span>            TaxTypeCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"VAT"</span>));
+<span style='color:#3F7F5F'>//bloque 6     
+</span>            Element LegalMonetaryTotal = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:LegalMonetaryTotal"</span>);
+            envelope.appendChild(LegalMonetaryTotal);
+            LegalMonetaryTotal.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PayableAmount = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:PayableAmount"</span>);
+            PayableAmount.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            PayableAmount.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            LegalMonetaryTotal.appendChild(PayableAmount);<span style='color:#3F7F5F'>//se anade al grupo LegalMonetaryTotal
+</span>            PayableAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"36323.41"</span>));
+
+<span style='color:#3F7F5F'>//detalle factura
+</span>            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Iniciamos detalle XML "</span>);
+            <span style='color:#3F7F5F'>//for (DocumentoBean listaDet : detdocelec) {
+</span>            Element InvoiceLine = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:InvoiceLine"</span>);
+            envelope.appendChild(InvoiceLine);
+            InvoiceLine.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID11 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            InvoiceLine.appendChild(ID11);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            ID11.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1"</span>));
+
+            Element InvoicedQuantity = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:InvoicedQuantity"</span>);
+            InvoicedQuantity.setAttributeNS(null, <span style='color:#2A00FF'>"unitCode"</span>, <span style='color:#2A00FF'>"NIU"</span>);
+            InvoicedQuantity.setIdAttributeNS(null, <span style='color:#2A00FF'>"unitCode"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+
+            InvoiceLine.appendChild(InvoicedQuantity);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            InvoicedQuantity.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1"</span>));
+
+            Element LineExtensionAmount1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:LineExtensionAmount"</span>);
+            LineExtensionAmount1.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            LineExtensionAmount1.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+
+            InvoiceLine.appendChild(LineExtensionAmount1);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            LineExtensionAmount1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"30.51"</span>));
+
+            Element PricingReference = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:PricingReference"</span>);
+            InvoiceLine.appendChild(PricingReference);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            PricingReference.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element AlternativeConditionPrice = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:AlternativeConditionPrice"</span>);
+            PricingReference.appendChild(AlternativeConditionPrice);<span style='color:#3F7F5F'>//se anade al grupo PricingReference
+</span>            AlternativeConditionPrice.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PriceAmount = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:PriceAmount"</span>);
+            PriceAmount.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            PriceAmount.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            AlternativeConditionPrice.appendChild(PriceAmount);<span style='color:#3F7F5F'>//se anade al grupo AlternativeConditionPrice
+</span>            PriceAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"30.51"</span>));
+
+            Element PriceTypeCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:PriceTypeCode"</span>);
+            AlternativeConditionPrice.appendChild(PriceTypeCode);<span style='color:#3F7F5F'>//se anade al grupo AlternativeConditionPrice
+</span>            PriceTypeCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"01"</span>)); <span style='color:#3F7F5F'>//=================================&gt;Faltaba especificar ite
+</span>
+            Element TaxTotal1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxTotal"</span>);
+            InvoiceLine.appendChild(TaxTotal1);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            TaxTotal1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element TaxAmount2 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxAmount"</span>);
+            TaxAmount2.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            TaxAmount2.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            TaxTotal1.appendChild(TaxAmount2);<span style='color:#3F7F5F'>//se anade al grupo TaxTotal1
+</span>            TaxAmount2.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"5.49"</span>));
+
+            Element TaxSubtotal1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxSubtotal"</span>);
+            TaxTotal1.appendChild(TaxSubtotal1);<span style='color:#3F7F5F'>//se anade al grupo TaxTotal1
+</span>            TaxSubtotal1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element TaxableAmount = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxableAmount"</span>);
+            TaxableAmount.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            TaxableAmount.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+
+            TaxSubtotal1.appendChild(TaxableAmount);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal1
+</span>            TaxableAmount.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"5.49"</span>));
+
+            Element TaxAmount3 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxAmount"</span>);
+            TaxAmount3.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>); <span style='color:#3F7F5F'>//================&gt;errror estaba con item..getItem_moneda()
+</span>            TaxAmount3.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            TaxSubtotal1.appendChild(TaxAmount3);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal1
+</span>            TaxAmount3.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"5.49"</span>));
+
+            Element Percent = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Percent"</span>);
+            TaxSubtotal1.appendChild(Percent);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal1
+</span>            Percent.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"0.00"</span>));
+
+            Element TaxCategory1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxCategory"</span>);
+            TaxSubtotal1.appendChild(TaxCategory1);<span style='color:#3F7F5F'>//se anade al grupo TaxSubtotal1
+</span>            TaxCategory1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID12 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            TaxCategory1.appendChild(ID12);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            ID12.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"VAT"</span>));
+
+            Element TaxExemptionReasonCode = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxExemptionReasonCode"</span>);
+            TaxCategory1.appendChild(TaxExemptionReasonCode);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            TaxExemptionReasonCode.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"10"</span>));
+
+            Element TierRange = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TierRange"</span>);
+            TaxCategory1.appendChild(TierRange);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            TierRange.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"00"</span>));
+
+            Element TaxScheme1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:TaxScheme"</span>);
+            TaxCategory1.appendChild(TaxScheme1);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            TaxScheme1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID15 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            TaxScheme1.appendChild(ID15);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            ID15.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"1000"</span>));
+
+            Element Name9 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Name"</span>);
+            TaxScheme1.appendChild(Name9);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            Name9.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"IGV"</span>));
+
+            Element TaxTypeCode1 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:TaxTypeCode"</span>);
+            TaxScheme1.appendChild(TaxTypeCode1);<span style='color:#3F7F5F'>//se anade al grupo TaxCategory1
+</span>            TaxTypeCode1.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"VAT"</span>));
+
+            Element Item = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Item"</span>);
+            InvoiceLine.appendChild(Item);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            Item.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element Description = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:Description"</span>);
+            Item.appendChild(Description);<span style='color:#3F7F5F'>//se anade al grupo Item
+</span>            cdata = doc.createCDATASection(<span style='color:#2A00FF'>"SILLAS"</span>);
+            Description.appendChild(cdata);
+
+            Element SellersItemIdentification = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:SellersItemIdentification"</span>);
+            Item.appendChild(SellersItemIdentification);<span style='color:#3F7F5F'>//se anade al grupo Item
+</span>            SellersItemIdentification.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element ID18 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:ID"</span>);
+            SellersItemIdentification.appendChild(ID18);<span style='color:#3F7F5F'>//se anade al grupo Item
+</span>            ID18.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"PCG-1425-5"</span>));
+
+            Element Price = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cac:Price"</span>);
+            InvoiceLine.appendChild(Price);<span style='color:#3F7F5F'>//se anade al grupo InvoiceLine
+</span>            Price.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"\n"</span>));
+
+            Element PriceAmount2 = doc.createElementNS(<span style='color:#2A00FF'>""</span>, <span style='color:#2A00FF'>"cbc:PriceAmount"</span>);
+            PriceAmount2.setAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='color:#2A00FF'>"PEN"</span>);
+            PriceAmount2.setIdAttributeNS(null, <span style='color:#2A00FF'>"currencyID"</span>, <span style='font-weight:bold;color:#7B0052;'>true</span>);
+            Price.appendChild(PriceAmount2);<span style='color:#3F7F5F'>//se anade al grupo Price
+</span>            PriceAmount2.appendChild(doc.createTextNode(<span style='color:#2A00FF'>"30.51"</span>));
+
+            log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - Prepara firma digital "</span>);
+            sig.setId(<span style='color:#2A00FF'>"20601491193"</span>);
+            sig.addKeyInfo(cert);
+            <span style='font-weight:bold;color:#D3171B'>{</span>
+                Transforms transforms = <span style='font-weight:bold;color:#7B0052;'>new</span> Transforms(doc);
+                transforms.addTransform(Transforms.TRANSFORM_ENVELOPED_SIGNATURE);
+                sig.addDocument(<span style='color:#2A00FF'>""</span>, transforms, Constants.ALGO_ID_DIGEST_SHA1);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            <span style='font-weight:bold;color:#D3171B'>{</span>
+                <span style='color:#3F7F5F'>//Firmar el documento
+</span>                log.info(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - firma el XML "</span>);
+                sig.sign(privateKey);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+
+            <span style='color:#3F7F5F'>//--------------------fin de construccion del xml---------------------
+</span>            <span style='color:#3F7F5F'>///*combinacion de firma y construccion xml////
+</span>            FileOutputStream f = <span style='font-weight:bold;color:#7B0052;'>new</span> FileOutputStream(signatureFile);
+            Transformer tf = TransformerFactory.newInstance().newTransformer();
+            tf.setOutputProperty(OutputKeys.ENCODING, <span style='color:#2A00FF'>"ISO-8859-1"</span>);
+            tf.setOutputProperty(OutputKeys.STANDALONE, <span style='color:#2A00FF'>"no"</span>);
+            StreamResult sr = <span style='font-weight:bold;color:#7B0052;'>new</span> StreamResult(f);
+            tf.transform(<span style='font-weight:bold;color:#7B0052;'>new</span> DOMSource(doc), sr);
+            sr.getOutputStream().close();
+            
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception ex) <span style='font-weight:bold;color:#D3171B'>{</span>
+            ex.printStackTrace();
+            resultado = <span style='color:#2A00FF'>"0100|Error al generar el archivo de formato xml de la Boleta."</span>;
+            log.error(<span style='color:#2A00FF'>"generarXMLZipiadoBoleta - error  "</span> + ex.toString());
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> resultado;
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

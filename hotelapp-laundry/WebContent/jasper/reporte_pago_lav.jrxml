@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_pago_lav" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="65f8491e-5bbc-46b3-bba8-d633a03fb5b0">
+	<property name="ireport.zoom" value="1.3310000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_IMAGE_PATH" class="java.lang.String"/>
+	<parameter name="P_FECHA_INICIO" class="java.lang.String"/>
+	<parameter name="P_FECHA_FIN" class="java.lang.String"/>
+	<parameter name="P_FORMA_PAGO" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT p.id_pago,td.denominacion tipo_documento,e.nro_documento,e.denominacion denominacion_cliente,
+convert(varchar(20),c.fecha_comprobante,103) fecha_comprobante,c.numero_comprobante,f.denominacion denominacion_forma_pago,
+ISNULL(j.denominacion,'') denominacion_tipo_tarjeta,ISNULL(p.numero_tarjeta,'') numero_tarjeta,
+t.denominacion denominacion_tipo_moneda,
+dbo.getDateTimeAMPM(p.fechahora_pago)fechahora_pago,
+COALESCE(p.total_neto_comprobante,0) monto_pago,
+u.username,c.seq_mes
+FROM dbo.comprobante c
+INNER JOIN dbo.cliente e ON (e.id_cliente=c.id_cliente)
+INNER JOIN dbo.tipo_documento td ON (td.id_tipo_documento=e.id_tipo_documento)
+left JOIN dbo.pago p ON (c.id_comprobante=p.id_comprobante)
+left JOIN dbo.forma_pago f ON (p.id_forma_pago=f.id_forma_pago)
+left JOIN dbo.tipo_moneda t ON (t.id_tipo_moneda=p.id_tipo_moneda)
+left JOIN dbo.usuario u ON (u.id_usuario=p.audit_usuarioid)
+LEFT JOIN dbo.tipo_tarjeta j ON (j.id_tipo_tarjeta=p.id_tipo_tarjeta)
+WHERE c.estado=2 AND  c.fecha_comprobante BETWEEN convert(datetime, $P{P_FECHA_INICIO}, 103) AND convert(datetime, $P{P_FECHA_FIN}, 103)
+AND ((0=$P{P_FORMA_PAGO}) OR (0<>$P{P_FORMA_PAGO} and p.id_forma_pago = $P{P_FORMA_PAGO}))
+ORDER BY c.seq_mes ASC
+]]>
+	</queryString>
+	<field name="id_pago" class="java.lang.Integer"/>
+	<field name="tipo_documento" class="java.lang.String"/>
+	<field name="nro_documento" class="java.lang.String"/>
+	<field name="denominacion_cliente" class="java.lang.String"/>
+	<field name="fecha_comprobante" class="java.lang.String"/>
+	<field name="numero_comprobante" class="java.lang.String"/>
+	<field name="denominacion_forma_pago" class="java.lang.String"/>
+	<field name="denominacion_tipo_tarjeta" class="java.lang.String"/>
+	<field name="numero_tarjeta" class="java.lang.String"/>
+	<field name="denominacion_tipo_moneda" class="java.lang.String"/>
+	<field name="fechahora_pago" class="java.lang.String"/>
+	<field name="monto_pago" class="java.math.BigDecimal"/>
+	<field name="username" class="java.lang.String"/>
+	<field name="seq_mes" class="java.lang.Integer"/>
+	<variable name="sum_monto_pago" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto_pago}]]></variableExpression>
+		<initialValueExpression><![CDATA[new Double(0.0)]]></initialValueExpression>
+	</variable>
+	<variable name="cant_registros" class="java.lang.Integer">
+		<variableExpression><![CDATA[$V{REPORT_COUNT}]]></variableExpression>
+		<initialValueExpression><![CDATA[new Integer(0)]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="10" y="63" width="182" height="8" uuid="2a7e2d80-290d-45eb-91a5-d562e1b15238"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CALLE LOS EUCALIPTOS 555 SAN ISIDRO LIMA - LIMA - PERÚ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="41" y="71" width="120" height="8" uuid="77a926c7-4a6a-4701-8496-daeebf383a38"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TELF.: (511) 215-7000 FAX: (511) 215-7071]]></text>
+			</staticText>
+			<image isUsingCache="false">
+				<reportElement x="41" y="6" width="121" height="42" uuid="7af1b647-ee8b-4ee2-8b1d-8dcc85b3ff8c"/>
+				<imageExpression><![CDATA[$P{P_IMAGE_PATH}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="42" y="52" width="119" height="11" uuid="6f3f3f47-f1c8-4ae2-a28a-eb6113b5d9e5"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CORPORACIÓN EL GOLF S. A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="25" width="267" height="22" uuid="15dfe89e-5abc-4bea-8841-a0088399f604"/>
+				<textElement textAlignment="Center">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE PAGOS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="346" y="48" width="54" height="15" uuid="3f9b2276-51bc-41fe-b46c-21c3d3eb8d20"/>
+				<textFieldExpression><![CDATA[$P{P_FECHA_INICIO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="418" y="48" width="64" height="15" uuid="0c3f5ad6-9c4e-407a-aa5d-2211c096297c"/>
+				<textFieldExpression><![CDATA[$P{P_FECHA_FIN}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="400" y="48" width="16" height="15" uuid="b54cf65d-1b81-4636-9262-11f52f38e3ed"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="27" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="4" width="799" height="20" uuid="8f9d54a0-6763-4d93-8fe9-94beac45ce47"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="5" y="5" width="21" height="16" uuid="cf532d8c-b0e1-47e0-a43b-6a9493125ff5"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Seq.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="5" width="118" height="16" uuid="ec6dc5e6-ff48-4354-90c4-c6184598b457"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="149" y="5" width="156" height="16" uuid="8a2bb019-41d2-4557-a22c-00852cec6c5e"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="305" y="5" width="61" height="16" uuid="4f8259e2-ce34-480d-b49a-f0d1a74a712a"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Comprob.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="5" width="77" height="16" uuid="33919236-cfff-4226-bf88-8e253000b8e8"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comprobante]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="5" width="61" height="16" uuid="5efa20ff-0d7e-455b-8d94-3c4d8a59b90e"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Forma pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="610" y="5" width="80" height="16" uuid="64e723af-9b8d-4492-879e-bbe05bbd83da"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="695" y="5" width="61" height="16" uuid="09fc860a-73dc-4076-ac92-39921652fa87"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monto Pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="760" y="5" width="40" height="16" uuid="b7c42c8a-5461-488f-9b90-92668e046ac2"/>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Usuario]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField>
+				<reportElement x="5" y="0" width="26" height="15" uuid="7e5820ea-4159-4dda-bc1f-88f5979c4195"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{seq_mes}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="31" y="0" width="42" height="15" uuid="b56a9a5d-c086-4698-8485-03126809a5fe"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="73" y="0" width="76" height="15" uuid="3ec9e43c-a7e0-4f7c-b4bf-6405c41eddd3"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="0" width="156" height="15" uuid="95500c5b-2543-4709-9448-ff78a8e8c41e"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion_cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="305" y="0" width="61" height="15" uuid="f45932de-de99-4b7a-8e97-53475267cd42"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_comprobante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="366" y="0" width="77" height="15" uuid="12cc363d-b4e1-46b4-b154-528cadb40335"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_comprobante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="0" width="61" height="15" uuid="46b7fa22-3e19-4eed-be1d-b44ed1d8c9db"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion_forma_pago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="508" y="0" width="65" height="15" uuid="09428f33-8458-465f-aab9-f3710a2d36a6"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion_tipo_tarjeta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="576" y="0" width="30" height="15" uuid="071af8ab-e8d7-4417-9e51-5a8949ca3205"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_tarjeta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="610" y="0" width="80" height="15" uuid="fe2a2f39-21da-44b7-876a-79fe57cea1f2"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fechahora_pago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="695" y="0" width="61" height="15" uuid="c8cc0c69-3e75-4012-8c3f-52499df10a1c"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monto_pago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="760" y="0" width="40" height="15" uuid="b79489b9-e2a6-43df-8eb6-150cce2017d9"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{username}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="29" splitType="Stretch">
+			<textField evaluationTime="Report" pattern="#,##0.00">
+				<reportElement x="695" y="6" width="61" height="20" uuid="3b55a076-0ab3-49b7-965b-ef9805196101"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{sum_monto_pago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="561" y="6" width="49" height="20" uuid="ada06c84-ab29-4aa5-8d53-916b44dd9457"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$V{cant_registros}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="6" width="85" height="20" uuid="98e8c8e0-373e-482e-b87d-d66cf1d5e6cf"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total registros:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="610" y="6" width="80" height="20" uuid="16d24bb2-eae6-40be-b83d-baa38bd422dd"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total general:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="4" y="3" width="795" height="1" uuid="757a4c95-a3c4-4894-b17e-cadd47437d92"/>
+			</line>
+		</band>
+	</summary>
+</jasperReport>

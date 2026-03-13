@@ -1,0 +1,303 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.ByteArrayOutputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.OutputStream;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.Connection;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.HashMap;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.LinkedList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Map;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletRequest;
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletResponse;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.stereotype.Controller;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.ui.Model;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.ResponseBody;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ClienteBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroFacturaBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.dao.ConnectionFactory;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Comprobante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ComprobanteDetalle;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.QRComprobante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Value;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> genfactura.GenFacturaIng;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperFillManager;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperPrint;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.JasperReport;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.export.JRPdfExporter;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.engine.util.JRLoader;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.export.SimpleExporterInput;
+<span style='font-weight:bold;color:#7B0052;'>import</span> net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+
+
+@Controller
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> RegistroComprobanteController <span style='font-weight:bold;color:#D3171B'>{</span>
+   
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/create-factura-desde-guia"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String crearFacturaDesdeGuia(Integer idGuia,Integer idComprobante,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		   RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante==0)<span style='font-weight:bold;color:#D3171B'>{</span>
+			   idComprobante=bo.crearFacturaDesdeGuia(idGuia, pUsuario);
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"idComprobante"</span>, idComprobante);
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-factura"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/create-factura-desde-lista-guia"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String crearFacturaDesdeListaGuia(String idListaGuia,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   Integer idComprobante=0;
+		   RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante==0)<span style='font-weight:bold;color:#D3171B'>{</span>
+			   idComprobante=bo.crearFacturaDesdeListaGuia(idListaGuia, pUsuario);
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"idComprobante"</span>, idComprobante);
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-factura"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/registro-factura"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+    <span style='font-weight:bold;color:#7B0052;'>public</span> String  registroFactura(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   <span style='color:#3F7F5F'>//Usuario pUsuario=(Usuario)request.getSession().getAttribute("p_usuario");
+</span>	   <span style='color:#3F7F5F'>//if(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0){
+</span>		   
+		   RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		   
+		   Integer idComprobante=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idComprobante"</span>);
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+			   Comprobante cabecera=bo.obtenerComprobante(idComprobante);
+			   <span style='color:#3F7F5F'>//--para mostrar los datos del cliente
+</span>			   ClienteBo servicio=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+			   Value cliente=servicio.getCliente(cabecera.getIdCliente());
+			   model.addAttribute(<span style='color:#2A00FF'>"cliente"</span>,cliente);
+			   <span style='color:#3F7F5F'>//--
+</span>			   model.addAttribute(<span style='color:#2A00FF'>"comprobante"</span>,cabecera);
+			   List&lt;ComprobanteDetalle&gt; lDetalle=bo.obtenerComprobanteDetalle(idComprobante);
+			   model.addAttribute(<span style='color:#2A00FF'>"lComprobanteDetalle"</span>,lDetalle);
+			   
+			   <span style='color:#3F7F5F'>//Selecciona el Tipo de Comprobante
+</span>			   List&lt;Value&gt; listaTipoComprobante=<span style='font-weight:bold;color:#7B0052;'>new</span> LinkedList&lt;&gt;();
+			   <span style='font-weight:bold;color:#7B0052;'>if</span>(cliente.getIdTipoDocumento()==2)<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#3F7F5F'>//RUC
+</span>				   Value val=<span style='font-weight:bold;color:#7B0052;'>new</span> Value();
+				   val.setId(1);
+				   val.setCodigo(<span style='color:#2A00FF'>"FACTURA"</span>);   
+				   
+				   listaTipoComprobante.add(val);
+			   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#3F7F5F'>//DNI //C.EXT //PASSAP
+</span>				   Value val=<span style='font-weight:bold;color:#7B0052;'>new</span> Value();
+				   val.setId(2);
+				   val.setCodigo(<span style='color:#2A00FF'>"BOLETA"</span>);   
+				   listaTipoComprobante.add(val);
+			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   model.addAttribute(<span style='color:#2A00FF'>"listaTipoComprobante"</span>,listaTipoComprobante);
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-factura"</span>;
+		   
+	   <span style='color:#3F7F5F'>//}else{
+</span>		 <span style='color:#3F7F5F'>//  return "login";
+</span>	   <span style='color:#3F7F5F'>//}
+</span>    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='color:#3F5FBF'>/**
+	 * Completa e imprime los comprobantes
+	 * @param model
+	 * @param request
+	 * @return
+	 */</span>
+	@RequestMapping(value=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/complete-factura"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	@ResponseBody
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String completeFactura(Integer idTipoComprobante,String descripcion,Integer idComprobante,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"idComprobante"</span>, idComprobante);
+		   
+		   RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(!bo.esComprobanteCompleto(idComprobante))<span style='font-weight:bold;color:#D3171B'>{</span>
+			   HashMap&lt;String, String&gt; comprobante=bo.getNumeroComprobante(idTipoComprobante);
+			   String numero=comprobante.get(<span style='color:#2A00FF'>"numero"</span>);
+			   String serie=comprobante.get(<span style='color:#2A00FF'>"serie"</span>);
+		    	<span style='font-weight:bold;color:#7B0052;'>if</span>(numero!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+		    		
+		    		<span style='color:#3F7F5F'>/**ACTUALIZA SECUENCIALES : INICIO**/</span>
+		    		Integer secuencia=Integer.valueOf(comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>)==null?<span style='color:#2A00FF'>"0"</span>:comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>));
+		    		bo.actualizarComprobante(idTipoComprobante, descripcion, numero,secuencia,serie,idComprobante, pUsuario);<span style='color:#3F7F5F'>//DATOS GOSOCKET
+</span>		    		bo.asignarSeqMesConcar(idComprobante);<span style='color:#3F7F5F'>//DATOS CONCAR
+</span>		    		<span style='color:#3F7F5F'>/**ACTUALIZA SECUENCIALES : FIN**/</span>
+				   
+		    		<span style='color:#3F7F5F'>/**GENERA ARCHIVO GOSOCKET : INICIO**/</span>
+				    Comprobante cabecera=bo.obtenerComprobante(idComprobante);
+				    List&lt;ComprobanteDetalle&gt; lDetalle=bo.obtenerComprobanteDetalleConsolidado(idComprobante); 
+				   
+				    JavaGoSocketWrite write=<span style='font-weight:bold;color:#7B0052;'>new</span> JavaGoSocketWrite();
+				    <span style='color:#3F7F5F'>/*
+				    if(cabecera.getIdTipoComprobante()==Constante.ID_TIPO_COMPROBANTE_FACTURA){
+					   write.createF013(cabecera, lDetalle);
+				    }else{
+					   write.createB013(cabecera, lDetalle);
+				    }
+				    */</span>
+				    
+				    String dataDirectory = request.getServletContext().getRealPath(<span style='color:#2A00FF'>"/WEB-INF/downloads/zip/"</span>);
+				    
+				    GenFacturaIng comp=<span style='font-weight:bold;color:#7B0052;'>new</span> GenFacturaIng(dataDirectory); 
+				    comp.enviarComprobanteToSunat(cabecera, lDetalle);
+				    
+				    <span style='color:#3F7F5F'>/**GENERA ARCHIVO GOSOCKET : FIN**/</span>
+				    <span style='font-weight:bold;color:#7B0052;'>return</span> numero;
+		    	<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		    		<span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>""</span>;
+		    	<span style='font-weight:bold;color:#D3171B'>}</span>
+		   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>""</span>;
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>""</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/print-factura"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String printFactura(Integer idComprobante,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   Usuario pUsuario=(Usuario)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_usuario"</span>);
+	   <span style='font-weight:bold;color:#7B0052;'>if</span>(pUsuario!=null&&pUsuario.getUsuarioId()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"idComprobante"</span>, idComprobante);
+		   RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		   Comprobante comprobante=bo.obtenerComprobante(idComprobante);
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"p_lista_guia"</span>, comprobante.getListGuia());
+		   <span style='color:#3F7F5F'>//Registrar los usuarios que estan haciendo la impresion de los comporbantes
+</span>		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"registro-factura"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"login"</span>;
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+    @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/impresion-factura-original"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> impresionFactura(HttpServletRequest request, HttpServletResponse response) <span style='font-weight:bold;color:#D3171B'>{</span>
+        <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+        	Integer idComprobante=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idComprobante"</span>);
+        	String sListaGuia=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_lista_guia"</span>);
+        	
+        	<span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante!=null&&idComprobante&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+        		
+        		<span style='color:#3F7F5F'>//--generacion de codigo QR : INICIO
+</span>        		RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+        		QRComprobante qrcomprobante=bo.obtenerQRComprobante(idComprobante);
+     		    CodeQRWrite qr=<span style='font-weight:bold;color:#7B0052;'>new</span> CodeQRWrite(qrcomprobante);
+     		    
+     		    String path=request.getServletContext().getRealPath(<span style='color:#2A00FF'>"/"</span>);
+     		   
+     		    String pathQRImage=qr.writeQRCode(path);
+     		    <span style='color:#3F7F5F'>//--generacion de codigo QR : FIN
+</span>     		    
+        		String jasperDir = <span style='color:#2A00FF'>"/jasper/"</span>;
+                String realPathtoJasper =  request.getServletContext().getRealPath(jasperDir);
+                System.out.println(realPathtoJasper);
+                
+            	JasperReport reporte = (JasperReport) JRLoader.loadObject(<span style='font-weight:bold;color:#7B0052;'>new</span> File(realPathtoJasper+<span style='color:#2A00FF'>"/cab_comp_lav.jasper"</span>));
+
+                Map&lt;String, Object&gt; parametros = <span style='font-weight:bold;color:#7B0052;'>new</span> HashMap&lt;String, Object&gt;();
+                parametros.put(<span style='color:#2A00FF'>"P_ID_COMPROBANTE"</span>,idComprobante);
+                parametros.put(<span style='color:#2A00FF'>"P_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+                parametros.put(<span style='color:#2A00FF'>"P_SUBREPORT_PATH"</span>,realPathtoJasper);
+                parametros.put(<span style='color:#2A00FF'>"P_LISTA_GUIA"</span>,sListaGuia);
+                <span style='color:#3F7F5F'>//parametros.put("P_QR_IMAGE_PATH", pathQRImage);
+</span>                parametros.put(<span style='color:#2A00FF'>"P_QR_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+                
+                Connection conn = ConnectionFactory.getInstance().getConnection();
+                
+                JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros,conn);
+                
+                JRPdfExporter pdfExporter = <span style='font-weight:bold;color:#7B0052;'>new</span> JRPdfExporter();
+                pdfExporter.setExporterInput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleExporterInput(jasperPrint));
+                ByteArrayOutputStream pdfReportStream = <span style='font-weight:bold;color:#7B0052;'>new</span> ByteArrayOutputStream();
+                pdfExporter.setExporterOutput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleOutputStreamExporterOutput(pdfReportStream));
+                pdfExporter.exportReport();
+
+                response.setContentType(<span style='color:#2A00FF'>"application/pdf"</span>);
+                response.setHeader(<span style='color:#2A00FF'>"Content-Length"</span>, String.valueOf(pdfReportStream.size()));
+                response.addHeader(<span style='color:#2A00FF'>"Content-Disposition"</span>, <span style='color:#2A00FF'>"inline; filename=jasper.pdf;"</span>);
+
+                OutputStream responseOutputStream = response.getOutputStream();
+                responseOutputStream.write(pdfReportStream.toByteArray());
+                responseOutputStream.close();
+                pdfReportStream.close();
+        	<span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+    
+	@RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/impresion-boleta-original"</span><span style='font-weight:bold;color:#D3171B'>}</span>, method=RequestMethod.GET)
+    <span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span>  impresionBoleta(HttpServletRequest request, HttpServletResponse response) <span style='font-weight:bold;color:#D3171B'>{</span>
+		 <span style='font-weight:bold;color:#7B0052;'>try</span> <span style='font-weight:bold;color:#D3171B'>{</span>
+	        	Integer idComprobante=(Integer)request.getSession().getAttribute(<span style='color:#2A00FF'>"idComprobante"</span>);
+	        	String sListaGuia=(String)request.getSession().getAttribute(<span style='color:#2A00FF'>"p_lista_guia"</span>);
+	        	<span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante!=null&&idComprobante&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+	        		
+	        		String path=request.getServletContext().getRealPath(<span style='color:#2A00FF'>"/"</span>);
+	        		
+	        		<span style='color:#3F7F5F'>//--generacion de codigo QR : INICIO
+</span>	        		RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+	        		QRComprobante qrcomprobante=bo.obtenerQRComprobante(idComprobante);
+	     		    CodeQRWrite qr=<span style='font-weight:bold;color:#7B0052;'>new</span> CodeQRWrite(qrcomprobante);
+	     		    String pathQRImage=qr.writeQRCode(path);
+	     		    <span style='color:#3F7F5F'>//--generacion de codigo QR : FIN
+</span>	     		    
+	        		String jasperDir = <span style='color:#2A00FF'>"/jasper/"</span>;
+	                String realPathtoJasper =  request.getServletContext().getRealPath(jasperDir);
+	                System.out.println(realPathtoJasper);
+	                
+	            	JasperReport reporte = (JasperReport) JRLoader.loadObject(<span style='font-weight:bold;color:#7B0052;'>new</span> File(realPathtoJasper+<span style='color:#2A00FF'>"/cab_comp_lav.jasper"</span>));
+
+	                Map&lt;String, Object&gt; parametros = <span style='font-weight:bold;color:#7B0052;'>new</span> HashMap&lt;String, Object&gt;();
+	                parametros.put(<span style='color:#2A00FF'>"P_ID_COMPROBANTE"</span>,idComprobante);
+	                parametros.put(<span style='color:#2A00FF'>"P_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+	                parametros.put(<span style='color:#2A00FF'>"P_SUBREPORT_PATH"</span>,realPathtoJasper);
+	                parametros.put(<span style='color:#2A00FF'>"P_LISTA_GUIA"</span>,sListaGuia);
+	              <span style='color:#3F7F5F'>//parametros.put("P_QR_IMAGE_PATH", pathQRImage);
+</span>	                parametros.put(<span style='color:#2A00FF'>"P_QR_IMAGE_PATH"</span>,realPathtoJasper+<span style='color:#2A00FF'>"/logo.jpg"</span>);
+	                
+	                Connection conn = ConnectionFactory.getInstance().getConnection();
+	                
+	                JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros,conn);
+	                
+	                JRPdfExporter pdfExporter = <span style='font-weight:bold;color:#7B0052;'>new</span> JRPdfExporter();
+	                pdfExporter.setExporterInput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleExporterInput(jasperPrint));
+	                ByteArrayOutputStream pdfReportStream = <span style='font-weight:bold;color:#7B0052;'>new</span> ByteArrayOutputStream();
+	                pdfExporter.setExporterOutput(<span style='font-weight:bold;color:#7B0052;'>new</span> SimpleOutputStreamExporterOutput(pdfReportStream));
+	                pdfExporter.exportReport();
+
+	                response.setContentType(<span style='color:#2A00FF'>"application/pdf"</span>);
+	                response.setHeader(<span style='color:#2A00FF'>"Content-Length"</span>, String.valueOf(pdfReportStream.size()));
+	                response.addHeader(<span style='color:#2A00FF'>"Content-Disposition"</span>, <span style='color:#2A00FF'>"inline; filename=jasper.pdf;"</span>);
+
+	                OutputStream responseOutputStream = response.getOutputStream();
+	                responseOutputStream.write(pdfReportStream.toByteArray());
+	                responseOutputStream.close();
+	                pdfReportStream.close();
+	        	<span style='font-weight:bold;color:#D3171B'>}</span>
+	        <span style='font-weight:bold;color:#D3171B'>}</span> <span style='font-weight:bold;color:#7B0052;'>catch</span> (Exception e) <span style='font-weight:bold;color:#D3171B'>{</span>
+	            e.printStackTrace();
+	        <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

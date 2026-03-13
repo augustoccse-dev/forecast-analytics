@@ -1,0 +1,672 @@
+body {
+max-width: max-content;
+margin: auto;
+}
+
+sup {
+	vertical-align: baseline;
+	position: relative;
+	top: -0.4em;
+}
+sub {
+	vertical-align: baseline;
+	position: relative;
+	top: 0.4em;
+}
+a:link {text-decoration:none;}
+a:visited {text-decoration:none;}
+@media screen and (min-device-pixel-ratio:0), (-webkit-min-device-pixel-ratio:0), (min--moz-device-pixel-ratio: 0) {.stl_view{ font-size:10em; transform:scale(0.1); -moz-transform:scale(0.1); -webkit-transform:scale(0.1); -moz-transform-origin:top left; -webkit-transform-origin:top left; } }
+.layer { }.ie { font-size: 1pt; }
+.ie body { font-size: 12em; }
+@media print{.stl_view {font-size:1em; transform:scale(1);}}
+.grlink { position:relative;width:100%;height:100%;z-index:1000000; }
+.stl_01 {
+	position: absolute;
+	white-space: nowrap;
+}
+.stl_02 {
+	font-size: 1em;
+	line-height: 0.0em;
+	width: 49.66667em;
+	height: 70.16666em;
+	border: 1px solid;
+	display: block;
+	margin: 0em;
+}
+
+@supports(-ms-ime-align:auto) { .stl_02 {overflow: hidden;}}
+.stl_03 {
+	position: relative;
+}
+.stl_04 {
+	position: absolute;
+	left: 0em;
+	top: 0em;
+}
+.stl_05 {
+	position: relative;
+	width: 49.66667em;
+}
+.stl_06 {
+	height: 7.016666em;
+}
+.ie .stl_06 {
+	height: 70.16666em;
+}
+@font-face {
+	font-family:"QGAPDW+Calibri";
+	src:url("56977b4b-0000-0000-0000-000000000000.woff") format("woff");
+}
+.stl_07 {
+	font-size: 1.666667em;
+	font-family: "QGAPDW+Calibri";
+	color: #000000;
+}
+.stl_08 {
+	line-height: 1.220703em;
+}
+.stl_09 {
+	letter-spacing: -0.0039em;
+}
+
+.ie .stl_09 {
+	letter-spacing: -0.1038px;
+}
+.stl_10 {
+	letter-spacing: -0.0033em;
+}
+
+.ie .stl_10 {
+	letter-spacing: -0.0885px;
+}
+@font-face {
+	font-family:"JJRJQK+Calibri-Italic";
+	src:url("c210b858-0002-0000-0000-000000000000.woff") format("woff");
+}
+.stl_11 {
+	font-size: 0.916667em;
+	font-family: "JJRJQK+Calibri-Italic";
+	color: #000000;
+}
+.stl_12 {
+	letter-spacing: -0.0028em;
+}
+
+.ie .stl_12 {
+	letter-spacing: -0.0409px;
+}
+@font-face {
+	font-family:"JJSSIG+Arial-BoldMT";
+	src:url("1b45df63-0001-0000-0000-000000000000.woff") format("woff");
+}
+.stl_13 {
+	font-size: 0.916667em;
+	font-family: "JJSSIG+Arial-BoldMT";
+	color: #000000;
+}
+.stl_14 {
+	line-height: 1.117188em;
+}
+.stl_15 {
+	letter-spacing: -0.0004em;
+}
+
+.ie .stl_15 {
+	letter-spacing: -0.0057px;
+}
+.stl_16 {
+	letter-spacing: -0.0006em;
+}
+
+.ie .stl_16 {
+	letter-spacing: -0.0089px;
+}
+@font-face {
+	font-family:"VVRSRC+ArialMT";
+	src:url("74c787b1-0000-0000-0000-000000000000.woff") format("woff");
+}
+.stl_17 {
+	font-size: 0.916667em;
+	font-family: "VVRSRC+ArialMT";
+	color: #000000;
+}
+.stl_18 {
+	letter-spacing: -0.0005em;
+}
+
+.ie .stl_18 {
+	letter-spacing: -0.0078px;
+}
+.stl_19 {
+	letter-spacing: 0em;
+}
+
+.ie .stl_19 {
+	letter-spacing: 0px;
+}
+.stl_20 {
+	letter-spacing: -0.0021em;
+}
+
+.ie .stl_20 {
+	letter-spacing: -0.0304px;
+}
+.stl_21 {
+	letter-spacing: -0.0009em;
+}
+
+.ie .stl_21 {
+	letter-spacing: -0.0128px;
+}
+.stl_22 {
+	letter-spacing: -0.0015em;
+}
+
+.ie .stl_22 {
+	letter-spacing: -0.0218px;
+}
+.stl_23 {
+	letter-spacing: -0.0013em;
+}
+
+.ie .stl_23 {
+	letter-spacing: -0.0195px;
+}
+.stl_24 {
+	letter-spacing: -0.0018em;
+}
+
+.ie .stl_24 {
+	letter-spacing: -0.027px;
+}
+@font-face {
+	font-family:"IDKILG+Cambria-Bold";
+	src:url("02cca652-0001-0000-0000-000000000000.woff") format("woff");
+}
+.stl_25 {
+	font-size: 1.166667em;
+	font-family: "IDKILG+Cambria-Bold", "Times New Roman";
+	color: #366091;
+}
+.stl_26 {
+	line-height: 1.235351em;
+}
+@font-face {
+	font-family:"JTSAUI+Calibri-Bold";
+	src:url("04091ed3-0001-0000-0000-000000000000.woff") format("woff");
+}
+.stl_27 {
+	font-size: 0.75em;
+	font-family: "JTSAUI+Calibri-Bold";
+	color: #1F497D;
+}
+.stl_28 {
+	letter-spacing: -0.004em;
+}
+
+.ie .stl_28 {
+	letter-spacing: -0.0478px;
+}
+.stl_29 {
+	font-size: 0.916667em;
+	font-family: "QGAPDW+Calibri";
+	color: #000000;
+}
+.stl_30 {
+	letter-spacing: -0.0003em;
+}
+
+.ie .stl_30 {
+	letter-spacing: -0.0043px;
+}
+.stl_31 {
+	letter-spacing: -0.0024em;
+}
+
+.ie .stl_31 {
+	letter-spacing: -0.0345px;
+}
+.stl_32 {
+	letter-spacing: -0.0027em;
+}
+
+.ie .stl_32 {
+	letter-spacing: -0.0397px;
+}
+.stl_33 {
+	letter-spacing: -0.002em;
+}
+
+.ie .stl_33 {
+	letter-spacing: -0.0292px;
+}
+.stl_34 {
+	letter-spacing: -0.0025em;
+}
+
+.ie .stl_34 {
+	letter-spacing: -0.0368px;
+}
+.stl_35 {
+	letter-spacing: -0.0035em;
+}
+
+.ie .stl_35 {
+	letter-spacing: -0.0509px;
+}
+.stl_36 {
+	letter-spacing: -0.0036em;
+}
+
+.ie .stl_36 {
+	letter-spacing: -0.0528px;
+}
+.stl_37 {
+	letter-spacing: -0.0085em;
+}
+
+.ie .stl_37 {
+	letter-spacing: -0.1253px;
+}
+.stl_38 {
+	letter-spacing: -0.0081em;
+}
+
+.ie .stl_38 {
+	letter-spacing: -0.1185px;
+}
+.stl_39 {
+	letter-spacing: -0.0026em;
+}
+
+.ie .stl_39 {
+	letter-spacing: -0.0379px;
+}
+.stl_40 {
+	letter-spacing: -0.0079em;
+}
+
+.ie .stl_40 {
+	letter-spacing: -0.1154px;
+}
+.stl_41 {
+	letter-spacing: -0.0031em;
+}
+
+.ie .stl_41 {
+	letter-spacing: -0.046px;
+}
+.stl_42 {
+	letter-spacing: -0.0034em;
+}
+
+.ie .stl_42 {
+	letter-spacing: -0.0497px;
+}
+.stl_43 {
+	letter-spacing: -0.0011em;
+}
+
+.ie .stl_43 {
+	letter-spacing: -0.0162px;
+}
+.stl_44 {
+	font-size: 0.75em;
+	font-family: "VVRSRC+ArialMT";
+	color: #000000;
+}
+.stl_45 {
+	letter-spacing: -0.0138em;
+}
+
+.ie .stl_45 {
+	letter-spacing: -0.1655px;
+}
+.stl_46 {
+	font-size: 0.75em;
+	font-family: "JTSAUI+Calibri-Bold";
+	color: #4F6228;
+}
+.stl_47 {
+	font-size: 0.75em;
+	font-family: "VVRSRC+ArialMT";
+	color: #4F6228;
+}
+.stl_48 {
+	letter-spacing: -0.0158em;
+}
+
+.ie .stl_48 {
+	letter-spacing: -0.1892px;
+}
+.stl_49 {
+	letter-spacing: -0.0037em;
+}
+
+.ie .stl_49 {
+	letter-spacing: -0.0542px;
+}
+.stl_50 {
+	letter-spacing: -0.1113em;
+}
+
+.ie .stl_50 {
+	letter-spacing: -1.632px;
+}
+.stl_51 {
+	letter-spacing: -0.0023em;
+}
+
+.ie .stl_51 {
+	letter-spacing: -0.0276px;
+}
+.stl_52 {
+	font-size: 1em;
+	font-family: "JJSSIG+Arial-BoldMT";
+	color: #000000;
+}
+.stl_53 {
+	letter-spacing: -0.0019em;
+}
+
+.ie .stl_53 {
+	letter-spacing: -0.0229px;
+}
+.stl_54 {
+	letter-spacing: -0.0002em;
+}
+
+.ie .stl_54 {
+	letter-spacing: -0.0029px;
+}
+.stl_55 {
+	font-size: 0.75em;
+	font-family: "JJSSIG+Arial-BoldMT";
+	color: #000000;
+}
+.stl_56 {
+	letter-spacing: -0.0092em;
+}
+
+.ie .stl_56 {
+	letter-spacing: -0.1104px;
+}
+.stl_57 {
+	letter-spacing: -0.0017em;
+}
+
+.ie .stl_57 {
+	letter-spacing: -0.0199px;
+}
+@font-face {
+	font-family:"VHVKDH+Arial-ItalicMT";
+	src:url("8943d001-0002-0000-0000-000000000000.woff") format("woff");
+}
+.stl_58 {
+	font-size: 0.916667em;
+	font-family: "VHVKDH+Arial-ItalicMT";
+	color: #000000;
+}
+@font-face {
+	font-family:"NMOCRN+Arial-BoldItalicMT";
+	src:url("b988c482-0003-0000-0000-000000000000.woff") format("woff");
+}
+.stl_59 {
+	font-size: 0.916667em;
+	font-family: "NMOCRN+Arial-BoldItalicMT";
+	color: #000000;
+}
+.stl_60 {
+	font-size: 0.75em;
+	font-family: "NMOCRN+Arial-BoldItalicMT";
+	color: #000000;
+}
+.stl_61 {
+	letter-spacing: -0.0115em;
+}
+
+.ie .stl_61 {
+	letter-spacing: -0.1384px;
+}
+.stl_62 {
+	letter-spacing: -0.0123em;
+}
+
+.ie .stl_62 {
+	letter-spacing: -0.1471px;
+}
+.stl_63 {
+	letter-spacing: -0.0045em;
+}
+
+.ie .stl_63 {
+	letter-spacing: -0.0658px;
+}
+.stl_64 {
+	letter-spacing: -0.0008em;
+}
+
+.ie .stl_64 {
+	letter-spacing: -0.0096px;
+}
+.stl_65 {
+	letter-spacing: -0.0067em;
+}
+
+.ie .stl_65 {
+	letter-spacing: -0.0987px;
+}
+.stl_66 {
+	letter-spacing: -0.0205em;
+}
+
+.ie .stl_66 {
+	letter-spacing: -0.2461px;
+}
+.stl_67 {
+	letter-spacing: -0.0276em;
+}
+
+.ie .stl_67 {
+	letter-spacing: -0.3311px;
+}
+.stl_68 {
+	letter-spacing: -0.0012em;
+}
+
+.ie .stl_68 {
+	letter-spacing: -0.0148px;
+}
+.stl_69 {
+	letter-spacing: -0.003em;
+}
+
+.ie .stl_69 {
+	letter-spacing: -0.0362px;
+}
+.stl_70 {
+	letter-spacing: -0.0054em;
+}
+
+.ie .stl_70 {
+	letter-spacing: -0.0791px;
+}
+.stl_71 {
+	letter-spacing: -0.0096em;
+}
+
+.ie .stl_71 {
+	letter-spacing: -0.1406px;
+}
+.stl_72 {
+	letter-spacing: -0.0022em;
+}
+
+.ie .stl_72 {
+	letter-spacing: -0.0325px;
+}
+.stl_73 {
+	letter-spacing: -0.0046em;
+}
+
+.ie .stl_73 {
+	letter-spacing: -0.0674px;
+}
+.stl_74 {
+	letter-spacing: -0.0014em;
+}
+
+.ie .stl_74 {
+	letter-spacing: -0.0205px;
+}
+.stl_75 {
+	letter-spacing: -0.011em;
+}
+
+.ie .stl_75 {
+	letter-spacing: -0.1324px;
+}
+.stl_76 {
+	font-size: 0.916667em;
+	font-family: "VVRSRC+ArialMT";
+	color: #FF0000;
+}
+.stl_77 {
+	letter-spacing: -0.0095em;
+}
+
+.ie .stl_77 {
+	letter-spacing: -0.1398px;
+}
+.stl_78 {
+	letter-spacing: -0.0368em;
+}
+
+.ie .stl_78 {
+	letter-spacing: -0.4414px;
+}
+@font-face {
+	font-family:"MTKHPS+MS-PGothic";
+	src:url("00db1483-0000-0000-0000-000000000000.woff") format("woff");
+}
+.stl_79 {
+	font-size: 0.916667em;
+	font-family: "MTKHPS+MS-PGothic", "Times New Roman";
+	color: #000000;
+}
+.stl_80 {
+	line-height: 1em;
+}
+.stl_81 {
+	letter-spacing: -0.0072em;
+}
+
+.ie .stl_81 {
+	letter-spacing: -0.1061px;
+}
+.stl_82 {
+	font-size: 1.166667em;
+	font-family: "VVRSRC+ArialMT";
+	color: #000000;
+}
+.stl_83 {
+	line-height: 1.117187em;
+}
+.stl_84 {
+	letter-spacing: -0.0128em;
+}
+
+.ie .stl_84 {
+	letter-spacing: -0.1878px;
+}
+.stl_85 {
+	letter-spacing: -0.0073em;
+}
+
+.ie .stl_85 {
+	letter-spacing: -0.0879px;
+}
+.stl_86 {
+	letter-spacing: -0.019em;
+}
+
+.ie .stl_86 {
+	letter-spacing: -0.2783px;
+}
+.stl_87 {
+	letter-spacing: -0.0066em;
+}
+
+.ie .stl_87 {
+	letter-spacing: -0.0965px;
+}
+.stl_88 {
+	letter-spacing: -0.0064em;
+}
+
+.ie .stl_88 {
+	letter-spacing: -0.0769px;
+}
+.stl_89 {
+	letter-spacing: -0.0055em;
+}
+
+.ie .stl_89 {
+	letter-spacing: -0.0662px;
+}
+.stl_90 {
+	letter-spacing: -0.001em;
+}
+
+.ie .stl_90 {
+	letter-spacing: -0.0117px;
+}
+.stl_91 {
+	letter-spacing: -0.0065em;
+}
+
+.ie .stl_91 {
+	letter-spacing: -0.096px;
+}
+.stl_92 {
+	letter-spacing: -0.0069em;
+}
+
+.ie .stl_92 {
+	letter-spacing: -0.0828px;
+}
+.stl_93 {
+	letter-spacing: -0.0057em;
+}
+
+.ie .stl_93 {
+	letter-spacing: -0.0837px;
+}
+.stl_94 {
+	letter-spacing: -0.005em;
+}
+
+.ie .stl_94 {
+	letter-spacing: -0.0735px;
+}
+.stl_95 {
+	letter-spacing: -0.0029em;
+}
+
+.ie .stl_95 {
+	letter-spacing: -0.0352px;
+}
+.stl_96 {
+	letter-spacing: -0.0032em;
+}
+
+.ie .stl_96 {
+	letter-spacing: -0.0471px;
+}
+.stl_97 {
+	letter-spacing: -0.0184em;
+}
+
+.ie .stl_97 {
+	letter-spacing: -0.2207px;
+}

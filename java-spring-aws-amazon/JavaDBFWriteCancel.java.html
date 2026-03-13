@@ -1,0 +1,528 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.IOException;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.Connection;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.DriverManager;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.ResultSet;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.SQLException;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.sql.Statement;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.text.DateFormat;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.text.ParseException;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.text.SimpleDateFormat;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Calendar;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.GregorianCalendar;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.Properties;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ClienteBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroFacturaBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.Util;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Cancelacion;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.CancelacionDetalle;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Cliente;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ComprobanteDetalleDBF;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.TipoCambio;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.linuxense.javadbf.DBFException;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> JavaDBFWriteCancel <span style='font-weight:bold;color:#D3171B'>{</span>
+	<span style='font-weight:bold;color:#7B0052;'>private</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String sJdbURL;
+	
+	<span style='color:#3F7F5F'>/*
+	101101       CAJA M.N.  
+	103103       REMESAS EN TRANSITO –VISA
+	103104       REMESAS EN TRANSITO-MASTERCARD
+	103105       REMESAS EN TRANSITO-AMERICA EXPRESS
+	103106       REMESAS EN TRANSITO-DINERS
+	141101       PRESTAMOS DE PERSONAL EMPLEADOS MN
+	141111       PRESTAMOS DE PERSONAL OBREROS MN
+	*/</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String getsJdbURL() <span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>return</span> sJdbURL;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> <span style='font-weight:bold;color:#7B0052;'>void</span> setsJdbURL(String sJdbURL) <span style='font-weight:bold;color:#D3171B'>{</span>
+		JavaDBFWriteCancel.sJdbURL = sJdbURL;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>private</span> String folderName;
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String getFolderName() <span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>return</span> folderName;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> setFolderName(String folderName) <span style='font-weight:bold;color:#D3171B'>{</span>
+		this.folderName = folderName;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> JavaDBFWriteCancel(String fechaComp)<span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			ClienteBo cliente=<span style='font-weight:bold;color:#7B0052;'>new</span> ClienteBo();
+			String folder=cliente.getDateFolder(fechaComp);
+			Util.createFolderCONCARCANCEL(folder);
+			setFolderName(Util.pathCONCARCANCEL+folder+<span style='color:#2A00FF'>"\\"</span>);
+			setsJdbURL(<span style='color:#2A00FF'>"jdbc:dbf://"</span>+getFolderName()+<span style='color:#2A00FF'>"/?caseInsensitive=true"</span>);
+		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+			e.printStackTrace();
+			setFolderName(Util.pathCONCARCANCEL);
+			setsJdbURL(<span style='color:#2A00FF'>"jdbc:dbf://"</span>+getFolderName()+<span style='color:#2A00FF'>"/?caseInsensitive=true"</span>);
+	    <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> Integer createDBFConcar(String fechaComprobante)<span style='font-weight:bold;color:#7B0052;'>throws</span> Exception,DBFException, IOException,ParseException <span style='font-weight:bold;color:#D3171B'>{</span>
+		
+		RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		
+		Integer periodo=Util.getYear(fechaComprobante);
+		
+		TipoCambio tipoCambio=bo.obtenerTipoCambioVenta(fechaComprobante);
+		<span style='font-weight:bold;color:#7B0052;'>if</span>(tipoCambio!=<span style='font-weight:bold;color:#7B0052;'>null</span> && tipoCambio.getTipoCambioVenta()&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+			List&lt;Cancelacion&gt; lHeader=bo.listaCancelacion(fechaComprobante);
+			Integer cantidad=lHeader.size();
+			<span style='font-weight:bold;color:#7B0052;'>if</span>(cantidad&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+				List&lt;CancelacionDetalle&gt; lDetailFormaPago=bo.listaCancelacionDetalleFormaPago(fechaComprobante);
+				List&lt;CancelacionDetalle&gt; lDetailComprobante=bo.listaCancelacionDetalleComprobante(fechaComprobante);
+				List&lt;CancelacionDetalle&gt; lDetailDiferencia=bo.listaCancelacionDetalleDiferencia(fechaComprobante);
+				createCabeceraDBF(periodo,lHeader,tipoCambio);
+			    createDetalleDBF(periodo,lDetailFormaPago,lDetailComprobante,lDetailDiferencia);
+			<span style='font-weight:bold;color:#D3171B'>}</span>
+		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			<span style='font-weight:bold;color:#7B0052;'>throw</span> <span style='font-weight:bold;color:#7B0052;'>new</span> Exception(<span style='color:#2A00FF'>"No registra tipo de cambio para la fecha"</span>+fechaComprobante);
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+		<span style='font-weight:bold;color:#7B0052;'>return</span> 1;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> createCabeceraDBF(Integer periodo,List&lt;Cancelacion&gt; lheader,TipoCambio tipoCambio)<span style='font-weight:bold;color:#7B0052;'>throws</span> DBFException, IOException,ParseException <span style='font-weight:bold;color:#D3171B'>{</span>
+		  <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			  Class.forName(<span style='color:#2A00FF'>"com.caigen.sql.dbf.DBFDriver"</span>);
+
+              Properties props = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+              props.setProperty(<span style='color:#2A00FF'>"delayedClose"</span>, <span style='color:#2A00FF'>"0"</span>);
+              props.setProperty(<span style='color:#2A00FF'>"versionNumber"</span>, <span style='color:#2A00FF'>"F5"</span>);
+              
+              Connection conn = DriverManager.getConnection(getsJdbURL(), props);
+              Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+
+              String sql=<span style='color:#2A00FF'>"drop table if exists CC0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>";"</span>;
+              stmt.execute(sql);
+              
+              sql=<span style='color:#2A00FF'>"create table if not exists CC0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(CSUBDIA CHAR(4),CCOMPRO CHAR(6),CFECCOM CHAR(6),CCODMON CHAR(2),CSITUA CHAR(1),CTIPCAM NUMERIC(9,4),CGLOSA CHAR(40),CTOTAL NUMERIC(13,2),CTIPO CHAR(1),CFLAG CHAR(1),CDATE DATE,CHORA CHAR(6),CFECCAM CHAR(6),CUSER CHAR(5),CORIG CHAR(2),CFORM CHAR(1),CTIPCOM CHAR(2),CEXTOR CHAR(1) );"</span>;
+              stmt.execute(sql);
+	              
+              <span style='font-weight:bold;color:#7B0052;'>for</span>(Cancelacion header:lheader)<span style='font-weight:bold;color:#D3171B'>{</span>
+	              <span style='color:#3F7F5F'>//ASIGNA DATA :: INICIO
+</span>	              Object []rowObjects=<span style='font-weight:bold;color:#7B0052;'>new</span> Object [18];
+	              rowObjects[0]=header.getCSUBDIA();<span style='color:#3F7F5F'>//CSUBDIA DE CANCELACION DE PAGOS
+</span>	              rowObjects[1]=header.getCCOMPRO();<span style='color:#3F7F5F'>//CCOMPRO
+</span>	              rowObjects[2]=header.getCFECCOM();<span style='color:#3F7F5F'>//CFECCOM
+</span>	              rowObjects[3]=header.getCCODMON();<span style='color:#3F7F5F'>//CCODMON
+</span>	              rowObjects[4]=header.getCSITUA();<span style='color:#3F7F5F'>//CSITUA
+</span>	              rowObjects[5]=tipoCambio.getTipoCambioVenta();<span style='color:#3F7F5F'>//CTIPCAM
+</span>	              rowObjects[6]=header.getCGLOSA();<span style='color:#3F7F5F'>//CGLOSA
+</span>	              rowObjects[7]=header.getCTOTAL();<span style='color:#3F7F5F'>//header.getTotalGeneral();//CTOTAL
+</span>	              rowObjects[8]=header.getCTIPO();<span style='color:#3F7F5F'>//CTIPO
+</span>	              rowObjects[9]=header.getCFLAG();<span style='color:#3F7F5F'>//CFLAG
+</span>	              	rowObjects[10]=header.getCDATE();<span style='color:#3F7F5F'>//CDATE
+</span>	              rowObjects[11]=header.getCHORA();<span style='color:#3F7F5F'>//CHORA
+</span>	              rowObjects[12]=header.getCFECCAM();<span style='color:#3F7F5F'>//CFECCAM
+</span>	              rowObjects[13]=header.getCUSER();<span style='color:#3F7F5F'>//CUSER
+</span>	              rowObjects[14]=header.getCORIG();<span style='color:#3F7F5F'>//CORIG
+</span>	              rowObjects[15]=header.getCFORM();<span style='color:#3F7F5F'>//CFORM
+</span>	              rowObjects[16]=header.getCTIPCOM();<span style='color:#3F7F5F'>//CTIPCOM
+</span>	              rowObjects[17]=header.getCEXTOR();<span style='color:#3F7F5F'>//CEXTOR
+</span>	              <span style='color:#3F7F5F'>//ASIGNA DATA :: FIN
+</span>	              
+		    		StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+		    		query.append(<span style='color:#2A00FF'>"insert into CC0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(CSUBDIA,CCOMPRO,CFECCOM,CCODMON,CSITUA,CTIPCAM,CGLOSA,CTOTAL,CTIPO,CFLAG,CDATE,CHORA,CFECCAM,CUSER,CORIG,CFORM,CTIPCOM,CEXTOR) values("</span>);
+		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[0]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CSUBDIA 4 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[1]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CCOMPRO 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[2]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CFECCOM 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[3]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CCODMON 2 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[4]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CSITUA 1 0 67
+</span>		    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[5]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[5].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//    CTIPCAM 10 4 78
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[6]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CGLOSA 40 0 67
+</span>		    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[7]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[7].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//CTOTAL 14 2 78
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[8]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CTIPO 1 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[9]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CFLAG 1 0 67
+</span>		    		
+		    		<span style='font-weight:bold;color:#7B0052;'>if</span>(rowObjects[10]!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+		    			DateFormat df = <span style='font-weight:bold;color:#7B0052;'>new</span> SimpleDateFormat(<span style='color:#2A00FF'>"dd/MM/yyyy"</span>);
+				        GregorianCalendar calendar = <span style='font-weight:bold;color:#7B0052;'>new</span> GregorianCalendar();
+						calendar.setTime(df.parse(rowObjects[10].toString()));
+						
+						String year=String.valueOf(calendar.get(Calendar.YEAR));
+						String month=String.valueOf(calendar.get(Calendar.MONTH) + 1);
+						month=fill(month,2);
+						String day=String.valueOf(calendar.get(Calendar.DAY_OF_MONTH));
+						day=fill(day,2);
+						
+						query.append(<span style='color:#2A00FF'>"CDATE('"</span>+month+day+year+<span style='color:#2A00FF'>"','MMddyyyy'),"</span>);<span style='color:#3F7F5F'>//CDATE 8 0 68
+</span>		    		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		    			query.append(<span style='color:#2A00FF'>"'',"</span>);
+		    		<span style='font-weight:bold;color:#D3171B'>}</span>
+		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[11]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CHORA CHAR(6),
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[12]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CFECCAM CHAR(6),
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[13]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CUSER CHAR(5),
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[14]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CORIG 2 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[15]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CFORM 1 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[16]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//CTIPCOM 2 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[17]+<span style='color:#2A00FF'>"'"</span>);<span style='color:#3F7F5F'>//CEXTOR 1 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>");"</span>);
+		    		
+		    		System.out.println(query.toString());
+		            stmt.execute(query.toString());
+                <span style='font-weight:bold;color:#D3171B'>}</span>
+			    stmt.close();
+	            conn.close();
+	        <span style='font-weight:bold;color:#D3171B'>}</span>
+	        <span style='font-weight:bold;color:#7B0052;'>catch</span>( SQLException sqle )
+	        <span style='font-weight:bold;color:#D3171B'>{</span>
+	            <span style='font-weight:bold;color:#7B0052;'>do</span>
+	            <span style='font-weight:bold;color:#D3171B'>{</span>
+	                System.out.println(sqle.getMessage());
+	                System.out.println(<span style='color:#2A00FF'>"Error Code:"</span>+sqle.getErrorCode());
+	                System.out.println(<span style='color:#2A00FF'>"SQL State:"</span>+sqle.getSQLState());
+	                sqle.printStackTrace();
+	            <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>while</span>((sqle=sqle.getNextException())!=<span style='font-weight:bold;color:#7B0052;'>null</span>);
+	        <span style='font-weight:bold;color:#D3171B'>}</span>
+	        <span style='font-weight:bold;color:#7B0052;'>catch</span>( Exception e )
+	        <span style='font-weight:bold;color:#D3171B'>{</span>
+	            System.out.println(e.getMessage());
+	            e.printStackTrace();
+	        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+														 
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> createDetalleDBF(Integer periodo,List&lt;CancelacionDetalle&gt; lDetailFormaPago,List&lt;CancelacionDetalle&gt; lDetailComprobante,List&lt;CancelacionDetalle&gt; lDetailDiferencia)<span style='font-weight:bold;color:#7B0052;'>throws</span> DBFException, IOException,ParseException <span style='font-weight:bold;color:#D3171B'>{</span>
+		  <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+              Class.forName(<span style='color:#2A00FF'>"com.caigen.sql.dbf.DBFDriver"</span>);
+
+              Properties props = <span style='font-weight:bold;color:#7B0052;'>new</span> Properties();
+              props.setProperty(<span style='color:#2A00FF'>"delayedClose"</span>, <span style='color:#2A00FF'>"0"</span>);
+              props.setProperty(<span style='color:#2A00FF'>"versionNumber"</span>, <span style='color:#2A00FF'>"F5"</span>);
+
+              Connection conn = DriverManager.getConnection(getsJdbURL(), props);
+              Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+
+              String sql=<span style='color:#2A00FF'>"drop table if exists CD0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>";"</span>;
+              stmt.execute(sql);
+              
+              sql=<span style='color:#2A00FF'>"create table if not exists CD0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(DSUBDIA CHAR(4),DCOMPRO CHAR(6),DSECUE CHAR(4),DFECCOM CHAR(6),DCUENTA CHAR(12),DCODANE CHAR(18),DCENCOS CHAR(6),DCODMON CHAR(2),DDH CHAR(1),DIMPORT NUMERIC(13,2),DTIPDOC CHAR(2),DNUMDOC VARCHAR(20),DFECDOC CHAR(6),DFECVEN CHAR(6),DAREA CHAR(3),DFLAG CHAR(1),DXGLOSA VARCHAR(30),DDATE DATE,DCODANE2 CHAR(18),DUSIMPOR NUMERIC(13,2),DMNIMPOR NUMERIC(13,2),DCODARC CHAR(2),FLAGX CHAR(1),DMEDPAG CHAR(8),DIGVCOM NUMERIC(13,2),DTIDREF CHAR(2),DNDOREF CHAR(30),DFECREF DATE,DBIMREF NUMERIC(13,2),DIGVREF NUMERIC(13,2),DMAQREF CHAR(20) );"</span>;
+              stmt.execute(sql);
+              
+              Integer secuencia=0;
+              
+              <span style='font-weight:bold;color:#7B0052;'>for</span>(CancelacionDetalle detalle:lDetailFormaPago)<span style='font-weight:bold;color:#D3171B'>{</span>
+              <span style='color:#3F7F5F'>//(1)
+</span>		    	  <span style='color:#3F7F5F'>//ASIGNA DATA :: INICIO
+</span>		    	  Object []rowObjects=<span style='font-weight:bold;color:#7B0052;'>new</span> Object [31];
+	              rowObjects[0]=detalle.getCSUBDIA();<span style='color:#3F7F5F'>//CSUBDIA
+</span>	              rowObjects[1]=detalle.getCCOMPRO();<span style='color:#3F7F5F'>//CCOMPRO
+</span>	              rowObjects[2]=fill(++secuencia,4);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>	              rowObjects[3]=detalle.getDFECCOM();<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>	              rowObjects[4]=detalle.getDCUENTA();<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>	              rowObjects[5]=detalle.getDCODANE();<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>	              rowObjects[6]=detalle.getDCENCOS();<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>	              rowObjects[7]=detalle.getDCODMON();<span style='color:#3F7F5F'>//DCODMON
+</span>	              rowObjects[8]=detalle.getDDH();<span style='color:#3F7F5F'>//DDH
+</span>	              rowObjects[9]=detalle.getDIMPORT();<span style='color:#3F7F5F'>//DIMPORT
+</span>	              rowObjects[10]=detalle.getDTIPDOC();<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>	              rowObjects[11]=detalle.getDNUMDOC();<span style='color:#3F7F5F'>//DNUMDOC 2 0 67
+</span>	              rowObjects[12]=detalle.getDFECDOC();<span style='color:#3F7F5F'>//DFECDOC 2 0 67
+</span>	              rowObjects[13]=detalle.getDFECVEN();<span style='color:#3F7F5F'>//DFECVEN 2 0 67
+</span>	              rowObjects[14]=detalle.getDAREA();<span style='color:#3F7F5F'>//DAREA 2 0 67
+</span>	              rowObjects[15]=detalle.getDFLAG();<span style='color:#3F7F5F'>//DFLAG FLAG DE CONVERSIÓN DE MONEDA (S, N) 
+</span>	              rowObjects[16]=detalle.getDXGLOSA();<span style='color:#3F7F5F'>//DXGLOSA GLOSA DEL MOVIMIENTO 
+</span>	              rowObjects[17]=detalle.getDDATE();<span style='color:#3F7F5F'>//DDATE FECHA DE ACTUALIZACIÓN 
+</span>	              rowObjects[18]=detalle.getDCODANE2();<span style='color:#3F7F5F'>//DCODANE2 CÓDIGO DE ANEXO AUXILAR
+</span>	              rowObjects[19]=detalle.getDUSIMPOR();<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>	              rowObjects[20]=detalle.getDMNIMPOR();<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>	              rowObjects[21]=detalle.getDCODARC();<span style='color:#3F7F5F'>//DCODARC
+</span>	              rowObjects[22]=detalle.getFLAGX();<span style='color:#3F7F5F'>//FLAGX
+</span>	              rowObjects[23]=detalle.getDMEDPAG();<span style='color:#3F7F5F'>//DMEDPAG
+</span>	              rowObjects[24]=detalle.getDIGVCOM();<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>	              rowObjects[25]=detalle.getDTIDREF();<span style='color:#3F7F5F'>//DTIDREF
+</span>	              rowObjects[26]=detalle.getDNDOREF();<span style='color:#3F7F5F'>//DNDOREF
+</span>	              rowObjects[27]=detalle.getDFECREF();<span style='color:#3F7F5F'>//DFECREF
+</span>	              rowObjects[28]=detalle.getDBIMREF();<span style='color:#3F7F5F'>//DBIMREF
+</span>	              rowObjects[29]=detalle.getDIGVREF();<span style='color:#3F7F5F'>//DIGVREF
+</span>	              rowObjects[30]=detalle.getDMAQREF();<span style='color:#3F7F5F'>//DMAQREF
+</span>	              <span style='color:#3F7F5F'>//ASIGNA DATA :: FIN 
+</span>		    	  
+		    		StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+		    		query.append(<span style='color:#2A00FF'>"insert into CD0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(DSUBDIA,DCOMPRO,DSECUE,DFECCOM,DCUENTA,DCODANE,DCENCOS,DCODMON,DDH,DIMPORT,DTIPDOC,DNUMDOC,DFECDOC,DFECVEN,DAREA,DFLAG,DXGLOSA,DDATE,DCODANE2,DUSIMPOR,DMNIMPOR,DCODARC,FLAGX,DMEDPAG,DIGVCOM,DTIDREF,DNDOREF,DFECREF,DBIMREF,DIGVREF,DMAQREF) values("</span>);
+		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[0]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSUBDIA 4 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[1]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCOMPRO 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[2]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[3]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[4]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[5]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[6]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[7]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODMON 2 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[8]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DDH 1 0 67
+</span>		    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[9]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[9].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DIMPORT 14 2 78
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[10]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[11]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DNUMDOC 20 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[12]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECDOC 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[13]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECVEN 6 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[14]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DAREA 3 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[15]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFLAG 1 0 67
+</span>		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[16]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DXGLOSA 30 0 67
+</span>		    		
+		    		<span style='font-weight:bold;color:#7B0052;'>if</span>(rowObjects[17]!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+		    			DateFormat df = <span style='font-weight:bold;color:#7B0052;'>new</span> SimpleDateFormat(<span style='color:#2A00FF'>"dd/MM/yyyy"</span>);
+				        GregorianCalendar calendar = <span style='font-weight:bold;color:#7B0052;'>new</span> GregorianCalendar();
+				        calendar.setTime(df.parse(rowObjects[17].toString()));
+						
+						String year=String.valueOf(calendar.get(Calendar.YEAR));
+						String month=String.valueOf(calendar.get(Calendar.MONTH) + 1);
+						month=fill(month,2);
+						String day=String.valueOf(calendar.get(Calendar.DAY_OF_MONTH));
+						day=fill(day,2);
+						
+						query.append(<span style='color:#2A00FF'>"CDATE('"</span>+month+day+year+<span style='color:#2A00FF'>"','MMddyyyy'),"</span>);<span style='color:#3F7F5F'>//CDATE 8 0 68
+</span>		    		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		    			query.append(<span style='color:#2A00FF'>"'',"</span>);
+		    		<span style='font-weight:bold;color:#D3171B'>}</span>
+		    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[18]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE2 CHAR(18),
+</span>		    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[19]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[19].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>		    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[20]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[20].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DCODARC CHAR(2),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//FLAGX CHAR(1),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DMEDPAG CHAR(8),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DTIDREF CHAR(2),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DNDOREF CHAR(30),
+</span>	    			query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DFECREF
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DBIMREF NUMERIC(14,2),
+</span>		    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVREF NUMERIC(14,2),
+</span>		    		query.append(<span style='color:#2A00FF'>"''"</span>);<span style='color:#3F7F5F'>//DMAQREF CHAR(20)
+</span>		    		query.append(<span style='color:#2A00FF'>");"</span>);
+		    		
+		    		System.out.println(query.toString());
+	                stmt.execute(query.toString());
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+             
+            
+	          <span style='font-weight:bold;color:#7B0052;'>for</span>(CancelacionDetalle detalle:lDetailComprobante)<span style='font-weight:bold;color:#D3171B'>{</span>
+	              <span style='color:#3F7F5F'>//(1)
+</span>			    	  <span style='color:#3F7F5F'>//ASIGNA DATA :: INICIO
+</span>			    	  Object []rowObjects=<span style='font-weight:bold;color:#7B0052;'>new</span> Object [31];
+		              rowObjects[0]=detalle.getCSUBDIA();<span style='color:#3F7F5F'>//CSUBDIA
+</span>		              rowObjects[1]=detalle.getCCOMPRO();<span style='color:#3F7F5F'>//CCOMPRO
+</span>		              rowObjects[2]=fill(++secuencia,4);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>		              rowObjects[3]=detalle.getDFECCOM();<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>		              rowObjects[4]=detalle.getDCUENTA();<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>		              rowObjects[5]=detalle.getDCODANE();<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>		              rowObjects[6]=detalle.getDCENCOS();<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>		              rowObjects[7]=detalle.getDCODMON();<span style='color:#3F7F5F'>//DCODMON
+</span>		              rowObjects[8]=detalle.getDDH();<span style='color:#3F7F5F'>//DDH
+</span>		              rowObjects[9]=detalle.getDIMPORT();<span style='color:#3F7F5F'>//DIMPORT
+</span>		              rowObjects[10]=detalle.getDTIPDOC();<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>		              rowObjects[11]=detalle.getDNUMDOC();<span style='color:#3F7F5F'>//DNUMDOC 2 0 67
+</span>		              rowObjects[12]=detalle.getDFECDOC();<span style='color:#3F7F5F'>//DFECDOC 2 0 67
+</span>		              rowObjects[13]=detalle.getDFECVEN();<span style='color:#3F7F5F'>//DFECVEN 2 0 67
+</span>		              rowObjects[14]=detalle.getDAREA();<span style='color:#3F7F5F'>//DAREA 2 0 67
+</span>		              rowObjects[15]=detalle.getDFLAG();<span style='color:#3F7F5F'>//DFLAG FLAG DE CONVERSIÓN DE MONEDA (S, N) 
+</span>		              rowObjects[16]=detalle.getDXGLOSA();<span style='color:#3F7F5F'>//DXGLOSA GLOSA DEL MOVIMIENTO 
+</span>		              rowObjects[17]=detalle.getDDATE();<span style='color:#3F7F5F'>//DDATE FECHA DE ACTUALIZACIÓN 
+</span>		              rowObjects[18]=detalle.getDCODANE2();<span style='color:#3F7F5F'>//DCODANE2 CÓDIGO DE ANEXO AUXILAR
+</span>		              rowObjects[19]=detalle.getDUSIMPOR();<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>		              rowObjects[20]=detalle.getDMNIMPOR();<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>		              rowObjects[21]=detalle.getDCODARC();<span style='color:#3F7F5F'>//DCODARC
+</span>		              rowObjects[22]=detalle.getFLAGX();<span style='color:#3F7F5F'>//FLAGX
+</span>		              rowObjects[23]=detalle.getDMEDPAG();<span style='color:#3F7F5F'>//DMEDPAG
+</span>		              rowObjects[24]=detalle.getDIGVCOM();<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>		              rowObjects[25]=detalle.getDTIDREF();<span style='color:#3F7F5F'>//DTIDREF
+</span>		              rowObjects[26]=detalle.getDNDOREF();<span style='color:#3F7F5F'>//DNDOREF
+</span>		              rowObjects[27]=detalle.getDFECREF();<span style='color:#3F7F5F'>//DFECREF
+</span>		              rowObjects[28]=detalle.getDBIMREF();<span style='color:#3F7F5F'>//DBIMREF
+</span>		              rowObjects[29]=detalle.getDIGVREF();<span style='color:#3F7F5F'>//DIGVREF
+</span>		              rowObjects[30]=detalle.getDMAQREF();<span style='color:#3F7F5F'>//DMAQREF
+</span>		              <span style='color:#3F7F5F'>//ASIGNA DATA :: FIN 
+</span>			    	  
+			    		StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+			    		query.append(<span style='color:#2A00FF'>"insert into CD0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(DSUBDIA,DCOMPRO,DSECUE,DFECCOM,DCUENTA,DCODANE,DCENCOS,DCODMON,DDH,DIMPORT,DTIPDOC,DNUMDOC,DFECDOC,DFECVEN,DAREA,DFLAG,DXGLOSA,DDATE,DCODANE2,DUSIMPOR,DMNIMPOR,DCODARC,FLAGX,DMEDPAG,DIGVCOM,DTIDREF,DNDOREF,DFECREF,DBIMREF,DIGVREF,DMAQREF) values("</span>);
+			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[0]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSUBDIA 4 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[1]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCOMPRO 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[2]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[3]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[4]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[5]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[6]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[7]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODMON 2 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[8]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DDH 1 0 67
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[9]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[9].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DIMPORT 14 2 78
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[10]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[11]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DNUMDOC 20 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[12]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECDOC 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[13]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECVEN 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[14]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DAREA 3 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[15]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFLAG 1 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[16]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DXGLOSA 30 0 67
+</span>			    		
+			    		<span style='font-weight:bold;color:#7B0052;'>if</span>(rowObjects[17]!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+			    			DateFormat df = <span style='font-weight:bold;color:#7B0052;'>new</span> SimpleDateFormat(<span style='color:#2A00FF'>"dd/MM/yyyy"</span>);
+					        GregorianCalendar calendar = <span style='font-weight:bold;color:#7B0052;'>new</span> GregorianCalendar();
+					        calendar.setTime(df.parse(rowObjects[17].toString()));
+							
+							String year=String.valueOf(calendar.get(Calendar.YEAR));
+							String month=String.valueOf(calendar.get(Calendar.MONTH) + 1);
+							month=fill(month,2);
+							String day=String.valueOf(calendar.get(Calendar.DAY_OF_MONTH));
+							day=fill(day,2);
+							
+							query.append(<span style='color:#2A00FF'>"CDATE('"</span>+month+day+year+<span style='color:#2A00FF'>"','MMddyyyy'),"</span>);<span style='color:#3F7F5F'>//CDATE 8 0 68
+</span>			    		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			    			query.append(<span style='color:#2A00FF'>"'',"</span>);
+			    		<span style='font-weight:bold;color:#D3171B'>}</span>
+			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[18]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE2 CHAR(18),
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[19]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[19].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[20]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[20].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DCODARC CHAR(2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//FLAGX CHAR(1),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DMEDPAG CHAR(8),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DTIDREF CHAR(2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DNDOREF CHAR(30),
+</span>		    			query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DFECREF
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DBIMREF NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVREF NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"''"</span>);<span style='color:#3F7F5F'>//DMAQREF CHAR(20)
+</span>			    		query.append(<span style='color:#2A00FF'>");"</span>);
+			    		
+			    		System.out.println(query.toString());
+		                stmt.execute(query.toString());
+	            <span style='font-weight:bold;color:#D3171B'>}</span>
+              
+	          
+	          
+	          <span style='font-weight:bold;color:#7B0052;'>for</span>(CancelacionDetalle detalle:lDetailDiferencia)<span style='font-weight:bold;color:#D3171B'>{</span>
+	              <span style='color:#3F7F5F'>//(1)
+</span>			    	  <span style='color:#3F7F5F'>//ASIGNA DATA :: INICIO
+</span>			    	  Object []rowObjects=<span style='font-weight:bold;color:#7B0052;'>new</span> Object [31];
+		              rowObjects[0]=detalle.getCSUBDIA();<span style='color:#3F7F5F'>//CSUBDIA
+</span>		              rowObjects[1]=detalle.getCCOMPRO();<span style='color:#3F7F5F'>//CCOMPRO
+</span>		              rowObjects[2]=fill(++secuencia,4);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>		              rowObjects[3]=detalle.getDFECCOM();<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>		              rowObjects[4]=detalle.getDCUENTA();<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>		              rowObjects[5]=detalle.getDCODANE();<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>		              rowObjects[6]=detalle.getDCENCOS();<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>		              rowObjects[7]=detalle.getDCODMON();<span style='color:#3F7F5F'>//DCODMON
+</span>		              rowObjects[8]=detalle.getDDH();<span style='color:#3F7F5F'>//DDH
+</span>		              rowObjects[9]=detalle.getDIMPORT();<span style='color:#3F7F5F'>//DIMPORT
+</span>		              rowObjects[10]=detalle.getDTIPDOC();<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>		              rowObjects[11]=detalle.getDNUMDOC();<span style='color:#3F7F5F'>//DNUMDOC 2 0 67
+</span>		              rowObjects[12]=detalle.getDFECDOC();<span style='color:#3F7F5F'>//DFECDOC 2 0 67
+</span>		              rowObjects[13]=detalle.getDFECVEN();<span style='color:#3F7F5F'>//DFECVEN 2 0 67
+</span>		              rowObjects[14]=detalle.getDAREA();<span style='color:#3F7F5F'>//DAREA 2 0 67
+</span>		              rowObjects[15]=detalle.getDFLAG();<span style='color:#3F7F5F'>//DFLAG FLAG DE CONVERSIÓN DE MONEDA (S, N) 
+</span>		              rowObjects[16]=detalle.getDXGLOSA();<span style='color:#3F7F5F'>//DXGLOSA GLOSA DEL MOVIMIENTO 
+</span>		              rowObjects[17]=detalle.getDDATE();<span style='color:#3F7F5F'>//DDATE FECHA DE ACTUALIZACIÓN 
+</span>		              rowObjects[18]=detalle.getDCODANE2();<span style='color:#3F7F5F'>//DCODANE2 CÓDIGO DE ANEXO AUXILAR
+</span>		              rowObjects[19]=detalle.getDUSIMPOR();<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>		              rowObjects[20]=detalle.getDMNIMPOR();<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>		              rowObjects[21]=detalle.getDCODARC();<span style='color:#3F7F5F'>//DCODARC
+</span>		              rowObjects[22]=detalle.getFLAGX();<span style='color:#3F7F5F'>//FLAGX
+</span>		              rowObjects[23]=detalle.getDMEDPAG();<span style='color:#3F7F5F'>//DMEDPAG
+</span>		              rowObjects[24]=detalle.getDIGVCOM();<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>		              rowObjects[25]=detalle.getDTIDREF();<span style='color:#3F7F5F'>//DTIDREF
+</span>		              rowObjects[26]=detalle.getDNDOREF();<span style='color:#3F7F5F'>//DNDOREF
+</span>		              rowObjects[27]=detalle.getDFECREF();<span style='color:#3F7F5F'>//DFECREF
+</span>		              rowObjects[28]=detalle.getDBIMREF();<span style='color:#3F7F5F'>//DBIMREF
+</span>		              rowObjects[29]=detalle.getDIGVREF();<span style='color:#3F7F5F'>//DIGVREF
+</span>		              rowObjects[30]=detalle.getDMAQREF();<span style='color:#3F7F5F'>//DMAQREF
+</span>		              <span style='color:#3F7F5F'>//ASIGNA DATA :: FIN 
+</span>			    	  
+			    		StringBuilder query = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+			    		query.append(<span style='color:#2A00FF'>"insert into CD0002"</span>+String.valueOf(periodo)+<span style='color:#2A00FF'>"(DSUBDIA,DCOMPRO,DSECUE,DFECCOM,DCUENTA,DCODANE,DCENCOS,DCODMON,DDH,DIMPORT,DTIPDOC,DNUMDOC,DFECDOC,DFECVEN,DAREA,DFLAG,DXGLOSA,DDATE,DCODANE2,DUSIMPOR,DMNIMPOR,DCODARC,FLAGX,DMEDPAG,DIGVCOM,DTIDREF,DNDOREF,DFECREF,DBIMREF,DIGVREF,DMAQREF) values("</span>);
+			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[0]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSUBDIA 4 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[1]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCOMPRO 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[2]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DSECUE 4 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[3]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECCOM 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[4]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCUENTA 12 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[5]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE 18 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[6]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCENCOS 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[7]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODMON 2 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[8]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DDH 1 0 67
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[9]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[9].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DIMPORT 14 2 78
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[10]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DTIPDOC 2 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[11]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DNUMDOC 20 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[12]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECDOC 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[13]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFECVEN 6 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[14]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DAREA 3 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[15]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DFLAG 1 0 67
+</span>			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[16]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DXGLOSA 30 0 67
+</span>			    		
+			    		<span style='font-weight:bold;color:#7B0052;'>if</span>(rowObjects[17]!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+			    			DateFormat df = <span style='font-weight:bold;color:#7B0052;'>new</span> SimpleDateFormat(<span style='color:#2A00FF'>"dd/MM/yyyy"</span>);
+					        GregorianCalendar calendar = <span style='font-weight:bold;color:#7B0052;'>new</span> GregorianCalendar();
+					        calendar.setTime(df.parse(rowObjects[17].toString()));
+							
+							String year=String.valueOf(calendar.get(Calendar.YEAR));
+							String month=String.valueOf(calendar.get(Calendar.MONTH) + 1);
+							month=fill(month,2);
+							String day=String.valueOf(calendar.get(Calendar.DAY_OF_MONTH));
+							day=fill(day,2);
+							
+							query.append(<span style='color:#2A00FF'>"CDATE('"</span>+month+day+year+<span style='color:#2A00FF'>"','MMddyyyy'),"</span>);<span style='color:#3F7F5F'>//CDATE 8 0 68
+</span>			    		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			    			query.append(<span style='color:#2A00FF'>"'',"</span>);
+			    		<span style='font-weight:bold;color:#D3171B'>}</span>
+			    		query.append(<span style='color:#2A00FF'>"'"</span>+rowObjects[18]+<span style='color:#2A00FF'>"',"</span>);<span style='color:#3F7F5F'>//DCODANE2 CHAR(18),
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[19]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[19].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DUSIMPOR NUMERIC(14,2),
+</span>			    		query.append(<span style='font-weight:bold;color:#7B0052;'>new</span> Double(rowObjects[20]==null?<span style='color:#2A00FF'>"0.0"</span>:rowObjects[20].toString())+<span style='color:#2A00FF'>","</span>);<span style='color:#3F7F5F'>//DMNIMPOR NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DCODARC CHAR(2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//FLAGX CHAR(1),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DMEDPAG CHAR(8),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVCOM NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DTIDREF CHAR(2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DNDOREF CHAR(30),
+</span>		    			query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DFECREF
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DBIMREF NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"'',"</span>);<span style='color:#3F7F5F'>//DIGVREF NUMERIC(14,2),
+</span>			    		query.append(<span style='color:#2A00FF'>"''"</span>);<span style='color:#3F7F5F'>//DMAQREF CHAR(20)
+</span>			    		query.append(<span style='color:#2A00FF'>");"</span>);
+			    		
+			    		System.out.println(query.toString());
+		                stmt.execute(query.toString());
+	            <span style='font-weight:bold;color:#D3171B'>}</span>
+	          
+		    stmt.close();
+            conn.close();
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>catch</span>( SQLException sqle )
+        <span style='font-weight:bold;color:#D3171B'>{</span>
+            <span style='font-weight:bold;color:#7B0052;'>do</span>
+            <span style='font-weight:bold;color:#D3171B'>{</span>
+                System.out.println(sqle.getMessage());
+                System.out.println(<span style='color:#2A00FF'>"Error Code:"</span>+sqle.getErrorCode());
+                System.out.println(<span style='color:#2A00FF'>"SQL State:"</span>+sqle.getSQLState());
+                sqle.printStackTrace();
+            <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>while</span>((sqle=sqle.getNextException())!=<span style='font-weight:bold;color:#7B0052;'>null</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>catch</span>( Exception e )
+        <span style='font-weight:bold;color:#D3171B'>{</span>
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String fill(String text, <span style='font-weight:bold;color:#7B0052;'>int</span> size) <span style='font-weight:bold;color:#D3171B'>{</span>
+        StringBuilder builder = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder(text);
+        <span style='font-weight:bold;color:#7B0052;'>while</span> (builder.length() &lt; size) <span style='font-weight:bold;color:#D3171B'>{</span>
+            builder.insert(0,<span style='color:#2A00FF'>'0'</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> builder.toString();
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>static</span> String fill(Integer secuencia, <span style='font-weight:bold;color:#7B0052;'>int</span> size) <span style='font-weight:bold;color:#D3171B'>{</span>
+        StringBuilder builder = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder(String.valueOf(secuencia));
+        <span style='font-weight:bold;color:#7B0052;'>while</span> (builder.length() &lt; size) <span style='font-weight:bold;color:#D3171B'>{</span>
+            builder.insert(0,<span style='color:#2A00FF'>'0'</span>);
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>return</span> builder.toString();
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

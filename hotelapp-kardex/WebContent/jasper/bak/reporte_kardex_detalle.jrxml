@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_kardex_detalle" language="groovy" pageWidth="802" pageHeight="555" orientation="Landscape" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e3000f91-27a5-4fd5-a586-96d83178a60a">
+	<property name="ireport.zoom" value="2.357947691000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_ID_GTT_KARDEX" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT VPK_NR,NVL(TO_CHAR(ART_COD),'-') ART_COD,ART_INFO,VPK_NAME,KST_NAME,TO_CHAR(FEC_FIN_PER,'MM/YYYY') PERIODO,
+TO_CHAR(WES_DOCDATE,'DD/MM/YYYY') AS WES_DOCDATE,NVL(TIPO_DOC,' ')TIPO_DOC,
+NVL(SUBSTR(NRO_DOC,0,INSTR(NRO_DOC,' ')-1),NRO_DOC) NRO_DOC,
+TIPO_OPE,ART_ID,ART_COD,ART_NAME,
+
+CASE TIPO_OPE WHEN '08' THEN NVL(CNT_SLD_FIN,0) ELSE 0 END CNT_COM,
+CASE TIPO_OPE WHEN '08' THEN 0 ELSE NVL(CNT_COM,0) END CNT_ING_TRANF,
+CASE TIPO_OPE WHEN '08' THEN NVL(CST_UNI_SLD_FIN,0) ELSE NVL(CST_UNI_COM,0) END CST_UNI_COM,
+CASE TIPO_OPE WHEN '08' THEN NVL(CST_TOT_SLD_FIN,0) ELSE NVL(CST_TOT_COM,0) END CST_TOT_COM,
+
+NVL(CNT_VTA,0)CNT_VTA,
+NVL(CST_UNI_VTA,0)CST_UNI_VTA,
+NVL(CST_TOT_VTA,0)CST_TOT_VTA,
+
+NVL(CNT_SLD_FIN,0)CNT_SLD_FIN,
+NVL(CST_UNI_SLD_FIN,0)CST_UNI_SLD_FIN,
+NVL(CST_TOT_SLD_FIN,0)CST_TOT_SLD_FIN,
+ID_GTT_KARDEX_VALORIZADO
+FROM MCDATA.GTT_KARDEX_VALORIZADO_REAL WHERE id_gtt_kardex=$P{P_ID_GTT_KARDEX}
+ORDER BY ART_NAME, TO_DATE(WES_DOCDATE,'DD/MM/YYYY'), NRO_DOC ASC]]>
+	</queryString>
+	<field name="VPK_NR" class="java.math.BigDecimal"/>
+	<field name="ART_COD" class="java.lang.String"/>
+	<field name="ART_INFO" class="java.lang.String"/>
+	<field name="VPK_NAME" class="java.lang.String"/>
+	<field name="KST_NAME" class="java.lang.String"/>
+	<field name="PERIODO" class="java.lang.String"/>
+	<field name="WES_DOCDATE" class="java.lang.String"/>
+	<field name="TIPO_DOC" class="java.lang.String"/>
+	<field name="NRO_DOC" class="java.lang.String"/>
+	<field name="TIPO_OPE" class="java.lang.String"/>
+	<field name="ART_ID" class="java.math.BigDecimal"/>
+	<field name="ART_NAME" class="java.lang.String"/>
+	<field name="CNT_COM" class="java.math.BigDecimal"/>
+	<field name="CNT_ING_TRANF" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_COM" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_COM" class="java.math.BigDecimal"/>
+	<field name="CNT_VTA" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_VTA" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_VTA" class="java.math.BigDecimal"/>
+	<field name="CNT_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="CST_UNI_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="CST_TOT_SLD_FIN" class="java.math.BigDecimal"/>
+	<field name="ID_GTT_KARDEX_VALORIZADO" class="java.math.BigDecimal"/>
+	<variable name="SUM_CST_TOT_SLD_FIN" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_SLD_FIN}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CNT_SLD_FIN" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CNT_SLD_FIN}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CST_TOT_VTA" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_VTA}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CST_TOT_COM" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUP_ART" calculation="Sum">
+		<variableExpression><![CDATA[$F{CST_TOT_COM}]]></variableExpression>
+	</variable>
+	<group name="GROUP_ART" isReprintHeaderOnEachPage="true" minHeightToStartNewPage="10">
+		<groupExpression><![CDATA[$F{ART_ID}]]></groupExpression>
+		<groupHeader>
+			<band height="90">
+				<staticText>
+					<reportElement x="645" y="61" width="136" height="9" uuid="1783acd0-16e7-4e3b-89fb-4ec5f2defeb7"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[PROMEDIO PONDERADO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="61" width="175" height="9" uuid="560cdc69-3892-486d-a69c-f79089250cf4"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[CODIGO / DESCRIPCION DE LA EXISTENCIA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="507" y="61" width="137" height="9" uuid="2958031b-416e-4ff6-a297-51303e078a03"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[METODO DE VALUACION]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="215" y="61" width="289" height="9" uuid="1236d824-6762-4dfd-8462-85f2cc6135d0"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ART_NAME}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="176" y="61" width="39" height="9" uuid="37a5940a-d953-4033-9997-04ac4dba35ed"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ART_ID}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="597" y="52" width="47" height="9" uuid="c34f300e-7414-4e31-bf0f-720c001c6ae9"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{VPK_NR}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="138" y="52" width="365" height="9" uuid="42410703-2c6e-4712-a344-da90e60d8dd7"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ART_INFO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="52" width="137" height="9" uuid="84181d70-d646-4afc-8ce9-a140cddd13a7"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[TIPO/ DESCRIPCION]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="507" y="52" width="90" height="9" uuid="a7b2227c-66d9-4177-8917-c16c66e30845"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[U. MEDIDA]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="644" y="52" width="137" height="9" uuid="d68e7db0-b338-4cf3-b274-f288321c1c1e"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{VPK_NAME}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="43" width="137" height="9" uuid="99a12bb3-7ce3-4f81-bfc5-bc5d701b191c"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[ESTABLECIMIENTO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="138" y="43" width="265" height="9" uuid="33256dcb-73b6-45b8-ac6f-312fba13b2d4"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[CLL. LOS EUCALIPTOS 555 SAN ISIDRO, LIMA]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="403" y="43" width="378" height="9" uuid="0d3c059d-223d-4e88-886f-c38a4c8bb683"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{KST_NAME}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="138" y="34" width="265" height="9" uuid="f5e16be4-3386-459f-bad8-6871234ac21f"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[CORPORACION EL GOLF S.A.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="403" y="34" width="29" height="9" uuid="db60ceea-48e7-48d4-8a86-94a8c5632d6c"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[RUC]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="432" y="34" width="108" height="9" uuid="b3756052-aed3-472c-bf64-3ccebcd9760c"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[20136957253]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="34" width="137" height="9" uuid="ccab62a0-bb70-4abb-8249-eb8719d15c15"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[RAZON SOCIAL]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="138" y="25" width="102" height="9" uuid="c8bc210c-d509-4bb6-9019-9a0e0e0a346c"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{PERIODO}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="25" width="137" height="9" uuid="fbe40b50-55e9-46a1-abb7-6c4ccc98156a"/>
+					<textElement>
+						<font size="6"/>
+					</textElement>
+					<text><![CDATA[PERIODO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="16" width="712" height="9" uuid="5f51cc57-fb2d-49d3-aecb-ca1ee1c88535"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[FORMATO 13.1 REGISTRO DE INVENTARI PERMANENTE VALORIZADO - DETALLE DEL INVENTARIO VALORIZADO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="80" width="50" height="10" uuid="6df30067-4afc-4f10-9b6b-b21370e14280"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[FECHA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="51" y="80" width="27" height="10" uuid="eeac402b-26ca-4d0d-95d9-0259e3a645a2"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[TIPO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="78" y="80" width="171" height="10" uuid="f1f5af92-e7c3-46d9-a304-a296797c4c52"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[SERIE - NUMERO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="502" y="80" width="50" height="10" uuid="3e6091dc-1b40-4ae7-b402-ecd86352ddde"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[CANTIDAD]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="502" y="70" width="150" height="10" uuid="50d32ecc-149a-45b0-8dda-bae4313ff28c"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[SALIDAS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="403" y="80" width="50" height="10" uuid="c350a54f-3292-4f8e-a6e0-12f1b6119977"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. UNIT.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="652" y="80" width="50" height="10" uuid="cd7233a8-c83d-44ab-bb69-12558edb4033"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[CANTIDAD]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="602" y="80" width="50" height="10" uuid="c15cefc4-67ed-47a1-96a7-6e794fdad292"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. TOTAL]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="752" y="80" width="48" height="10" uuid="8b79534d-f92d-4323-9b35-97ea020f35d4"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. TOTAL]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="70" width="248" height="10" uuid="9a4b051b-16d6-4df7-9d7f-ae777c388e2d"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[DOCUMENTO DE TRASLADO, COMPROBANTE DE PAGO, DOCUMENTO INTERNO O SIMILAR]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="249" y="70" width="50" height="20" uuid="38c8d18d-2524-4342-b15a-b9d65d3cbbaf"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[TIPO DE OPERACION]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="299" y="80" width="52" height="10" uuid="ec79c5e5-04de-4511-9a84-86680e52b6b1"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[CANTIDAD]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="453" y="80" width="49" height="10" uuid="fc5260e1-d3bb-4986-826c-eb98d00f90cc"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. TOTAL]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="299" y="70" width="203" height="10" uuid="dee26035-47cb-4dfe-bbe7-4b0bb9f6c6c7"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[ENTRADAS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="552" y="80" width="50" height="10" uuid="7e823c90-d1ad-40ac-b93f-20125d0bf448"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. UNIT.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="702" y="80" width="50" height="10" uuid="b71d4845-a1d9-4897-852c-938fd7693f8a"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[COST. UNIT.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="652" y="70" width="148" height="10" uuid="cbc21afb-29ab-4855-a212-abdee757072d"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[SALDO FINAL]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="351" y="80" width="52" height="10" uuid="7c0069f3-cc29-4eba-9f3b-894aac590323"/>
+					<box>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="5"/>
+					</textElement>
+					<text><![CDATA[ING X TRANF.]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="12">
+				<staticText>
+					<reportElement x="17" y="0" width="60" height="9" uuid="425d2287-494f-47c1-82f1-7ff630abbc86"/>
+					<textElement verticalAlignment="Middle">
+						<font size="5" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Articulo :]]></text>
+				</staticText>
+				<textField pattern="###0.0000">
+					<reportElement x="750" y="0" width="50" height="9" uuid="7fa619d9-0938-4c7c-9f45-caeaa32c89d9"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="5" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_CST_TOT_SLD_FIN}]]></textFieldExpression>
+				</textField>
+				<textField pattern="###0.0000">
+					<reportElement x="650" y="0" width="50" height="9" uuid="789d21c5-8481-4e29-b5c6-95aa5d52a55b"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="5" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_CNT_SLD_FIN}]]></textFieldExpression>
+				</textField>
+				<textField pattern="###0.0000">
+					<reportElement x="600" y="0" width="50" height="9" uuid="fabd2fdb-6721-483f-ad09-e86b433cf86d"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="5" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_CST_TOT_VTA}]]></textFieldExpression>
+				</textField>
+				<textField pattern="###0.0000">
+					<reportElement x="450" y="0" width="50" height="9" uuid="4d4ba59b-c92e-4344-ae24-78f16046e846"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="5" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_CST_TOT_COM}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="77" y="0" width="39" height="9" uuid="bb5de281-dfc5-4b30-b86d-1e65c4c45055"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ART_ID}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="116" y="0" width="133" height="9" uuid="3b42fcf4-5bf4-46dc-bfe6-4e4666e025af"/>
+					<textElement>
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ART_NAME}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="9" splitType="Stretch">
+			<textField pattern="###0.0000">
+				<reportElement x="550" y="0" width="50" height="7" uuid="153f0d05-3119-4d28-b10e-aec3ed41edda"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_UNI_VTA}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="600" y="0" width="50" height="7" uuid="b765482e-8433-4aaf-8ca7-2bec36b2eb86"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_TOT_VTA}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="650" y="0" width="50" height="7" uuid="af3fcb95-c43e-49b1-93e2-f7d7d40b94c6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CNT_SLD_FIN}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="700" y="0" width="50" height="7" uuid="018e67a1-f688-44d0-ab09-a2ef0b817814"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_UNI_SLD_FIN}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="750" y="0" width="50" height="7" uuid="67b94e92-5052-49f3-8dd7-b7bbde6cbc86"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_TOT_SLD_FIN}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="500" y="0" width="50" height="7" uuid="1a9b1056-e1e2-480f-9d5c-7b1fff9e61cb"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CNT_VTA}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="453" y="0" width="47" height="7" uuid="078a4ddb-7b14-4fac-b5fe-4d3051ef1b7d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_TOT_COM}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="403" y="0" width="50" height="7" uuid="43c8e415-d7f5-41ed-9ea2-fe1ae6844e3d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CST_UNI_COM}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="351" y="0" width="42" height="7" uuid="c570f7c7-5641-460a-b4f5-413e1c7ed9f8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CNT_ING_TRANF}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="249" y="0" width="50" height="7" uuid="4bab8858-95b0-4fcd-99a8-761ab8d019a5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TIPO_OPE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="77" y="0" width="172" height="7" uuid="92557258-83ff-4bc1-867f-549869e186eb"/>
+				<textElement verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NRO_DOC}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="27" height="7" uuid="0c669d2b-fdfe-4d2e-beec-28372f24ace8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TIPO_DOC}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="1" y="0" width="49" height="7" uuid="731501cb-dac6-4985-9a14-809a92ce0ea6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{WES_DOCDATE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.0000">
+				<reportElement x="299" y="0" width="51" height="7" uuid="8130118e-6d31-4112-a01f-c70be9f940a0"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CNT_COM}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="11" splitType="Stretch">
+			<textField evaluationTime="Report">
+				<reportElement x="410" y="0" width="40" height="11" uuid="fca6c480-282c-49eb-9448-760c6c7db171"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="342" y="0" width="68" height="11" uuid="e0071d72-115f-4520-8dfc-77aa44d262fe"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pag. "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

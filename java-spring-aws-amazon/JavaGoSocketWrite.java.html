@@ -1,0 +1,200 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.BufferedWriter;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.File;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.io.FileWriter;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.nio.file.Files;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.nio.file.Path;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.nio.file.Paths;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.nio.file.StandardCopyOption;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.LinkedList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.Constante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ClienteBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroFacturaBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.Util;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Comprobante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ComprobanteDetalle;
+
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> JavaGoSocketWrite <span style='font-weight:bold;color:#D3171B'>{</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>private</span> String folderName;
+	
+	
+<span style='color:#3F7F5F'>//	public static void main(String[] args) {
+</span><span style='color:#3F7F5F'>//    	try{
+</span><span style='color:#3F7F5F'>//    		 RegistroFacturaBo bo=new RegistroFacturaBo();
+</span><span style='color:#3F7F5F'>//    		 Comprobante cabecera=bo.obtenerComprobante(3191);
+</span><span style='color:#3F7F5F'>//			    List&lt;ComprobanteDetalle&gt; lDetalle=bo.obtenerComprobanteDetalleConsolidado(3191); 
+</span><span style='color:#3F7F5F'>//			   
+</span><span style='color:#3F7F5F'>//			    JavaGoSocketWrite write=new JavaGoSocketWrite();
+</span><span style='color:#3F7F5F'>//			    
+</span><span style='color:#3F7F5F'>//			    if(cabecera.getIdTipoComprobante()==Constante.ID_TIPO_COMPROBANTE_FACTURA){
+</span><span style='color:#3F7F5F'>//				   write.createF013(cabecera, lDetalle);
+</span><span style='color:#3F7F5F'>//			    }else{
+</span><span style='color:#3F7F5F'>//				   write.createB013(cabecera, lDetalle);
+</span><span style='color:#3F7F5F'>//			    }
+</span><span style='color:#3F7F5F'>//    		System.out.println("generated !");
+</span><span style='color:#3F7F5F'>//    	}catch(Exception e){
+</span><span style='color:#3F7F5F'>//    		e.printStackTrace();
+</span><span style='color:#3F7F5F'>//    	}
+</span><span style='color:#3F7F5F'>//    }
+</span>		
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String getFolderName() <span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>return</span> folderName;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> setFolderName(String folderName) <span style='font-weight:bold;color:#D3171B'>{</span>
+		this.folderName = folderName;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+
+	<span style='font-weight:bold;color:#7B0052;'>public</span> JavaGoSocketWrite()<span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			setFolderName(Util.pathGOSOCKET);
+		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+			e.printStackTrace();
+			setFolderName(Util.pathGOSOCKET);
+	    <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> createB013(Comprobante comprobante,List&lt;ComprobanteDetalle&gt; lDetalle) <span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			<span style='color:#3F7F5F'>//TEMPLATE::INICIO
+</span>            StringBuilder qheader = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            qheader.append(<span style='color:#2A00FF'>"E1|03|serie_boleta|numero_boleta|fecha_boleta"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            qheader.append(<span style='color:#2A00FF'>"E2|20136957253|CORPORACION EL GOLF S.A.|Cll. Los Eucaliptos 555|LIMA|LIMA|SAN ISIDRO|PE|150131"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            qheader.append(<span style='color:#2A00FF'>"E3|tipo_documento|numero_dni|apellidos_nombres|direccion_cliente|||||"</span>).append(<span style='color:#2A00FF'>"\n"</span>);                                        
+            qheader.append(<span style='color:#2A00FF'>"T1|PEN|0.00|0.00|0.00|0.00|0.00|total_igv|0.00|total_general|total_en_letras_general|total_neto|0.00|0.00|0.00|0.00|1001|1002|1003|1004|2005|"</span>).append(<span style='color:#2A00FF'>"\n"</span>);                                                            
+            qheader.append(<span style='color:#2A00FF'>"H1|1000|IGV||18.00|total_igv|total_neto"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            
+            StringBuilder qfooter = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            qfooter.append(<span style='color:#2A00FF'>"P1||||usuario"</span>);
+            
+            StringBuilder qdetails = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+			qdetails.append(<span style='color:#2A00FF'>"D1|cantidad_d|INT|total_general_d|concepto_d|1|HUR|total_neto_d|total_general_d||||1000|10|18.00|total_neto_d|total_igv_d|total_neto_d|total_neto_d|total_neto_d|||"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+			<span style='color:#3F7F5F'>//TEMPLATE::FIN
+</span>			
+			String header=qheader.toString().replaceAll(<span style='color:#2A00FF'>"numero_boleta"</span>,String.format(<span style='color:#2A00FF'>"%08d"</span>,comprobante.getSeqComprobante())).
+					replaceAll(<span style='color:#2A00FF'>"serie_boleta"</span>,comprobante.getSerie()).
+					replaceAll(<span style='color:#2A00FF'>"fecha_boleta"</span>,comprobante.getFechaComprobanteTxt()).
+					replaceAll(<span style='color:#2A00FF'>"tipo_documento"</span>, comprobante.getTipoDocSunat()).
+					replaceAll(<span style='color:#2A00FF'>"numero_dni"</span>, comprobante.getNumeroDocumentoCliente()).
+					replaceAll(<span style='color:#2A00FF'>"apellidos_nombres"</span>, comprobante.getDenominacionCliente()).
+					replaceAll(<span style='color:#2A00FF'>"direccion_cliente"</span>, comprobante.getDireccionCliente()).
+					replaceAll(<span style='color:#2A00FF'>"total_igv"</span>, String.valueOf(comprobante.getTotalIgv())).
+						replaceAll(<span style='color:#2A00FF'>"total_general"</span>, String.valueOf(comprobante.getTotalGeneral())).
+					replaceAll(<span style='color:#2A00FF'>"total_en_letras_general"</span>, comprobante.getTotalNetoWord()).
+						replaceAll(<span style='color:#2A00FF'>"total_neto"</span>, String.valueOf(comprobante.getTotalNeto()));
+            
+			String footer=qfooter.toString().replaceAll(<span style='color:#2A00FF'>"usuario"</span>, comprobante.getUsuario());
+			
+			Integer i=1;
+			
+			List&lt;String&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> LinkedList&lt;&gt;();
+			<span style='font-weight:bold;color:#7B0052;'>for</span>( ComprobanteDetalle detalle:lDetalle ) <span style='font-weight:bold;color:#D3171B'>{</span>
+				String item=qdetails.toString().replaceAll(<span style='color:#2A00FF'>"cantidad_d"</span>, String.valueOf(detalle.getCantidad()))
+						.replaceAll(<span style='color:#2A00FF'>"total_general_d"</span>, String.valueOf(detalle.getSubTotalNeto()))
+						.replaceAll(<span style='color:#2A00FF'>"concepto_d"</span>, detalle.getDenominacionServicio())
+						.replaceAll(<span style='color:#2A00FF'>"total_neto_d"</span>, String.valueOf(detalle.getTotalLinea()))
+						.replaceAll(<span style='color:#2A00FF'>"total_igv_d"</span>, String.valueOf(detalle.getIgv()));
+				lista.add(item);
+			<span style='font-weight:bold;color:#D3171B'>}</span>
+            
+			<span style='color:#3F7F5F'>// Create new file
+</span>			String txtname=<span style='color:#2A00FF'>"03"</span>+<span style='color:#2A00FF'>"_"</span>+comprobante.getSerie()+<span style='color:#2A00FF'>"_"</span>+String.format(<span style='color:#2A00FF'>"%08d"</span>,comprobante.getSeqComprobante());
+            String path=getFolderName()+txtname+<span style='color:#2A00FF'>".txt"</span>;
+            File file = <span style='font-weight:bold;color:#7B0052;'>new</span> File(path);
+            
+            <span style='color:#3F7F5F'>// If file doesn't exists, then create it
+</span>            <span style='font-weight:bold;color:#7B0052;'>if</span> (!file.exists()) <span style='font-weight:bold;color:#D3171B'>{</span>
+                file.createNewFile();
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+
+            FileWriter fw = <span style='font-weight:bold;color:#7B0052;'>new</span> FileWriter(file.getAbsoluteFile());
+            BufferedWriter bw = <span style='font-weight:bold;color:#7B0052;'>new</span> BufferedWriter(fw);
+            
+            bw.write(header);
+            <span style='font-weight:bold;color:#7B0052;'>for</span> (String detalle : lista) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	bw.write(detalle);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            bw.write(footer);
+            <span style='color:#3F7F5F'>// Close connection
+</span>            bw.close();
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+            e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+	<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>void</span> createF013(Comprobante comprobante,List&lt;ComprobanteDetalle&gt; lDetalle) <span style='font-weight:bold;color:#D3171B'>{</span>
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			<span style='color:#3F7F5F'>// Write BOLETA
+</span>            StringBuilder qheader = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            qheader.append(<span style='color:#2A00FF'>"E1|01|serie_factura|numero_factura|fecha_factura"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            qheader.append(<span style='color:#2A00FF'>"E2|20136957253|CORPORACION EL GOLF S.A.|Cll. Los Eucaliptos 555|LIMA|LIMA|SAN ISIDRO|PE|150131"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            qheader.append(<span style='color:#2A00FF'>"E3|tipo_documento|numero_ruc|razon_social|direccion_cliente|||||"</span>).append(<span style='color:#2A00FF'>"\n"</span>);                                        
+            qheader.append(<span style='color:#2A00FF'>"T1|PEN|0.00|0.00|0.00|0.00|0.00|total_igv|0.00|total_general|total_en_letras_general|total_neto|0.00|0.00|0.00|0.00|1001|1002|1003|1004|2005|"</span>).append(<span style='color:#2A00FF'>"\n"</span>);                                                            
+            qheader.append(<span style='color:#2A00FF'>"H1|1000|IGV||18.00|total_igv|total_neto"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+            
+            StringBuilder qfooter = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+            qfooter.append(<span style='color:#2A00FF'>"P1||||usuario"</span>);
+            
+            StringBuilder qdetails = <span style='font-weight:bold;color:#7B0052;'>new</span> StringBuilder();
+			qdetails.append(<span style='color:#2A00FF'>"D1|cantidad_d|INT|total_general_d|concepto_d|1|HUR|total_neto_d|total_general_d||||1000|10|18.00|total_neto_d|total_igv_d|total_neto_d|total_neto_d|total_neto_d|||"</span>).append(<span style='color:#2A00FF'>"\n"</span>);
+			
+			String header=qheader.toString().replaceAll(<span style='color:#2A00FF'>"numero_factura"</span>,String.format(<span style='color:#2A00FF'>"%08d"</span>,comprobante.getSeqComprobante())).
+					replaceAll(<span style='color:#2A00FF'>"serie_factura"</span>,comprobante.getSerie()).
+					replaceAll(<span style='color:#2A00FF'>"fecha_factura"</span>,comprobante.getFechaComprobanteTxt()).
+					replaceAll(<span style='color:#2A00FF'>"tipo_documento"</span>, comprobante.getTipoDocSunat()).
+					replaceAll(<span style='color:#2A00FF'>"numero_ruc"</span>, comprobante.getNumeroDocumentoCliente()).
+					replaceAll(<span style='color:#2A00FF'>"razon_social"</span>, comprobante.getDenominacionCliente()).
+					replaceAll(<span style='color:#2A00FF'>"direccion_cliente"</span>, comprobante.getDireccionCliente()).
+					replaceAll(<span style='color:#2A00FF'>"total_igv"</span>, String.valueOf(comprobante.getTotalIgv())).
+						replaceAll(<span style='color:#2A00FF'>"total_general"</span>, String.valueOf(comprobante.getTotalGeneral())).
+					replaceAll(<span style='color:#2A00FF'>"total_en_letras_general"</span>, comprobante.getTotalNetoWord()).
+						replaceAll(<span style='color:#2A00FF'>"total_neto"</span>, String.valueOf(comprobante.getTotalNeto()));
+            
+			String footer=qfooter.toString().replaceAll(<span style='color:#2A00FF'>"usuario"</span>, comprobante.getUsuario());
+			Integer i=1;
+			
+			List&lt;String&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> LinkedList&lt;&gt;();
+			<span style='font-weight:bold;color:#7B0052;'>for</span>( ComprobanteDetalle detalle:lDetalle ) <span style='font-weight:bold;color:#D3171B'>{</span>
+				String item=qdetails.toString().replaceAll(<span style='color:#2A00FF'>"cantidad_d"</span>, String.valueOf(detalle.getCantidad()))
+						.replaceAll(<span style='color:#2A00FF'>"total_general_d"</span>, String.valueOf(detalle.getSubTotalNeto()))
+						.replaceAll(<span style='color:#2A00FF'>"concepto_d"</span>, detalle.getDenominacionServicio())
+						.replaceAll(<span style='color:#2A00FF'>"total_neto_d"</span>, String.valueOf(detalle.getTotalLinea()))
+						.replaceAll(<span style='color:#2A00FF'>"total_igv_d"</span>, String.valueOf(detalle.getIgv()));
+				lista.add(item);
+			<span style='font-weight:bold;color:#D3171B'>}</span>
+            
+			<span style='color:#3F7F5F'>// Create new file
+</span>			String txtname=<span style='color:#2A00FF'>"01"</span>+<span style='color:#2A00FF'>"_"</span>+comprobante.getSerie()+<span style='color:#2A00FF'>"_"</span>+String.format(<span style='color:#2A00FF'>"%08d"</span>,comprobante.getSeqComprobante());
+			String path=getFolderName()+txtname+<span style='color:#2A00FF'>".txt"</span>;
+            File file = <span style='font-weight:bold;color:#7B0052;'>new</span> File(path);
+
+            <span style='color:#3F7F5F'>// If file doesn't exists, then create it
+</span>            <span style='font-weight:bold;color:#7B0052;'>if</span> (!file.exists()) <span style='font-weight:bold;color:#D3171B'>{</span>
+                file.createNewFile();
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+
+            FileWriter fw = <span style='font-weight:bold;color:#7B0052;'>new</span> FileWriter(file.getAbsoluteFile());
+            BufferedWriter bw = <span style='font-weight:bold;color:#7B0052;'>new</span> BufferedWriter(fw);
+            
+            System.out.println(header);
+            bw.write(header);
+            <span style='font-weight:bold;color:#7B0052;'>for</span> (String detalle : lista) <span style='font-weight:bold;color:#D3171B'>{</span>
+            	System.out.println(<span style='color:#2A00FF'>"\t"</span>+detalle);
+            	bw.write(detalle);
+            <span style='font-weight:bold;color:#D3171B'>}</span>
+            bw.write(footer);
+            <span style='color:#3F7F5F'>// Close connection
+</span>            bw.close();
+            
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+        <span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+        	e.printStackTrace();
+        <span style='font-weight:bold;color:#D3171B'>}</span>
+    <span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

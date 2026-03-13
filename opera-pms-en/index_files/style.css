@@ -1,0 +1,813 @@
+body {
+max-width: max-content;
+margin: auto;
+}
+
+sup {
+	vertical-align: baseline;
+	position: relative;
+	top: -0.4em;
+}
+sub {
+	vertical-align: baseline;
+	position: relative;
+	top: 0.4em;
+}
+a:link {text-decoration:none;}
+a:visited {text-decoration:none;}
+@media screen and (min-device-pixel-ratio:0), (-webkit-min-device-pixel-ratio:0), (min--moz-device-pixel-ratio: 0) {.stl_view{ font-size:10em; transform:scale(0.1); -moz-transform:scale(0.1); -webkit-transform:scale(0.1); -moz-transform-origin:top left; -webkit-transform-origin:top left; } }
+.layer { }.ie { font-size: 1pt; }
+.ie body { font-size: 12em; }
+@media print{.stl_view {font-size:1em; transform:scale(1);}}
+.grlink { position:relative;width:100%;height:100%;z-index:1000000; }
+.stl_01 {
+	position: absolute;
+	white-space: nowrap;
+}
+.stl_02 {
+	font-size: 1em;
+	line-height: 0.0em;
+	width: 49.66667em;
+	height: 70.16666em;
+	border: 1px solid;
+	display: block;
+	margin: 0em;
+}
+
+@supports(-ms-ime-align:auto) { .stl_02 {overflow: hidden;}}
+.stl_03 {
+	position: relative;
+}
+.stl_04 {
+	position: absolute;
+	left: 0em;
+	top: 0em;
+}
+.stl_05 {
+	position: relative;
+	width: 49.66667em;
+}
+.stl_06 {
+	height: 7.016666em;
+}
+.ie .stl_06 {
+	height: 70.16666em;
+}
+@font-face {
+	font-family:"LAVNWM+ArialMT";
+	src:url("d7c8c242-0000-0000-0000-000000000000.woff") format("woff");
+}
+.stl_07 {
+	font-size: 0.916667em;
+	font-family: "LAVNWM+ArialMT";
+	color: #000000;
+}
+.stl_08 {
+	line-height: 1.117188em;
+}
+.stl_09 {
+	letter-spacing: 0em;
+}
+
+.ie .stl_09 {
+	letter-spacing: 0px;
+}
+@font-face {
+	font-family:"RAPDIQ+Arial-BoldMT";
+	src:url("48984076-0001-0000-0000-000000000000.woff") format("woff");
+}
+.stl_10 {
+	font-size: 1.5em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #222222;
+}
+.stl_11 {
+	font-size: 0.916667em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #000000;
+}
+.stl_12 {
+	letter-spacing: -0.0004em;
+}
+
+.ie .stl_12 {
+	letter-spacing: -0.0056px;
+}
+.stl_13 {
+	letter-spacing: -0.0016em;
+}
+
+.ie .stl_13 {
+	letter-spacing: -0.0235px;
+}
+.stl_14 {
+	letter-spacing: -0.0027em;
+}
+
+.ie .stl_14 {
+	letter-spacing: -0.0392px;
+}
+.stl_15 {
+	letter-spacing: -0.0066em;
+}
+
+.ie .stl_15 {
+	letter-spacing: -0.0971px;
+}
+.stl_16 {
+	letter-spacing: -0.0003em;
+}
+
+.ie .stl_16 {
+	letter-spacing: -0.0049px;
+}
+.stl_17 {
+	letter-spacing: -0.0028em;
+}
+
+.ie .stl_17 {
+	letter-spacing: -0.0404px;
+}
+@font-face {
+	font-family:"AVFNLA+Arial-ItalicMT";
+	src:url("f8f2ceda-0002-0000-0000-000000000000.woff") format("woff");
+}
+.stl_18 {
+	font-size: 0.916667em;
+	font-family: "AVFNLA+Arial-ItalicMT", "Times New Roman";
+	color: #000000;
+}
+.stl_19 {
+	letter-spacing: -0.0011em;
+}
+
+.ie .stl_19 {
+	letter-spacing: -0.0168px;
+}
+.stl_20 {
+	letter-spacing: -0.0015em;
+}
+
+.ie .stl_20 {
+	letter-spacing: -0.0226px;
+}
+.stl_21 {
+	letter-spacing: -0.0013em;
+}
+
+.ie .stl_21 {
+	letter-spacing: -0.0195px;
+}
+.stl_22 {
+	font-size: 1.25em;
+	font-family: "LAVNWM+ArialMT";
+	color: #222222;
+}
+.stl_23 {
+	line-height: 1.117187em;
+}
+.stl_24 {
+	letter-spacing: -0.0009em;
+}
+
+.ie .stl_24 {
+	letter-spacing: -0.0186px;
+}
+.stl_25 {
+	font-size: 0.875em;
+	font-family: "LAVNWM+ArialMT";
+	color: #777777;
+}
+.stl_26 {
+	letter-spacing: -0.1108em;
+}
+
+.ie .stl_26 {
+	letter-spacing: -1.5518px;
+}
+.stl_27 {
+	letter-spacing: -0.005em;
+}
+
+.ie .stl_27 {
+	letter-spacing: -0.0702px;
+}
+.stl_28 {
+	letter-spacing: -0.0138em;
+}
+
+.ie .stl_28 {
+	letter-spacing: -0.1931px;
+}
+.stl_29 {
+	letter-spacing: -0.0018em;
+}
+
+.ie .stl_29 {
+	letter-spacing: -0.0257px;
+}
+.stl_30 {
+	letter-spacing: -0.0061em;
+}
+
+.ie .stl_30 {
+	letter-spacing: -0.0858px;
+}
+.stl_31 {
+	letter-spacing: -0.0012em;
+}
+
+.ie .stl_31 {
+	letter-spacing: -0.0168px;
+}
+.stl_32 {
+	letter-spacing: -0.001em;
+}
+
+.ie .stl_32 {
+	letter-spacing: -0.0136px;
+}
+.stl_33 {
+	letter-spacing: -0.0022em;
+}
+
+.ie .stl_33 {
+	letter-spacing: -0.0306px;
+}
+.stl_34 {
+	letter-spacing: -0.0007em;
+}
+
+.ie .stl_34 {
+	letter-spacing: -0.0097px;
+}
+.stl_35 {
+	letter-spacing: -0.0746em;
+}
+
+.ie .stl_35 {
+	letter-spacing: -1.0944px;
+}
+.stl_36 {
+	letter-spacing: -0.0918em;
+}
+
+.ie .stl_36 {
+	letter-spacing: -1.2852px;
+}
+.stl_37 {
+	letter-spacing: -0.0019em;
+}
+
+.ie .stl_37 {
+	letter-spacing: -0.0266px;
+}
+.stl_38 {
+	letter-spacing: -0.1289em;
+}
+
+.ie .stl_38 {
+	letter-spacing: -1.8047px;
+}
+.stl_39 {
+	letter-spacing: -0.0005em;
+}
+
+.ie .stl_39 {
+	letter-spacing: -0.0106px;
+}
+.stl_40 {
+	letter-spacing: -0.0029em;
+}
+
+.ie .stl_40 {
+	letter-spacing: -0.04px;
+}
+.stl_41 {
+	letter-spacing: -0.002em;
+}
+
+.ie .stl_41 {
+	letter-spacing: -0.0279px;
+}
+.stl_42 {
+	letter-spacing: -0.0046em;
+}
+
+.ie .stl_42 {
+	letter-spacing: -0.0644px;
+}
+.stl_43 {
+	letter-spacing: -0.0021em;
+}
+
+.ie .stl_43 {
+	letter-spacing: -0.0293px;
+}
+.stl_44 {
+	letter-spacing: -0.0096em;
+}
+
+.ie .stl_44 {
+	letter-spacing: -0.1348px;
+}
+.stl_45 {
+	letter-spacing: -0.0052em;
+}
+
+.ie .stl_45 {
+	letter-spacing: -0.0726px;
+}
+.stl_46 {
+	letter-spacing: -0.0115em;
+}
+
+.ie .stl_46 {
+	letter-spacing: -0.1605px;
+}
+.stl_47 {
+	letter-spacing: -0.01em;
+}
+
+.ie .stl_47 {
+	letter-spacing: -0.1404px;
+}
+.stl_48 {
+	letter-spacing: -0.0025em;
+}
+
+.ie .stl_48 {
+	letter-spacing: -0.0346px;
+}
+.stl_49 {
+	letter-spacing: -0.0098em;
+}
+
+.ie .stl_49 {
+	letter-spacing: -0.1367px;
+}
+.stl_50 {
+	letter-spacing: -0.0186em;
+}
+
+.ie .stl_50 {
+	letter-spacing: -0.2598px;
+}
+.stl_51 {
+	letter-spacing: -0.0089em;
+}
+
+.ie .stl_51 {
+	letter-spacing: -0.1248px;
+}
+.stl_52 {
+	letter-spacing: -0.0065em;
+}
+
+.ie .stl_52 {
+	letter-spacing: -0.0904px;
+}
+.stl_53 {
+	letter-spacing: -0.0035em;
+}
+
+.ie .stl_53 {
+	letter-spacing: -0.0495px;
+}
+.stl_54 {
+	letter-spacing: -0.0044em;
+}
+
+.ie .stl_54 {
+	letter-spacing: -0.0611px;
+}
+.stl_55 {
+	letter-spacing: -0.0008em;
+}
+
+.ie .stl_55 {
+	letter-spacing: -0.0117px;
+}
+.stl_56 {
+	letter-spacing: -0.0078em;
+}
+
+.ie .stl_56 {
+	letter-spacing: -0.1094px;
+}
+.stl_57 {
+	letter-spacing: -0.0053em;
+}
+
+.ie .stl_57 {
+	letter-spacing: -0.0742px;
+}
+.stl_58 {
+	letter-spacing: -0.0006em;
+}
+
+.ie .stl_58 {
+	letter-spacing: -0.009px;
+}
+.stl_59 {
+	letter-spacing: -0.0033em;
+}
+
+.ie .stl_59 {
+	letter-spacing: -0.046px;
+}
+.stl_60 {
+	letter-spacing: -0.0083em;
+}
+
+.ie .stl_60 {
+	letter-spacing: -0.1162px;
+}
+.stl_61 {
+	letter-spacing: -0.0067em;
+}
+
+.ie .stl_61 {
+	letter-spacing: -0.0945px;
+}
+.stl_62 {
+	letter-spacing: -0.0026em;
+}
+
+.ie .stl_62 {
+	letter-spacing: -0.0361px;
+}
+.stl_63 {
+	font-size: 0.875em;
+	font-family: "LAVNWM+ArialMT";
+	color: #007BFF;
+}
+.stl_64 {
+	letter-spacing: -0.0045em;
+}
+
+.ie .stl_64 {
+	letter-spacing: -0.0903px;
+}
+.stl_65 {
+	letter-spacing: -0.0032em;
+}
+
+.ie .stl_65 {
+	letter-spacing: -0.0452px;
+}
+.stl_66 {
+	letter-spacing: -0.0014em;
+}
+
+.ie .stl_66 {
+	letter-spacing: -0.02px;
+}
+@font-face {
+	font-family:"JBSPOR+CourierNew-Bold";
+	src:url("92ad3a8c-0001-0000-0000-000000000000.woff") format("woff");
+}
+.stl_67 {
+	font-size: 0.75em;
+	font-family: "JBSPOR+CourierNew-Bold", "Times New Roman";
+	color: #008800;
+}
+.stl_68 {
+	line-height: 1.132813em;
+}
+@font-face {
+	font-family:"EOBIAP+CourierNew";
+	src:url("e014505e-0000-0000-0000-000000000000.woff") format("woff");
+}
+.stl_69 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #212529;
+}
+.stl_70 {
+	font-size: 0.75em;
+	font-family: "JBSPOR+CourierNew-Bold", "Times New Roman";
+	color: #6600EE;
+}
+.stl_71 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #888888;
+}
+.stl_72 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #333333;
+}
+.stl_73 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #FF0000;
+}
+.stl_74 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #996633;
+}
+.stl_75 {
+	font-size: 0.875em;
+	font-family: "LAVNWM+ArialMT";
+	color: #8490FF;
+}
+.stl_76 {
+	letter-spacing: -0.0031em;
+}
+
+.ie .stl_76 {
+	letter-spacing: -0.0433px;
+}
+.stl_77 {
+	letter-spacing: -0.0082em;
+}
+
+.ie .stl_77 {
+	letter-spacing: -0.1155px;
+}
+.stl_78 {
+	letter-spacing: -0.0041em;
+}
+
+.ie .stl_78 {
+	letter-spacing: -0.0577px;
+}
+.stl_79 {
+	letter-spacing: -0.0037em;
+}
+
+.ie .stl_79 {
+	letter-spacing: -0.052px;
+}
+.stl_80 {
+	letter-spacing: -0.0062em;
+}
+
+.ie .stl_80 {
+	letter-spacing: -0.0866px;
+}
+.stl_81 {
+	letter-spacing: -0.0093em;
+}
+
+.ie .stl_81 {
+	letter-spacing: -0.1299px;
+}
+.stl_82 {
+	letter-spacing: -0.0023em;
+}
+
+.ie .stl_82 {
+	letter-spacing: -0.0325px;
+}
+.stl_83 {
+	letter-spacing: -0.0104em;
+}
+
+.ie .stl_83 {
+	letter-spacing: -0.145px;
+}
+.stl_84 {
+	letter-spacing: -0.0034em;
+}
+
+.ie .stl_84 {
+	letter-spacing: -0.0483px;
+}
+.stl_85 {
+	letter-spacing: -0.0051em;
+}
+
+.ie .stl_85 {
+	letter-spacing: -0.0717px;
+}
+.stl_86 {
+	letter-spacing: -0.0059em;
+}
+
+.ie .stl_86 {
+	letter-spacing: -0.0831px;
+}
+.stl_87 {
+	font-size: 1em;
+	font-family: "LAVNWM+ArialMT";
+	color: #000000;
+}
+.stl_88 {
+	font-size: 0.833333em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #008800;
+}
+.stl_89 {
+	font-size: 0.833333em;
+	font-family: "LAVNWM+ArialMT";
+	color: #333333;
+}
+.stl_90 {
+	letter-spacing: -0.0001em;
+}
+
+.ie .stl_90 {
+	letter-spacing: -0.0014px;
+}
+.stl_91 {
+	font-size: 0.833333em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #6600EE;
+}
+.stl_92 {
+	letter-spacing: -0.0002em;
+}
+
+.ie .stl_92 {
+	letter-spacing: -0.0023px;
+}
+.stl_93 {
+	letter-spacing: -0.0095em;
+}
+
+.ie .stl_93 {
+	letter-spacing: -0.1262px;
+}
+.stl_94 {
+	letter-spacing: -0.003em;
+}
+
+.ie .stl_94 {
+	letter-spacing: -0.04px;
+}
+.stl_95 {
+	letter-spacing: -0.0048em;
+}
+
+.ie .stl_95 {
+	letter-spacing: -0.0646px;
+}
+.stl_96 {
+	letter-spacing: -0.0055em;
+}
+
+.ie .stl_96 {
+	letter-spacing: -0.073px;
+}
+.stl_97 {
+	letter-spacing: -0.0063em;
+}
+
+.ie .stl_97 {
+	letter-spacing: -0.0836px;
+}
+.stl_98 {
+	letter-spacing: -0.0064em;
+}
+
+.ie .stl_98 {
+	letter-spacing: -0.0858px;
+}
+.stl_99 {
+	letter-spacing: -0.1292em;
+}
+
+.ie .stl_99 {
+	letter-spacing: -1.7222px;
+}
+.stl_100 {
+	letter-spacing: -0.006em;
+}
+
+.ie .stl_100 {
+	letter-spacing: -0.0796px;
+}
+.stl_101 {
+	font-size: 0.833333em;
+	font-family: "LAVNWM+ArialMT";
+	color: #888888;
+}
+.stl_102 {
+	font-size: 0.75em;
+	font-family: "EOBIAP+CourierNew";
+	color: #007020;
+}
+.stl_103 {
+	letter-spacing: -0.0375em;
+}
+
+.ie .stl_103 {
+	letter-spacing: -0.5501px;
+}
+.stl_104 {
+	font-size: 0.916667em;
+	font-family: "LAVNWM+ArialMT";
+	color: #1155CC;
+}
+.stl_105 {
+	letter-spacing: -0.0077em;
+}
+
+.ie .stl_105 {
+	letter-spacing: -0.1128px;
+}
+.stl_106 {
+	letter-spacing: -0.0043em;
+}
+
+.ie .stl_106 {
+	letter-spacing: -0.0631px;
+}
+.stl_107 {
+	letter-spacing: -0.0038em;
+}
+
+.ie .stl_107 {
+	letter-spacing: -0.0555px;
+}
+.stl_108 {
+	letter-spacing: -0.0017em;
+}
+
+.ie .stl_108 {
+	letter-spacing: -0.0345px;
+}
+.stl_109 {
+	font-size: 0.75em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #008800;
+}
+.stl_110 {
+	font-size: 0.75em;
+	font-family: "LAVNWM+ArialMT";
+	color: #000000;
+}
+.stl_111 {
+	font-size: 0.75em;
+	font-family: "LAVNWM+ArialMT";
+	color: #333333;
+}
+.stl_112 {
+	font-size: 0.75em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #0000DD;
+}
+.stl_113 {
+	letter-spacing: -0.0106em;
+}
+
+.ie .stl_113 {
+	letter-spacing: -0.1272px;
+}
+.stl_114 {
+	letter-spacing: -0.0079em;
+}
+
+.ie .stl_114 {
+	letter-spacing: -0.0946px;
+}
+.stl_115 {
+	letter-spacing: 0.0006em;
+}
+
+.ie .stl_115 {
+	letter-spacing: 0.007px;
+}
+.stl_116 {
+	font-size: 0.75em;
+	font-family: "LAVNWM+ArialMT";
+	color: #888888;
+}
+.stl_117 {
+	letter-spacing: -0.1113em;
+}
+
+.ie .stl_117 {
+	letter-spacing: -1.632px;
+}
+.stl_118 {
+	font-size: 0.916667em;
+	font-family: "EOBIAP+CourierNew";
+	color: #0000FF;
+}
+.stl_119 {
+	letter-spacing: 0.0136em;
+}
+
+.ie .stl_119 {
+	letter-spacing: 0.2px;
+}
+.stl_120 {
+	font-size: 0.916667em;
+	font-family: "EOBIAP+CourierNew";
+	color: #000000;
+}
+.stl_121 {
+	font-size: 0.916667em;
+	font-family: "EOBIAP+CourierNew";
+	color: #A31515;
+}
+.stl_122 {
+	font-size: 0.875em;
+	font-family: "RAPDIQ+Arial-BoldMT";
+	color: #777777;
+}

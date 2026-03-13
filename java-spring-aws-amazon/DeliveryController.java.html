@@ -1,0 +1,284 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'><span style='font-weight:bold;color:#7B0052;'>package</span> com.efacture.spring.controller;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.math.BigDecimal;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.math.RoundingMode;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.ArrayList;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.HashMap;
+<span style='font-weight:bold;color:#7B0052;'>import</span> java.util.List;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> javax.servlet.http.HttpServletRequest;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.stereotype.Controller;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.ui.Model;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.PathVariable;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.bind.annotation.ResponseBody;
+<span style='font-weight:bold;color:#7B0052;'>import</span> org.springframework.web.servlet.ModelAndView;
+
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.Constante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroFacturaBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroGuiaBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.RegistroPagoBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.business.ServicioBo;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Comprobante;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.ComprobanteDetalle;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Guia;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.GuiaDetalle;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Usuario;
+<span style='font-weight:bold;color:#7B0052;'>import</span> com.efacture.vo.Value;
+
+<span style='color:#3F5FBF'>/**
+ * @author imssbora
+ */</span>
+@Controller
+<span style='font-weight:bold;color:#7B0052;'>public</span> <span style='font-weight:bold;color:#7B0052;'>class</span> DeliveryController <span style='font-weight:bold;color:#D3171B'>{</span>
+   
+	@RequestMapping(value=<span style='color:#2A00FF'>"/get-delivery-services"</span>, method=RequestMethod.GET)
+	@ResponseBody
+	<span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView getDeliveryService(String servicios,
+	   Model model,HttpServletRequest request)<span style='font-weight:bold;color:#D3171B'>{</span>
+	   
+	   ServicioBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> ServicioBo();
+	   List&lt;Value&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;Value&gt;();
+	   
+	   <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(servicios.trim().length()&gt;3)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   		lista=bo.listaServicios(servicios);
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   e.printStackTrace();
+	   <span style='font-weight:bold;color:#D3171B'>}</span>
+	   
+	   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"/delivery/delivery-services-tabla"</span>);
+	   mv.addObject(<span style='color:#2A00FF'>"lGuiaDetalle"</span>,lista);
+	   
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+	
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/delivery"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String delivery(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	   ServicioBo serv=<span style='font-weight:bold;color:#7B0052;'>new</span> ServicioBo(); 
+	   List lServicios=serv.listaServiciosGuia();
+	   model.addAttribute(<span style='color:#2A00FF'>"listaArticulo"</span>, lServicios);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/delivery/delivery"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/listado"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String listado(Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+	    List&lt;Guia&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;Guia&gt;();
+	    lista=bo.listaGuia();
+		model.addAttribute(<span style='color:#2A00FF'>"lGuiaDetalle"</span>,lista);
+	    
+	    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/delivery/listado"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+ 
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/preconfirm-guia"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String confirm(Integer idGuia,Double totalNeto,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+	    bo.actualizarMontoGuia(idGuia,totalNeto);
+	    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/delivery/confirm"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/confirm/{gid}"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String delivery(@PathVariable(<span style='color:#2A00FF'>"gid"</span>) Integer gid,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+	    
+	    Guia guia=bo.obtenerGuia(gid);
+		model.addAttribute(<span style='color:#2A00FF'>"guia"</span>,guia);
+	    
+	    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/delivery/confirm"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(path=<span style='font-weight:bold;color:#D3171B'>{</span><span style='color:#2A00FF'>"/query/{gid}"</span><span style='font-weight:bold;color:#D3171B'>}</span>,method=RequestMethod.GET)
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String query(@PathVariable(<span style='color:#2A00FF'>"gid"</span>) Integer gid,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	    RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+	    
+	    List&lt;GuiaDetalle&gt; lGuiaDetalle=bo.listaGuiaDetalle(gid);
+	    model.addAttribute(<span style='color:#2A00FF'>"gId"</span>,gid);
+		model.addAttribute(<span style='color:#2A00FF'>"lGuiaDetalle"</span>,lGuiaDetalle);
+	    
+	    <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/delivery/query"</span>;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+
+   @RequestMapping(value=<span style='color:#2A00FF'>"/inicia-guia-delivery"</span>, method=RequestMethod.GET)
+   @ResponseBody
+   <span style='font-weight:bold;color:#7B0052;'>public</span> Guia iniciaNuevaGuia(Model model,HttpServletRequest request)<span style='font-weight:bold;color:#D3171B'>{</span>
+		Guia guia=<span style='font-weight:bold;color:#7B0052;'>new</span> Guia();	
+		<span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		   RegistroGuiaBo registroGuiaBo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+		   	Integer idGuia=registroGuiaBo.crearGuia(1);
+			guia=registroGuiaBo.obtenerGuia(idGuia);
+		<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+			e.printStackTrace();	
+		<span style='font-weight:bold;color:#D3171B'>}</span>
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> guia;
+   <span style='font-weight:bold;color:#D3171B'>}</span>
+
+   @RequestMapping(value=<span style='color:#2A00FF'>"/delivery-add-item-guia"</span>, method=RequestMethod.GET)
+	@ResponseBody
+	<span style='font-weight:bold;color:#7B0052;'>public</span> ModelAndView agregarItemGuia(Integer idGuia,Integer idDetalleLista,Integer idServicio,Integer idPrioridad,
+			Integer idDescuento,Double precio,Double cantidad,String descripcion,Integer idGuiaDetalle,
+			Model model,HttpServletRequest request)<span style='font-weight:bold;color:#D3171B'>{</span>
+		   
+		   RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();
+		   List&lt;GuiaDetalle&gt; lista=<span style='font-weight:bold;color:#7B0052;'>new</span> ArrayList&lt;GuiaDetalle&gt;();
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>try</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			   Usuario pUsuario = <span style='font-weight:bold;color:#7B0052;'>new</span> Usuario();
+	       	
+			   pUsuario.setUsuarioId(3);
+			   pUsuario.setApellidosNombres(<span style='color:#2A00FF'>"ALAN WALKER"</span>);
+			   pUsuario.setUsername(<span style='color:#2A00FF'>"AWALKER"</span>);
+	           <span style='color:#3F7F5F'>//--
+</span>			   pUsuario.setIdPerfilLead(1);
+			   pUsuario.setAreaId(1);
+			   pUsuario.setDenominacionArea(<span style='color:#2A00FF'>"Ventas"</span>);
+	       	   <span style='color:#3F5FBF'>/**
+			    * force fin
+			    */</span>
+			   
+			   Double pigv=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   pigv=0.18;
+			   <span style='color:#3F7F5F'>//--
+</span>			   Double descuento=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   Double recargo=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   
+			   Double totalIgv=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   Double totalLinea=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   
+			   Double precioUnitario=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   Double totalGravada=<span style='font-weight:bold;color:#7B0052;'>new</span> Double(0);
+			   
+			   <span style='color:#3F7F5F'>//Prioridad
+</span>			   <span style='font-weight:bold;color:#7B0052;'>if</span>(idPrioridad==Constante.ID_PRIORIDAD_NORMAL)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   recargo=Double.valueOf(0);
+			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   <span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(idPrioridad==Constante.ID_PRIORIDAD_URGENTE)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   recargo=precio*0.5;<span style='color:#3F7F5F'>//50% adicional
+</span>			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   
+			   <span style='color:#3F7F5F'>//Descuento
+</span>			   <span style='font-weight:bold;color:#7B0052;'>if</span>(idDescuento==Constante.ID_DESCUENTO_CERO)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   descuento=Double.valueOf(0);
+			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   <span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(idDescuento==Constante.ID_DESCUENTO_PRONTO_PAGO)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   descuento=precio*0.1;<span style='color:#3F7F5F'>//10% descuento
+</span>			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   <span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(idDescuento==Constante.ID_DESCUENTO_PERSONAL)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   descuento=precio*0.3;<span style='color:#3F7F5F'>//30% descuento
+</span>			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   <span style='font-weight:bold;color:#7B0052;'>else</span> <span style='font-weight:bold;color:#7B0052;'>if</span>(idDescuento==Constante.ID_DESCUENTO_CLIENTE_VIP)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   descuento=precio*0.1;<span style='color:#3F7F5F'>//10% descuento
+</span>			   <span style='font-weight:bold;color:#D3171B'>}</span>
+	
+			   <span style='color:#3F7F5F'>//Calculo de precio unitario con decuentos
+</span>			   precioUnitario=(precio+recargo-descuento);
+			   
+			   <span style='color:#3F7F5F'>//Calculo del total de linea
+</span>			   totalLinea=cantidad*precioUnitario;
+			   
+			   <span style='color:#3F7F5F'>//Calculo del total Gravado
+</span>			   totalGravada=totalLinea/1.18;
+			   
+			   BigDecimal big = <span style='font-weight:bold;color:#7B0052;'>new</span> BigDecimal(totalGravada);
+			   big = big.setScale(2, RoundingMode.HALF_UP);
+			   totalGravada=big.doubleValue();   
+			   
+			   <span style='color:#3F7F5F'>//Calculo del total de IGV
+</span>			   <span style='color:#3F7F5F'>//totalIgv=totalGravada*pigv;//El precio de lista de precio incluye IGV
+</span>			   totalIgv=(totalLinea-totalGravada);<span style='color:#3F7F5F'>//El precio de lista de precio incluye IGV por errores en el redondeo centimos
+</span>			   
+			   <span style='font-weight:bold;color:#7B0052;'>if</span>(idGuiaDetalle&gt;0)<span style='font-weight:bold;color:#D3171B'>{</span>
+				   Integer id=bo.actualizarGuiaDetalle(idGuiaDetalle,idGuia, idDetalleLista, idServicio, idPrioridad, precio, cantidad, descripcion, totalLinea, descuento, recargo,totalIgv, totalGravada, pUsuario);
+			   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+				   Integer id=bo.registraGuiaDetalle(idGuia, idDetalleLista, idServicio, idPrioridad, precio, cantidad, descripcion, totalLinea, descuento, recargo,totalIgv, totalGravada, pUsuario);   
+			   <span style='font-weight:bold;color:#D3171B'>}</span>
+			   lista=bo.listaGuiaDetalle(idGuia);
+		   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>catch</span>(Exception e)<span style='font-weight:bold;color:#D3171B'>{</span>
+			   e.printStackTrace();
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+		   
+		   ModelAndView mv = <span style='font-weight:bold;color:#7B0052;'>new</span> ModelAndView(<span style='color:#2A00FF'>"/delivery/registro-comp-tabla"</span>);
+		   mv.addObject(<span style='color:#2A00FF'>"lGuiaDetalle"</span>,lista);
+		   
+		   <span style='font-weight:bold;color:#7B0052;'>return</span> mv;
+		   
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   @RequestMapping(value=<span style='color:#2A00FF'>"/registra-pago-delivery"</span>, method=RequestMethod.GET)
+   @ResponseBody
+	<span style='font-weight:bold;color:#7B0052;'>public</span> String registraPago(Integer idFormaPago,Integer idTipoMoneda,Double montoPago,Integer idTipoTarjeta,String numeroTarjeta,Integer idComprobante,
+			Integer idTipoComprobante,Double totalNetoComprobante,Integer idGuia,
+			String nombreApellido,String telefono,String direccion,
+			String latitude,String longitude,
+			Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+		
+	   RegistroPagoBo pagoBo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroPagoBo();
+	   
+	   <span style='color:#3F7F5F'>///de comprobante
+</span>	   String numeroFactura=<span style='color:#2A00FF'>"000000"</span>;
+	   	RegistroFacturaBo facturaBo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+	   	HashMap&lt;String, String&gt; comprobante=facturaBo.getNumeroComprobante(Constante.ID_TIPO_GUIA_RECEPCION);
+	   	
+	   	String numero=comprobante.get(<span style='color:#2A00FF'>"numero"</span>);
+	   	String serie=comprobante.get(<span style='color:#2A00FF'>"serie"</span>);
+	   	
+	   	<span style='font-weight:bold;color:#7B0052;'>if</span>(numero!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+	   		Integer secuencia=Integer.valueOf(comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>)==null?<span style='color:#2A00FF'>"0"</span>:comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>));
+	   		RegistroGuiaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroGuiaBo();  
+	   		bo.actualizarGuia(idGuia,1,<span style='color:#2A00FF'>"01/01/2000"</span>,1,1,1,
+	   				<span style='color:#2A00FF'>""</span>,0.0,0.0,totalNetoComprobante,
+	   				totalNetoComprobante,0.0,numero,secuencia,serie,nombreApellido,telefono,direccion,latitude,longitude);
+			 
+			    idComprobante=crearFacturaDesdeGuia(idGuia,idComprobante,model,request);
+			    numeroFactura=completeFactura(idTipoComprobante,<span style='color:#2A00FF'>""</span>,idComprobante,model,request);
+	   	<span style='font-weight:bold;color:#D3171B'>}</span>
+	    request.getSession().setAttribute(<span style='color:#2A00FF'>"p_idGuia"</span>,idGuia);
+	   <span style='color:#3F7F5F'>///de comprobante
+</span>	   
+	   Integer result=pagoBo.registraPago(idFormaPago, idTipoMoneda, montoPago, idTipoTarjeta, numeroTarjeta, idComprobante,totalNetoComprobante);
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>"/efacture/delivery"</span>;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   <span style='font-weight:bold;color:#7B0052;'>public</span> Integer crearFacturaDesdeGuia(Integer idGuia,Integer idComprobante,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	      RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(idComprobante==0)<span style='font-weight:bold;color:#D3171B'>{</span>
+			   idComprobante=bo.crearFacturaDesdeGuia(idGuia);
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+		   request.getSession().setAttribute(<span style='color:#2A00FF'>"idComprobante"</span>, idComprobante);
+		
+	   <span style='font-weight:bold;color:#7B0052;'>return</span> idComprobante;
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+   
+   <span style='font-weight:bold;color:#7B0052;'>public</span> String completeFactura(Integer idTipoComprobante,String descripcion,Integer idComprobante,Model model,HttpServletRequest request) <span style='font-weight:bold;color:#D3171B'>{</span>
+	      RegistroFacturaBo bo=<span style='font-weight:bold;color:#7B0052;'>new</span> RegistroFacturaBo();
+		
+		   <span style='font-weight:bold;color:#7B0052;'>if</span>(!bo.esComprobanteCompleto(idComprobante))<span style='font-weight:bold;color:#D3171B'>{</span>
+			   HashMap&lt;String, String&gt; comprobante=bo.getNumeroComprobante(idTipoComprobante);
+			   String numero=comprobante.get(<span style='color:#2A00FF'>"numero"</span>);
+			   String serie=comprobante.get(<span style='color:#2A00FF'>"serie"</span>);
+		    	<span style='font-weight:bold;color:#7B0052;'>if</span>(numero!=<span style='font-weight:bold;color:#7B0052;'>null</span>)<span style='font-weight:bold;color:#D3171B'>{</span>
+		    		<span style='color:#3F7F5F'>/**ACTUALIZA SECUENCIALES : INICIO**/</span>
+		    		
+		    		Integer secuencia=Integer.valueOf(comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>)==null?<span style='color:#2A00FF'>"0"</span>:comprobante.get(<span style='color:#2A00FF'>"secuencia"</span>));
+		    		bo.actualizarComprobante(idTipoComprobante, descripcion, numero,secuencia,serie,idComprobante);<span style='color:#3F7F5F'>//DATOS GOSOCKET
+</span>		    		bo.asignarSeqMesConcar(idComprobante);<span style='color:#3F7F5F'>//DATOS CONCAR
+</span>		    		
+		    		<span style='color:#3F7F5F'>/**ACTUALIZA SECUENCIALES : FIN**/</span>
+				   
+		    		<span style='color:#3F7F5F'>/**GENERA ARCHIVO GOSOCKET : INICIO**/</span>
+		    		Comprobante cabecera=bo.obtenerComprobante(idComprobante);
+				    List&lt;ComprobanteDetalle&gt; lDetalle=bo.obtenerComprobanteDetalleConsolidado(idComprobante); 
+				   
+				    <span style='color:#3F7F5F'>/**GENERA ARCHIVO GOSOCKET : FIN**/</span>
+				    <span style='font-weight:bold;color:#7B0052;'>return</span> numero;
+		    	<span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+		    		<span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>""</span>;
+		    	<span style='font-weight:bold;color:#D3171B'>}</span>
+		   <span style='font-weight:bold;color:#D3171B'>}</span><span style='font-weight:bold;color:#7B0052;'>else</span><span style='font-weight:bold;color:#D3171B'>{</span>
+			   <span style='font-weight:bold;color:#7B0052;'>return</span> <span style='color:#2A00FF'>""</span>;
+		   <span style='font-weight:bold;color:#D3171B'>}</span>
+	<span style='font-weight:bold;color:#D3171B'>}</span>
+<span style='font-weight:bold;color:#D3171B'>}</span></pre>

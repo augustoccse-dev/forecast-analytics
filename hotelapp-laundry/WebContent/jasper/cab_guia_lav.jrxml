@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cab_fact_lav" language="groovy" pageWidth="421" pageHeight="595" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a7b3aadd-162b-4561-9efb-bf78fcd1cac6">
+	<property name="ireport.zoom" value="2.1435888100000278"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="dataset1" uuid="99808c46-97c7-4c7b-9781-6a967237278b"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_ID_GUIA" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_IMAGE_PATH" class="java.lang.String"/>
+	<parameter name="P_SUBREPORT_PATH" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT g.id_guia,g.numero_guia,g.id_cliente,
+convert(varchar(20),g.fecha_guia,103) fecha_guia,convert(varchar(20),g.fecha_comprometida,103) fecha_comprometida,convert(varchar(20),g.fecha_entrega,103) fecha_entrega,
+g.id_lista_precio,g.id_prioridad,
+g.comentario,g.total_descuento,g.total_recargo,g.total_general,g.totalneto,(c.nro_documento+' - '+c.denominacion) denominacionCliente,
+p.denominacion denominacionPrioridad,l.denominacion denominacionListaPrecio
+,f.id_comprobante
+,y.id_pago
+,c.telefono
+,c.direccion
+,g.estado
+FROM dbo.guia g
+INNER JOIN dbo.cliente c ON (g.id_cliente=c.id_cliente)
+INNER JOIN dbo.lista_precio l on (g.id_lista_precio=l.id_lista_precio)
+INNER JOIN dbo.prioridad p on (g.id_prioridad=p.id_prioridad)
+LEFT JOIN dbo.guia_comprobante f ON (f.id_guia=g.id_guia)
+LEFT JOIN dbo.pago y ON (y.id_comprobante=f.id_comprobante)
+WHERE g.id_guia=$P{P_ID_GUIA}]]>
+	</queryString>
+	<field name="id_guia" class="java.lang.Integer"/>
+	<field name="numero_guia" class="java.lang.String"/>
+	<field name="id_cliente" class="java.lang.Integer"/>
+	<field name="fecha_guia" class="java.lang.String"/>
+	<field name="fecha_comprometida" class="java.lang.String"/>
+	<field name="fecha_entrega" class="java.lang.String"/>
+	<field name="id_lista_precio" class="java.lang.Integer"/>
+	<field name="id_prioridad" class="java.lang.Integer"/>
+	<field name="comentario" class="java.lang.String"/>
+	<field name="total_descuento" class="java.math.BigDecimal"/>
+	<field name="total_recargo" class="java.math.BigDecimal"/>
+	<field name="total_general" class="java.math.BigDecimal"/>
+	<field name="totalneto" class="java.math.BigDecimal"/>
+	<field name="denominacionCliente" class="java.lang.String"/>
+	<field name="denominacionPrioridad" class="java.lang.String"/>
+	<field name="denominacionListaPrecio" class="java.lang.String"/>
+	<field name="id_comprobante" class="java.lang.Integer"/>
+	<field name="id_pago" class="java.lang.Integer"/>
+	<field name="telefono" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="estado" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="93" splitType="Stretch">
+			<rectangle>
+				<reportElement x="255" y="71" width="125" height="16" uuid="ae8445cc-87f9-487d-9980-6298df04d3b6"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="255" y="62" width="125" height="9" backcolor="#FFFFEB" uuid="5782fc50-f167-4d5a-aada-e20400be1cf4"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="10">
+				<reportElement x="255" y="1" width="125" height="51" uuid="92ab23c9-f63a-452e-82ca-a182718c7084"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="283" y="62" width="72" height="9" uuid="d1f79a61-842a-44e7-b4e2-121163e3d452"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[HORARIO DE ATENCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="65" y="78" width="63" height="8" uuid="36b50c43-4cbd-4ae0-ad7b-33fc044ba4ee"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TELF.: (511) 215-9700]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="286" y="34" width="9" height="11" uuid="13eec589-76e6-47e4-80eb-8a938b7f3108"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="19" width="102" height="11" uuid="c4ae140d-f022-40ba-8332-8874bdbd6255"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[GUIA DE RECEPCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="59" width="119" height="11" uuid="b0b6c66b-349a-4ad2-9f5f-64330ed499e9"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CORPORACIÓN EL GOLF S. A.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="297" y="34" width="58" height="11" uuid="403aec0d-0c9e-481d-9eb2-169db2732825"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_guia}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="71" width="41" height="8" uuid="24f16deb-a89a-432d-a8cd-1304fc24e6a4"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[Lunes a Viernes ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="259" y="78" width="57" height="8" uuid="08dd6035-f636-42d5-a37e-5b0f39b1387a"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[08:00 a.m. A 06:30 p.m.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="70" width="182" height="8" uuid="8806fa57-403b-45e3-8913-9596f34e303a"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CALLE LOS EUCALIPTOS 555 SAN ISIDRO LIMA - LIMA - PERÚ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="5" width="89" height="11" uuid="f1417ead-2d41-40bf-9163-f9d0f07cb216"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[R.U.C. N° 20136957253]]></text>
+			</staticText>
+			<image>
+				<reportElement x="36" y="14" width="121" height="42" uuid="10f5f127-f036-4182-ac1e-794b3e32248d"/>
+				<imageExpression><![CDATA[$P{P_IMAGE_PATH}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="334" y="71" width="35" height="8" uuid="0a838518-3b95-463d-9e0e-671bc34c46a2"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[Sábado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="78" width="57" height="8" uuid="2e6538d1-62d0-4928-81a1-53ec54591264"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[08:00 a.m. A 02:00 p.m.]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="46" splitType="Stretch">
+			<rectangle radius="4">
+				<reportElement x="0" y="3" width="381" height="38" uuid="0b13ea32-f127-4a4e-9a48-a4f41fefdd3e"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="16" y="30" width="50" height="10" uuid="84b3c956-ab26-4220-806e-280b55d21d6a"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[TELEFONO	:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="18" width="50" height="10" uuid="16819c4c-7d35-4511-9b93-4cd732188dc9"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[DIRECCIÓN	:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="6" width="50" height="10" uuid="8522bab2-c5d5-4af5-b142-4e4e0a85b69b"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[CLIENTE	:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="62" y="6" width="180" height="10" uuid="194550a2-da1e-4de0-84c2-840d0dae57ad"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacionCliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="62" y="18" width="180" height="10" uuid="f6818e55-194d-481f-aff8-890397efa909"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="62" y="30" width="100" height="10" uuid="06110b2f-f487-4394-a119-5ced157338e4"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{telefono}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="255" y="6" width="60" height="10" uuid="6aabdff8-4d05-4132-a611-2693739caf32"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EMISIÓN:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="18" width="60" height="10" uuid="67d3b385-34ec-4032-a351-e98341de458e"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[FECHA COMPROM.:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="324" y="6" width="52" height="10" uuid="29524005-4939-42d4-a281-f34855421bda"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_guia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="324" y="18" width="52" height="10" uuid="4362b2c9-1dee-4408-889d-df6c91c2cada"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_comprometida}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="255" y="30" width="121" height="10" uuid="74a25f58-f365-4ef7-bead-d9311557df37"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{comentario}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="9" splitType="Stretch">
+			<rectangle radius="2">
+				<reportElement x="0" y="0" width="380" height="9" uuid="67d0ebf1-154b-4b41-82e0-4eefa2f69282"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="105" y="0" width="48" height="8" uuid="a87256ae-40a5-43c7-858b-255b5d6ff852"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[DENOMINACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="8" y="0" width="22" height="8" uuid="fd9e84db-50f8-45ee-b234-5c4b8d2a4048"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[PIEZAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="0" width="45" height="8" uuid="a30bf902-fdd7-420b-8e8f-2e3cebafb1e6"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="334" y="0" width="42" height="8" uuid="885e6c75-bc65-42b2-bd50-27ce9f8a3281"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[IMPORTE (S/)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="333" splitType="Stretch">
+			<rectangle radius="2">
+				<reportElement x="0" y="0" width="380" height="300" uuid="9289daae-a491-4528-aea9-c271462df678"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="11" y="308" width="358" height="17" uuid="38802bc1-f6bf-45db-844e-522f40aace05"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[Pérdida o deterioro se indemnizará de acuerdo a la ley R. S. 2822, según la cual también se procederá a rematar las prendas pasados los 30 días. La lavandería no se responsabiliza por deterioro de botones y malos tintes de las prendas.]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="331" width="381" height="1" uuid="4e92f77c-3495-4681-9de5-b47492ec5f03"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<subreport>
+				<reportElement x="1" y="2" width="200" height="279" uuid="94d86a3e-20fd-4066-9aaa-a7c9bf794e7b"/>
+				<subreportParameter name="P_ID_GUIA_PADRE">
+					<subreportParameterExpression><![CDATA[$P{P_ID_GUIA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{P_SUBREPORT_PATH}+"\\det_guia_lav.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="246" y="281" width="69" height="10" uuid="2e236289-ed78-46c3-bf50-2785788ff9f3"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[IMPORTE A PAGAR S/:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="316" y="281" width="52" height="10" uuid="00840849-6b4b-45d7-801d-335fc66f35ec"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{totalneto}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="319" y="275" width="50" height="1" uuid="406a72b2-9d05-4107-993c-2f5ede9db5d7"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+	<summary>
+		<band height="66" splitType="Stretch">
+			<staticText>
+				<reportElement x="7" y="0" width="180" height="66" uuid="e89af6e2-69f8-4f42-b3c2-c1f94eb6e322"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Consolas" size="4" isBold="false"/>
+				</textElement>
+				<text><![CDATA[RECOMENDACIONES
+   • Si sus prendas tienen adornos o botones delicados, deben sacarlas.
+   • No guardar ropa de una temporada a otra sin antes haberlas lavado.
+   • Las prendas blancas o de color no deben ser objeto de abuso en cuanto a ensuciarse excesivamente.
+   • Sírvase revisar sus prendas antes de mandarlas a la lavandería.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="193" y="0" width="180" height="66" uuid="0dc72f3c-286e-4eda-8cf2-e274ac4d5bbc"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Consolas" size="4"/>
+				</textElement>
+				<text><![CDATA[CONDICIONES
+La sola recepción del presente recibo implica la aceptación de las condiciones siguientes:
+   • No nos responsabilizamos por prendas que destiñan por malos tintes: por las prendas o adornos que no resistan en lavado o planchado: por las prendas que se deterioren debido a estar demasiado usados o por teñidos y confecciones defectuosas.
+   • No hay lugar a reclamo una vez retirada la prenda.
+   • La indemnización por la ropa perdida o malograda se reconocerá hasta 7 veces el valor del lavado.
+   • El pazo máximo para retirar prendas es de 30 días después de entregada a la lavandería, vencido el plazo se donará a instituciones de caridad.
+   • No nos responsabilizamos por dinero u objetos de valor dejados en las prendas.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="7" y="37" width="180" height="17" uuid="4899331a-e749-42eb-b329-360407885f16"/>
+				<textElement>
+					<font fontName="Consolas" size="4"/>
+				</textElement>
+				<text><![CDATA[IMPORTANTE
+Las prendas no recogidas dentro de 30 días serán reajustadas de acuerdo a la lista actual.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

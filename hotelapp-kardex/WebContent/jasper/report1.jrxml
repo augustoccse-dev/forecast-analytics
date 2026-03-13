@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report1" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="34c7d678-85ab-452e-b2db-00922f6d2755">
+	<property name="ireport.zoom" value="1.7715610000000013"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="P_IMAGE_PATH" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select i.codigo,i.denominacion,i.unidad,l.denominacion linea,sl.denominacion sub_linea,i.nombre_inventario,a.denominacion almacen_inventario,i.fecha_inventario
+from dbo.inventario i
+INNER JOIN dbo.almacen a ON (a.codigo=i.almacen_inventario)
+INNER JOIN dbo.linea l ON (i.linea=l.codigo)
+INNER JOIN dbo.sublinea sl ON (i.linea=sl.codigo_linea AND i.sublinea=sl.codigo)
+ORDER BY i.orden ASC]]>
+	</queryString>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="denominacion" class="java.lang.String"/>
+	<field name="unidad" class="java.lang.String"/>
+	<field name="linea" class="java.lang.String"/>
+	<field name="sub_linea" class="java.lang.String"/>
+	<field name="nombre_inventario" class="java.lang.String"/>
+	<field name="almacen_inventario" class="java.lang.String"/>
+	<field name="fecha_inventario" class="java.lang.String"/>
+	<group name="linea" isStartNewPage="true">
+		<groupExpression><![CDATA[$F{linea}]]></groupExpression>
+		<groupHeader>
+			<band height="13">
+				<textField>
+					<reportElement x="0" y="0" width="555" height="13" uuid="62aec964-85ab-427e-807f-f314ef48f515"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{linea}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="sub_linea">
+		<groupExpression><![CDATA[$F{sub_linea}]]></groupExpression>
+		<groupHeader>
+			<band height="13">
+				<textField>
+					<reportElement x="5" y="0" width="522" height="13" uuid="644283f8-793d-477a-90b3-e4d7ce86ef87"/>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{sub_linea}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="68" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="35" width="47" height="11" uuid="2c807008-430c-412b-b51f-a8fb22f78bca"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Empresa:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="48" width="47" height="11" uuid="e5c9e17f-4cd8-4ca5-b306-6b1ab9e0fc77"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DatCorp:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="47" y="35" width="137" height="11" uuid="2ea84849-eeed-4e0f-9dac-11b8617055ce"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[001 - CORPORACION EL GOLF SA.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="47" y="48" width="137" height="11" uuid="3372217b-9a91-47fd-bb71-653b2af01f13"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[DatCorp Inventarios]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="184" y="48" width="76" height="11" uuid="5573a53a-c662-4372-9bcc-baa0ead7ed1f"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Almacen:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="184" y="35" width="76" height="11" uuid="cc7586c8-137a-401d-a510-3dd2963155c1"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Inventario Fisico:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="406" y="48" width="76" height="11" uuid="07018e0d-481e-495c-a900-498184faeadb"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Inv. Fis.:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="260" y="35" width="295" height="11" uuid="fe583f2c-c158-470d-abdc-4c6eccf8442b"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_inventario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="48" width="146" height="11" uuid="ed301103-e485-4e93-aa31-f59b3b44f8cf"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{almacen_inventario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="482" y="48" width="73" height="11" uuid="b5de6853-45f6-46c4-8bfa-4e42fe98f9a3"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_inventario}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="515" y="11" width="37" height="11" uuid="f9d90642-c4ea-40ce-a0bd-ed4f2c0e2b87"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField pattern="h.mm a">
+				<reportElement x="515" y="23" width="37" height="11" uuid="f45ff686-b743-4ab0-93a2-6308e58d7273"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="486" y="0" width="30" height="11" uuid="b88ba97e-df91-458c-9a9e-f53e4bae3e54"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="486" y="11" width="30" height="11" uuid="494b6cd8-55aa-49bf-9122-d40dd3160811"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="486" y="23" width="30" height="11" uuid="9fee7947-3d04-4c92-a499-fdf1e2228484"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Hora:]]></text>
+			</staticText>
+			<image>
+				<reportElement x="2" y="1" width="88" height="35" uuid="3ea99d5d-fd4f-4904-b04f-f8f9bac57891"/>
+				<imageExpression><![CDATA[$P{P_IMAGE_PATH}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="521" y="0" width="21" height="11" uuid="9e17a936-e885-4ed6-8f55-69f54a499792"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="542" y="0" width="10" height="11" uuid="c4aebec9-f7b5-4778-aa00-bb0ce9f8ce82"/>
+				<textElement textAlignment="Right">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="13" splitType="Stretch">
+			<staticText>
+				<reportElement x="5" y="0" width="80" height="13" uuid="fa2be047-5df4-4cb0-afaa-28402b385de6"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cód. Artículo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="85" y="0" width="338" height="13" uuid="b0c3adf3-3d33-4692-97a4-fa803369b938"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Descripción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="423" y="0" width="59" height="13" uuid="e9a86cee-ce70-4937-8de8-e2be236271ba"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Unidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="482" y="0" width="59" height="13" uuid="c1fde510-6bd0-4c48-a21a-6c351870cdc6"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Conteo]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField>
+				<reportElement x="5" y="8" width="80" height="13" uuid="84a87e8a-ac89-4c03-b1bd-869af2e4a845"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="85" y="8" width="338" height="13" uuid="0d7381d2-9b7e-499e-80ec-5b00dc8aae3a"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="423" y="8" width="59" height="13" uuid="cc9aa198-f08e-4988-83f0-7ddcd9171f19"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unidad}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="482" y="8" width="59" height="13" uuid="f64d3b69-3978-4fad-917c-e62921bdbf00"/>
+				<textElement>
+					<font isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[.                  .]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="150" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

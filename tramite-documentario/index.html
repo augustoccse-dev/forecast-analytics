@@ -1,0 +1,737 @@
+<!DOCTYPE html><!--[if IE]>  <html class="ie"> <![endif]-->
+<html>
+	<head>
+		<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<link rel="stylesheet" href="base.min.css"/>
+<link rel="stylesheet" href="fancy.min.css"/>
+<link rel="stylesheet" href="main.css"/>
+
+	<title>Sistema de recaudación tributaria municipal Perú</title>
+	<meta name="description" content="Sistema de recaudación tributaria municipal Perú"/>
+	<meta name="keywords" content="java,spring,jee,tomcat,aws,amazon,web,services,deploy,desarrollo,despliegue,curso,taller,manual,libro,ebook,fuentes,descargar,demo,sistema,software,recaudacion,tributaria,municipal,peru,arbitrios,predial"/>
+	<meta name="author" content="Fox Mulder" />
+	<meta name="copyright" content="Fox Mulder Corp." />
+	<link rel="canonical" href="https://operapmscode.com/recaudacion-tributaria-municipal-peru"/>
+	<meta name="robots" content="index"/>
+	<meta name="robots" content="follow"/>
+	
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4B7FR6WT5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H4B7FR6WT5');
+</script>
+		<link rel="stylesheet" type="text/css" href="index_files/style.css" />
+	</head>
+	<body>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_02.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_02.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:27.5084em;top:50.4584em;"><span class="stl_07 stl_08 stl_09" style="word-spacing:0.0075em;">MANUAL DE USUARIO &nbsp;</span></div>
+					<div class="stl_01" style="left:15.5405em;top:53.6314em;"><span class="stl_07 stl_08 stl_10" style="word-spacing:0.0089em;">MÓDULO DE TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+					<div class="stl_01" style="left:20.6272em;top:65.1344em;"><a href="mailto:srtm.peru@gmail.com" target="_blank"><span class="stl_11 stl_08 stl_12">srtm.peru@gmail.com &nbsp;</span></a></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_03.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_03.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:23.2509em;top:9.0338em;"><span class="stl_15 stl_16 stl_17">INDICE &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:14.8059em;"><span class="stl_18 stl_08 stl_19" style="word-spacing:0.98em;">1. INTRODUCCIÓN &nbsp;</span></div>
+					<div class="stl_01" style="left:42.0545em;top:14.8059em;"><span class="stl_18 stl_08 stl_20">4</span></div>
+					<div class="stl_01" style="left:41.9982em;top:16.5927em;"><span class="stl_11 stl_08 stl_20">4</span></div>
+					<div class="stl_01" style="left:41.9982em;top:18.3795em;"><span class="stl_11 stl_08 stl_20">4</span></div>
+					<div class="stl_01" style="left:8.025em;top:16.5927em;"><span class="stl_11 stl_08 stl_21" style="word-spacing:1.2616em;">1.1. Propósito &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:18.3795em;"><span class="stl_11 stl_08 stl_19" style="word-spacing:1.2587em;">1.2. Alcance &nbsp;</span></div>
+					<div class="stl_01" style="left:8.025em;top:20.1664em;"><span class="stl_11 stl_08 stl_22" style="word-spacing:1.2596em;">1.3. Generalidades &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:20.1664em;"><span class="stl_11 stl_08 stl_20">5</span></div>
+					<div class="stl_01" style="left:41.9982em;top:21.4532em;"><span class="stl_11 stl_08 stl_20">5</span></div>
+					<div class="stl_01" style="left:41.9982em;top:22.74em;"><span class="stl_11 stl_08 stl_20">6</span></div>
+					<div class="stl_01" style="left:8.9em;top:21.4532em;"><span class="stl_11 stl_08 stl_23">1.3.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:22.74em;"><span class="stl_11 stl_08 stl_23">1.3.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:21.4532em;"><span class="stl_11 stl_08 stl_23">Login &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:22.74em;"><span class="stl_11 stl_08 stl_24" style="word-spacing:0.0058em;">Pantalla Principal &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:25.0268em;"><span class="stl_18 stl_08 stl_25" style="word-spacing:0.982em;">2. FUNCIONALIDAD</span><span class="stl_18 stl_08 stl_20" style="word-spacing:0.0016em;">&nbsp;</span><span class="stl_18 stl_08 stl_26" style="word-spacing:0.0027em;">DEL SISTEMA &nbsp;</span></div>
+					<div class="stl_01" style="left:42.0545em;top:25.0268em;"><span class="stl_18 stl_08 stl_20">7</span></div>
+					<div class="stl_01" style="left:8.025em;top:26.8137em;"><span class="stl_11 stl_08 stl_17" style="word-spacing:1.257em;">2.1. Mesa</span><span class="stl_11 stl_08 stl_20" style="word-spacing:-0.0001em;">&nbsp;</span><span class="stl_11 stl_08 stl_27" style="word-spacing:0.0109em;">de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:26.8137em;"><span class="stl_11 stl_08 stl_20">8</span></div>
+					<div class="stl_01" style="left:41.9982em;top:28.1005em;"><span class="stl_11 stl_08 stl_20">8</span></div>
+					<div class="stl_01" style="left:8.9em;top:28.1005em;"><span class="stl_11 stl_08 stl_23">2.1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:28.1005em;"><span class="stl_11 stl_08 stl_21" style="word-spacing:0.0049em;">Ingreso de Nuevo Expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:9.8375em;top:29.3873em;"><span class="stl_11 stl_08 stl_23">2.1.1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:9.8375em;top:30.6741em;"><span class="stl_11 stl_08 stl_23">2.1.1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:9.8375em;top:31.961em;"><span class="stl_11 stl_08 stl_23">2.1.1.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4em;top:29.3873em;"><span class="stl_11 stl_08 stl_28" style="word-spacing:0.0106em;">Expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4em;top:30.6741em;"><span class="stl_11 stl_08 stl_29" style="word-spacing:0.01em;">Expediente No Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4em;top:31.961em;"><span class="stl_11 stl_08 stl_30" style="word-spacing:0.0057em;">Expediente Otros &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:29.3873em;"><span class="stl_11 stl_08 stl_20">9</span></div>
+					<div class="stl_01" style="left:41.534em;top:30.6741em;"><span class="stl_11 stl_08 stl_17">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:31.961em;"><span class="stl_11 stl_08 stl_17">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:33.2478em;"><span class="stl_11 stl_08 stl_17">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:8.9em;top:33.2478em;"><span class="stl_11 stl_08 stl_23">2.1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:12.5875em;top:33.2478em;"><span class="stl_11 stl_08 stl_31" style="word-spacing:0.0024em;">Búsqueda de Expedientes &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_32 stl_33 stl_20">2</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_04.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_04.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.2991em;top:8.0543em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0002em;">INDICE DE FIGURAS &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:12.207em;"><span class="stl_11 stl_08 stl_23" style="word-spacing:0.0002em;">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:13.4938em;"><span class="stl_11 stl_08 stl_36" style="word-spacing:0.0043em;">Fig. 2: Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:12.207em;"><span class="stl_11 stl_08 stl_20">5</span></div>
+					<div class="stl_01" style="left:41.9982em;top:13.4938em;"><span class="stl_11 stl_08 stl_20">5</span></div>
+					<div class="stl_01" style="left:7.0875em;top:14.7807em;"><span class="stl_11 stl_08 stl_21" style="word-spacing:0.005em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:16.0675em;"><span class="stl_11 stl_08 stl_26" style="word-spacing:0.0029em;">Fig. 4 Módulos del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:14.7807em;"><span class="stl_11 stl_08 stl_20">6</span></div>
+					<div class="stl_01" style="left:41.9982em;top:16.0675em;"><span class="stl_11 stl_08 stl_20">7</span></div>
+					<div class="stl_01" style="left:7.0875em;top:17.3543em;"><span class="stl_11 stl_08 stl_30" style="word-spacing:0.0057em;">Fig. 5 Funcionalidades del Módulo de Trámite Documentario &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:18.6411em;"><span class="stl_11 stl_08 stl_21" style="word-spacing:0.005em;">Fig. 6: Bandeja de Entrada Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:19.928em;"><span class="stl_11 stl_08 stl_24" style="word-spacing:0.006em;">Fig. 7: Nuevo expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:17.3543em;"><span class="stl_11 stl_08 stl_20">8</span></div>
+					<div class="stl_01" style="left:41.9982em;top:18.6411em;"><span class="stl_11 stl_08 stl_20">8</span></div>
+					<div class="stl_01" style="left:41.9982em;top:19.928em;"><span class="stl_11 stl_08 stl_20">8</span></div>
+					<div class="stl_01" style="left:7.0875em;top:21.2148em;"><span class="stl_11 stl_08 stl_37" style="word-spacing:0.0078em;">Fig. 8: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:41.9982em;top:21.2148em;"><span class="stl_11 stl_08 stl_20">9</span></div>
+					<div class="stl_01" style="left:7.0875em;top:22.5016em;"><span class="stl_11 stl_08 stl_38" style="word-spacing:0.0104em;">Fig. 9: Registro de expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:23.7884em;"><span class="stl_11 stl_08 stl_39" style="word-spacing:0.0055em;">Fig. 10: Buscar contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:22.5016em;"><span class="stl_11 stl_08 stl_17">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:23.7884em;"><span class="stl_11 stl_08 stl_17">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:25.0753em;"><span class="stl_11 stl_08 stl_17">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:26.3621em;"><span class="stl_11 stl_08 stl_17">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:27.6489em;"><span class="stl_11 stl_08 stl_17">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:28.9357em;"><span class="stl_11 stl_08 stl_17">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:30.2226em;"><span class="stl_11 stl_08 stl_17">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:31.5094em;"><span class="stl_11 stl_08 stl_17">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:32.7962em;"><span class="stl_11 stl_08 stl_17">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:34.083em;"><span class="stl_11 stl_08 stl_17">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:35.3699em;"><span class="stl_11 stl_08 stl_17">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:36.6567em;"><span class="stl_11 stl_08 stl_17">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:37.9435em;"><span class="stl_11 stl_08 stl_17">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:39.2303em;"><span class="stl_11 stl_08 stl_17">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:40.5172em;"><span class="stl_11 stl_08 stl_17">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:41.804em;"><span class="stl_11 stl_08 stl_17">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:43.0908em;"><span class="stl_11 stl_08 stl_17">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:44.3776em;"><span class="stl_11 stl_08 stl_17">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:45.6645em;"><span class="stl_11 stl_08 stl_17">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:46.9513em;"><span class="stl_11 stl_08 stl_17">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:48.2381em;"><span class="stl_11 stl_08 stl_17">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:41.534em;top:49.5249em;"><span class="stl_11 stl_08 stl_17">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:25.0753em;"><span class="stl_11 stl_08 stl_37" style="word-spacing:0.0078em;">Fig. 11: Registro expediente – Datos Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:26.3621em;"><span class="stl_11 stl_08 stl_40" style="word-spacing:0.0063em;">Fig. 12: Registro expediente – Relacionados &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:27.6489em;"><span class="stl_11 stl_08 stl_40" style="word-spacing:0.0063em;">Fig. 13: Registro expediente – Relacionados &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:28.9357em;"><span class="stl_11 stl_08 stl_41" style="word-spacing:0.0095em;">Fig. 14: Registro expediente – Datos Representante &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:30.2226em;"><span class="stl_11 stl_08 stl_41" style="word-spacing:0.0095em;">Fig. 15: Registro expediente – Datos Representante &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:31.5094em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0073em;">Fig. 16: Registro expediente - Requisitos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:32.7962em;"><span class="stl_11 stl_08 stl_35" style="word-spacing:0.0083em;">Fig. 17: Registro expediente – Documentos Anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:34.083em;"><span class="stl_11 stl_08 stl_42" style="word-spacing:0.0081em;">Fig. 18: Registro de expediente – Documentos Anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:35.3699em;"><span class="stl_11 stl_08 stl_39" style="word-spacing:0.0055em;">Fig. 19: Registro de expediente - Observaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:36.6567em;"><span class="stl_11 stl_08 stl_40" style="word-spacing:0.0063em;">Fig. 20: Registro de expediente - Derivación &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:37.9435em;"><span class="stl_11 stl_08 stl_29" style="word-spacing:0.0101em;">Fig. 21: Registro de expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:39.2303em;"><span class="stl_11 stl_08 stl_43" style="word-spacing:0.0098em;">Fig. 22: Registro de expediente No Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:40.5172em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0075em;">Fig. 23: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:41.804em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0075em;">Fig. 24: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:43.0908em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0075em;">Fig. 25: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:44.3776em;"><span class="stl_11 stl_08 stl_44" style="word-spacing:0.0068em;">Fig. 26: Documentos anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:45.6645em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0075em;">Fig. 27: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:46.9513em;"><span class="stl_11 stl_08 stl_09" style="word-spacing:0.0075em;">Fig. 28: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:48.2381em;"><span class="stl_11 stl_08 stl_36" style="word-spacing:0.0043em;">Fig. 29: Resultado de búsqueda de expedientes &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:49.5249em;"><span class="stl_11 stl_08 stl_45" style="word-spacing:0.0048em;">Fig. 30: Bandeja de Entrada Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7962em;"><span class="stl_32 stl_33 stl_20">3</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_05.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_05.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.025em;top:9.221em;"><span class="stl_15 stl_16 stl_46" style="word-spacing:0.8668em;">1. INTRODUCCIÓN &nbsp;</span></div>
+					<div class="stl_01" style="left:10.0875em;top:12.5533em;"><span class="stl_15 stl_16 stl_23">1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.0875em;top:12.5533em;"><span class="stl_15 stl_16 stl_17">Propósito &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:15.8857em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1706em;">El presente documento dará una visión específica del funcionamiento &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:17.0979em;"><span class="stl_47 stl_16 stl_48" style="word-spacing:-0.0015em;">del Módulo de Trámite Documentario. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:19.1434em;"><span class="stl_47 stl_16 stl_23">Objetivos: &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:21.1889em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">-Orientar al usuario para el correcto uso del sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:10.0875em;top:24.4466em;"><span class="stl_15 stl_16 stl_23">1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:13.0875em;top:24.4466em;"><span class="stl_15 stl_16 stl_17">Alcance &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:27.779em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2232em;">Este documento aplica a la cobertura de los servicios que brinda el &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:28.9912em;"><span class="stl_47 stl_16 stl_49" style="word-spacing:0.6251em;">Sistema de Información para Gestión Tributaria (Sistema) para &nbsp;</span></div>
+					<div class="stl_01" style="left:13.025em;top:30.2034em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">operaciones de trámite documentario requeridos en el sistema. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">4</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_08.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_08.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:10.0875em;top:5.9342em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:1.3286em;">1.3. Generalidades &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:9.2665em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0512em;">La presente información que contiene este documento está sujeta &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:10.4787em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">a proporcionar vistas generales y específicas. &nbsp;</span></div>
+					<div class="stl_01" style="left:11.5875em;top:12.5242em;"><span class="stl_15 stl_16 stl_23" style="word-spacing:0.4952em;">1.3.1. Login &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:13.7364em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.4178em;">El usuario debe identificarse para poder acceder al sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:14.9486em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">ingresando su usuario y contraseña. </span><span class="stl_50 stl_16 stl_51" style="word-spacing:0.0279em;">(Ver. Fig. 1) &nbsp;</span></div>
+					<div class="stl_01" style="left:22.9666em;top:29.4584em;"><span class="stl_52 stl_08 stl_20">Fig. 1: Login &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:31.2233em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0137em;">La siguiente pantalla se presenta al no ingresar los datos correctos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.5875em;top:32.4355em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">para el acceso al sistema, </span><span class="stl_50 stl_16 stl_51" style="word-spacing:0.0279em;">(Ver. Fig. 2) &nbsp;</span></div>
+					<div class="stl_01" style="left:21.9606em;top:50.8637em;"><span class="stl_52 stl_08 stl_53" style="word-spacing:0.0042em;">Fig. 2: Login Failed &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:52.6287em;"><span class="stl_15 stl_16 stl_23" style="word-spacing:0.4952em;">1.3.2. Pantalla</span><span class="stl_15 stl_16 stl_20" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_15 stl_16 stl_17">Principal &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:55.0789em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2217em;">A continuación se muestra la pantalla principal del sistema, &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:56.2911em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.1536em;">dentro del cual se encuentran diversas opciones como: </span><span class="stl_50 stl_16 stl_54">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.775em;top:57.5033em;"><span class="stl_50 stl_16 stl_23" style="word-spacing:0.0003em;">Fig. 3) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:59.7375em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:60.9809em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:62.2242em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:59.7375em;"><span class="stl_47 stl_16 stl_55">Tributación. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:60.9809em;"><span class="stl_47 stl_16 stl_23">Fiscalización. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:62.2242em;"><span class="stl_47 stl_16 stl_17">Papeletas. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">5</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_10.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_10.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4625em;top:5.9342em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:7.1775em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:8.4209em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:9.6643em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:10.9077em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:17.4625em;top:12.151em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:19.0875em;top:5.9342em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">Procesos Contenciosos y no Contenciosos &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:7.1775em;"><span class="stl_47 stl_16 stl_17">Caja &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:8.4209em;z-index:125;"><span class="stl_47 stl_16 stl_23" style="word-spacing:-0.009em;">Administración de </span><span class="stl_47 stl_16 stl_56">T</span><span class="stl_47 stl_16 stl_17">a</span><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">blas y Parámetros &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:9.6643em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">Control y cobranza. &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:10.9077em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">Consultas y Reportes &nbsp;</span></div>
+					<div class="stl_01" style="left:19.0875em;top:12.151em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0001em;">Cobranza Coactiva &nbsp;</span></div>
+					<div class="stl_01" style="left:19.2327em;top:48.4657em;"><span class="stl_52 stl_08 stl_57" style="word-spacing:0.0046em;">Fig. 3: Pantalla Principal del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:10.025em;top:53.5175em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.8667em;">2. FUNCIONALIDAD</span><span class="stl_15 stl_16 stl_20" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_15 stl_16 stl_46" style="word-spacing:-0.0178em;">DEL SISTEMA &nbsp;</span></div>
+					<div class="stl_01" style="left:10.3375em;top:56.8499em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:11.8375em;top:56.8499em;"><span class="stl_47 stl_16 stl_19" style="word-spacing:0.4109em;">Para ingresar al módulo Trámite Documentario ingresar a la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:11.8375em;top:58.0621em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1819em;">Procesos Contenciosos y no Contenciosos de la pantalla principal. </span><span class="stl_50 stl_16 stl_54">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:11.8375em;top:59.2743em;"><span class="stl_50 stl_16 stl_23" style="word-spacing:0.0003em;">Fig. 4) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">6</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_12.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_12.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.6555em;top:43.1038em;"><span class="stl_52 stl_08 stl_58" style="word-spacing:0.0028em;">Fig. 4 Módulos del Sistema &nbsp;</span></div>
+					<div class="stl_01" style="left:10.3375em;top:48.9598em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:11.8375em;top:48.9598em;"><span class="stl_47 stl_16 stl_19" style="word-spacing:1.0149em;">El módulo de Trámite Documentario contiene las siguientes &nbsp;</span></div>
+					<div class="stl_01" style="left:11.8375em;top:50.172em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">funcionalidades </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 5)</span><span class="stl_47 stl_16 stl_59" style="word-spacing:0.0248em;">: &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:52.7536em;"><span class="stl_60 stl_61 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:54.6198em;"><span class="stl_60 stl_61 stl_20">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:52.9035em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:54.7698em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0001em;">Bandeja de Entrada &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">7</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_16.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_16.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4439em;top:14.4609em;"><span class="stl_52 stl_08 stl_62" style="word-spacing:0.005em;">Fig. 5 Funcionalidades del Módulo de Trámite Documentario &nbsp;</span></div>
+					<div class="stl_01" style="left:12.4em;top:18.346em;"><span class="stl_15 stl_16 stl_23">2.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.4em;top:18.346em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0002em;">Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.6037em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.6037em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.5456em;">Seleccionar la opción Mesa de Partes para registrar los &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.816em;"><span class="stl_47 stl_16 stl_22" style="word-spacing:0.0029em;">expedientes que son recibidos por mesa de partes. (Ver fig. 6) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.2936em;top:32.5758em;"><span class="stl_52 stl_08 stl_36" style="word-spacing:0.0048em;">Fig. 6: Bandeja de Entrada Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:36.7195em;"><span class="stl_15 stl_16 stl_23" style="word-spacing:0.4952em;">2.1.1. Ingreso</span><span class="stl_15 stl_16 stl_20" style="word-spacing:-0.0003em;">&nbsp;</span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0002em;">de Nuevo Expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.9403em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.9403em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2302em;">En la parte izquierda del formulario de búsqueda </span><span class="stl_63 stl_16 stl_17" style="word-spacing:0.2047em;">Bandeja de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.1524em;"><span class="stl_63 stl_16 stl_17" style="word-spacing:0.5456em;">entrada Mesa de Partes </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.5456em;">se visualiza el botón </span><span class="stl_15 stl_16 stl_17">“Nuevo”</span><span class="stl_47 stl_16 stl_17">. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.3646em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.7015em;">Seleccionar esta opción para poder ingresar un nuevo &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.5768em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0003em;">expediente. </span><span class="stl_50 stl_16 stl_64" style="word-spacing:0.016em;">(Ver fig. 7) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.9631em;top:53.1917em;"><span class="stl_52 stl_08 stl_39" style="word-spacing:0.006em;">Fig. 7: Nuevo expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:58.5931em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.5931em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0807em;">En la parte inferior se mostrará el formulario para el registro del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.8053em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">nuevo expediente. </span><span class="stl_50 stl_16 stl_51" style="word-spacing:0.0279em;">(Ver. Fig. 8) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">8</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_18.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_18.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.229em;top:32.7913em;"><span class="stl_52 stl_08 stl_44" style="word-spacing:0.0072em;">Fig. 8: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:36.4915em;"><span class="stl_15 stl_16 stl_23">2.1.1.1. &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:36.4915em;"><span class="stl_15 stl_16 stl_40" style="word-spacing:0.0062em;">Expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:39.8239em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.8239em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1138em;">Seleccionar de la lista de Procedimientos el que corresponde a &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.0361em;"><span class="stl_47 stl_16 stl_49" style="word-spacing:0.0093em;">Tributario. Se mostrará el formulario y los campos relacionados a &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.2483em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">este procedimiento. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 9). &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_20">9</span></div>
+					<div class="stl_01" style="left:22.7798em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_20.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_20.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:18.6114em;top:31.0859em;"><span class="stl_52 stl_08 stl_65" style="word-spacing:0.0091em;">Fig. 9: Registro de expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:34.0631em;"><span class="stl_66 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:34.0631em;"><span class="stl_47 stl_16 stl_62" style="word-spacing:0.1408em;">Se debe seleccionar el Trámite a realizar, este puede contener &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.2752em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0513em;">un Documento trámite que también debe ser seleccionado. </span><span class="stl_50 stl_16 stl_54">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:36.4874em;"><span class="stl_50 stl_16 stl_23" style="word-spacing:0.0003em;">Fig. 9) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.9118em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:42.5484em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.9118em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1638em;">Es necesario agregar el número de folios (Nro. de Folios) que &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.124em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">contiene el expediente. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.5484em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1819em;">Al tratarse de un procedimiento tributario es necesario que se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.7606em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0758em;">relacione con un contribuyente, para ello se realiza la búsqueda &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.9727em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">seleccionando la opción “Buscar Contribuyente” </span><span class="stl_50 stl_16 stl_51" style="word-spacing:0.0279em;">(Ver. Fig. 9) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.3971em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.3971em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0547em;">Éste mostrará un panel para realizar la búsqueda con los </span><span class="stl_15 stl_16 stl_23">filtros &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.6093em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1161em;">y procesos ya conocidos, es decir ingresar en la parte superior &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.8215em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0087em;">los criterios de búsqueda, seleccionar el botón “Buscar” </span><span class="stl_50 stl_16 stl_67" style="word-spacing:0.0318em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.0337em;"><span class="stl_50 stl_16 stl_17">10) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:53.4581em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.4581em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0819em;">En la parte inferior nos mostrará los resultados de la búsqueda. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:54.6703em;"><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 10) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">10 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_24.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_24.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.3024em;top:18.6663em;"><span class="stl_52 stl_08 stl_36" style="word-spacing:0.0048em;">Fig. 10: Buscar contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:20.8839em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.8839em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1025em;">Al seleccionar al contribuyente haciendo clic en el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:40.9228em;top:20.8839em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0686em;">, de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.0961em;"><span class="stl_47 stl_16 stl_31" style="word-spacing:0.0229em;">la pantalla anterior, éste aparecerá en el formulario con los datos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.3082em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1365em;">requeridos y seleccionar si se quiere o no Retener datos. </span><span class="stl_50 stl_16 stl_54">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.5205em;"><span class="stl_50 stl_16 stl_68" style="word-spacing:0.03em;">Fig. 11) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:26.9449em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.9449em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.5542em;">Si se desea remover dichos datos, seleccionar el botón &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:28.157em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">“Quitar”. </span><span class="stl_50 stl_16 stl_69" style="word-spacing:0.0413em;">(Ver. Fig. 11) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.9472em;top:61.5219em;"><span class="stl_52 stl_08 stl_55" style="word-spacing:0.0074em;">Fig. 11: Registro expediente – Datos Contribuyente &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">11 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_28.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_28.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:7.1464em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:7.1464em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0172em;">Si el solicitante tiene valores relacionados, es posible ingresarlos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.3585em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">en la lista de “Relacionados”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 12) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.0964em;top:17.2234em;"><span class="stl_52 stl_08 stl_14" style="word-spacing:0.0056em;">Fig. 12: Registro expediente – Relacionados &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:20.9032em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.9032em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0685em;">Al seleccionar el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:27.3241em;top:20.9032em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0547em;">se muestra el formulario que permite &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.1154em;"><span class="stl_47 stl_16 stl_19" style="word-spacing:0.3916em;">registrar los documentos anexos, seleccionamos el Tipo de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.3275em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.023em;">documento e ingresamos el Número de documento y Número de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.5398em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">folios. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 13) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.9642em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1138em;">(*) Es necesario que seleccione la opción “Agregar” para poder &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:28.1763em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">registrar dicho documento. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 13) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.0964em;top:37.0411em;"><span class="stl_52 stl_08 stl_14" style="word-spacing:0.0056em;">Fig. 13: Registro expediente – Relacionados &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:40.0183em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.2914em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.0183em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0373em;">Si la persona que solicita no es el contribuyente mismo, se debe &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.2304em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.5457em;">hacer check en </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.5457em;">“Datos Representante”. </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.5114em;">Se habilitará el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:42.4427em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1365em;">formulario para el ingreso de los datos, es posible realizar una &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.6548em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.116em;">búsqueda de la persona o ingresar sus datos de forma directa. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:44.8671em;"><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 14) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.2914em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2242em;">Para realizar la búsqueda del representante seleccionamos el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.5035em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">botón </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0004em;">“Buscar”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 14) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">12 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_31.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_31.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:16.904em;top:26.6615em;"><span class="stl_52 stl_08 stl_42" style="word-spacing:0.0087em;">Fig. 14: Registro expediente – Datos Representante &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.5465em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0751em;">(*) Es posible copiar datos de contribuyente y utilizar dicha data &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.7588em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0153em;">para el representante, según se requiera, para ello marcamos un &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.9709em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">check </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">“Copiar datos del contribuyente”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 15) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.904em;top:53.2485em;"><span class="stl_52 stl_08 stl_42" style="word-spacing:0.0087em;">Fig. 15: Registro expediente – Datos Representante &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:56.2256em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.2256em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.2049em;">Según el </span><span class="stl_70 stl_16 stl_40" style="word-spacing:0.2685em;">Trámite </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1535em;">seleccionado, se mostrará los </span><span class="stl_15 stl_16 stl_17">“Requisitos” &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.4379em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1791em;">que contiene dicho trámite, se debe seleccionar los cumplidos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.65em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0294em;">por la persona solicitante. Adicionalmente puede ingresar alguna &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.8623em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0003em;">observación. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 16) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">13 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_37.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_37.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:18.6211em;top:14.5413em;"><span class="stl_52 stl_08 stl_71" style="word-spacing:0.0066em;">Fig. 16: Registro expediente - Requisitos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:16.3062em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:16.3062em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0257em;">Si el solicitante tiene otros documentos anexos no contemplados &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:17.5184em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.5834em;">en los Requisitos, es posible ingresarlos en la lista de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:18.7306em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">“Documentos Anexos”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 17) &nbsp;</span></div>
+					<div class="stl_01" style="left:16.9811em;top:27.3207em;"><span class="stl_52 stl_08 stl_72" style="word-spacing:0.0076em;">Fig. 17: Registro expediente – Documentos Anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:29.7883em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:29.7883em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0685em;">Al seleccionar el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:27.3241em;top:29.7883em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0547em;">se muestra el formulario que permite &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.0005em;"><span class="stl_47 stl_16 stl_19" style="word-spacing:0.3916em;">registrar los documentos anexos, seleccionamos el Tipo de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.2128em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.023em;">documento e ingresamos el Número de documento y Número de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.4249em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">folios. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 17) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.8493em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1138em;">(*) Es necesario que seleccione la opción “Agregar” para poder &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:37.0615em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">registrar dicho documento. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 17) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:39.4859em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:45.5468em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.4859em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0931em;">Si el documento que se desea registrar no estuviera en la lista, &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.6981em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.2501em;">puede ingresarlo como </span><span class="stl_63 stl_16 stl_17" style="word-spacing:0.2047em;">Documento Simple </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2047em;">y especificar en el &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.9102em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0854em;">Número de Documento o el cuadro de observaciones. </span><span class="stl_50 stl_16 stl_67" style="word-spacing:0.1em;">(Ver. Fig. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:43.1224em;"><span class="stl_50 stl_16 stl_17">18) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:45.5468em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.5262em;">Para eliminar un Documento ya agregado en Documento &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.7742em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0343em;">Anexos, es necesario primero seleccionar el ícono de editar &nbsp;</span></div>
+					<div class="stl_01" style="left:42.2499em;top:47.7742em;"><span class="stl_47 stl_16 stl_20">,</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.564em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2046em;">éste habilitará la opción con el ícono &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.7763em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">eliminar el registro. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 18) &nbsp;</span></div>
+					<div class="stl_01" style="left:34.2276em;top:49.564em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1365em;">(quitar) que permite &nbsp;</span></div>
+					<div class="stl_01" style="left:16.5063em;top:63.2245em;"><span class="stl_52 stl_08 stl_55" style="word-spacing:0.0074em;">Fig. 18: Registro de expediente – Documentos Anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">14 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_40.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_40.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:8.3585em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.3585em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1366em;">Si se requiere, se puede ingresar alguna </span><span class="stl_15 stl_16 stl_17">“Observación”</span><span class="stl_47 stl_16 stl_20" style="word-spacing:0.0678em;">. </span><span class="stl_50 stl_16 stl_54">(Ver. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:9.5707em;"><span class="stl_50 stl_16 stl_17" style="word-spacing:0.0003em;">Fig. 19) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.4793em;top:17.1231em;"><span class="stl_52 stl_08 stl_62" style="word-spacing:0.0051em;">Fig. 19: Registro de expediente - Observaciones &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:20.1001em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.1001em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0456em;">Es requerido seleccionar a quien será derivado dicho trámite, se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.3124em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">debe seleccionar el área a la cual corresponde. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 20) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.0951em;top:29.8022em;"><span class="stl_52 stl_08 stl_73" style="word-spacing:0.0058em;">Fig. 20: Registro de expediente - Derivación &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.7793em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.7793em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.3562em;">Para concluir con el proceso de ingreso de expediente, se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.9916em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">selecciona la opción </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">“Guardar Expediente”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 21) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">15 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_44.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_44.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:18.4214em;top:60.604em;"><span class="stl_52 stl_08 stl_35" style="word-spacing:0.0088em;">Fig. 21: Registro de expediente Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">16 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_46.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_46.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:8.0542em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:11.6909em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:8.0542em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1706em;">Si el proceso ha sido satisfactorio, se mostrará el mensaje de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:9.2666em;"><span class="stl_47 stl_16 stl_23">confirmación. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:11.6909em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2048em;">Al seleccionar </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.2047em;">“Aceptar” </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1773em;">se actualizará la lista de Resultados &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:12.903em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">con el expediente ingresado. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:16.9941em;"><span class="stl_15 stl_16 stl_23">2.1.1.2. &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:16.9941em;"><span class="stl_15 stl_16 stl_71" style="word-spacing:0.0059em;">Expediente No Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:20.2518em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:23.8884em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:20.2518em;"><span class="stl_47 stl_16 stl_74" style="word-spacing:0.5961em;">Para ingresar un expediente No Tributario, es necesario &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.4641em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">seleccionar dicho proceso en la lista de Procedimientos. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:23.8884em;"><span class="stl_47 stl_16 stl_36" style="word-spacing:0.1482em;">Al seleccionar, la lista de Trámites mostrará los relacionados a &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.1006em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">dichos expedientes. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 22) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.888em;top:53.26em;"><span class="stl_52 stl_08 stl_42" style="word-spacing:0.0085em;">Fig. 22: Registro de expediente No Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:56.2372em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:56.2372em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.1025em;">Se debe seleccionar el trámite correspondiente y el Documento &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:57.4494em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0003em;">relacionado. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 22) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:59.8737em;"><span class="stl_63 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:59.8737em;"><span class="stl_47 stl_16 stl_74" style="word-spacing:0.3808em;">El proceso restante es similar al Tributario mostrado en la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.0859em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">sección </span><span class="stl_63 stl_16 stl_24" style="word-spacing:0.0059em;">2.1.1.2. Expediente Tributario. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">17 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_48.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_48.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:15.3375em;top:7.9797em;"><span class="stl_15 stl_16 stl_23">2.1.1.3. &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:7.9797em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0002em;">Expediente Otros &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:11.312em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:16.1607em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:11.312em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.118em;">Si el documento que se desea ingresar por mesa de partes no &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:12.5243em;"><span class="stl_47 stl_16 stl_75" style="word-spacing:0.1322em;">corresponde a un proceso Tributario o No Tributario, se realiza &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:13.7364em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">con la elección del proceso “Otros”. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:16.1607em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2199em;">Al seleccionar el proceso Otros, se habilita el formulario para &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:17.373em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">ingresar la información </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0001em;">relacionada </span><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">a la misma. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 23) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.0389em;top:45.47em;"><span class="stl_52 stl_08 stl_40" style="word-spacing:0.0068em;">Fig. 23: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:49.3906em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:49.3906em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.128em;">En el campo “Referencia” se ingresa información resaltante del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:50.6027em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2643em;">documento que se está recibiendo. Es obligatorio ingresar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.815em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">cantidad de folios que contiene el expediente. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 24) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">18 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_51.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_51.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.0389em;top:21.224em;"><span class="stl_52 stl_08 stl_40" style="word-spacing:0.0068em;">Fig. 24: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:24.2011em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:30.2621em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:24.2011em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2388em;">Si el expediente estuviera relacionado a un contribuyente, se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:25.4133em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1365em;">puede realizar la búsqueda del mismo seleccionando la opción &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:26.6255em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0781em;">“Buscar Contribuyente” como ya se explicó anteriormente. Caso &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:27.8376em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">contrario puede dejarse este campo vacío. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 25) &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:30.2621em;"><span class="stl_47 stl_16 stl_26" style="word-spacing:0.3588em;">Para especificar quién realiza el trámite o el solicitador, es &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:31.4742em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.341em;">necesario ingresar los </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.3412em;">“Datos Representante”, </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.3069em;">de la forma &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.6864em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0em;">indicada en la sección </span><span class="stl_63 stl_16 stl_24" style="word-spacing:0.0059em;">2.1.1.1. Expediente Tributario. &nbsp;</span></div>
+					<div class="stl_01" style="left:20.0389em;top:58.8638em;"><span class="stl_52 stl_08 stl_40" style="word-spacing:0.0068em;">Fig. 25: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:60.6286em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:60.6286em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0513em;">El o los documentos recibidos son ingresados en </span><span class="stl_15 stl_16 stl_17">“Documentos &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.8409em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">Anexos” </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 26) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">19 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_54.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_54.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.967em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.4736em;top:14.5689em;"><span class="stl_52 stl_08 stl_39" style="word-spacing:0.0061em;">Fig. 26: Documentos anexos &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:17.5461em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:17.5461em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:1.0132em;">Se puede ingresar información extra en el campo &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:18.7583em;"><span class="stl_15 stl_16 stl_17">“Observaciones”</span><span class="stl_47 stl_16 stl_20" style="word-spacing:-0.0004em;">. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 27) &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:21.1827em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:21.1827em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0746em;">Es requerido ingresar el Área a la cual va dirigido el documento &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:22.3949em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">en el panel de </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">“Derivación”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 27) &nbsp;</span></div>
+					<div class="stl_01" style="left:20.0389em;top:36.579em;"><span class="stl_52 stl_08 stl_40" style="word-spacing:0.0068em;">Fig. 27: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:40.169em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.169em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.3562em;">Para concluir con el proceso de ingreso de expediente, se &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:41.3812em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">selecciona la opción </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0003em;">“Guardar Expediente”. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 28) &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">20 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_57.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_57.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:20.0389em;top:44.4781em;"><span class="stl_52 stl_08 stl_40" style="word-spacing:0.0068em;">Fig. 28: Registro de expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:47.4553em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:47.4553em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1706em;">Si el proceso ha sido satisfactorio, se mostrará el mensaje de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:48.6674em;"><span class="stl_47 stl_16 stl_23">confirmación. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:51.0918em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:51.0918em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0228em;">Al seleccionar “Aceptar” se actualizará la lista de Resultados con &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.3041em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">el expediente ingresado. &nbsp;</span></div>
+					<div class="stl_01" style="left:14.15em;top:56.7282em;"><span class="stl_15 stl_16 stl_17" style="word-spacing:0.4953em;">2.1.2. Búsqueda</span><span class="stl_15 stl_16 stl_20" style="word-spacing:-0.0002em;">&nbsp;</span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0002em;">de Expedientes &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:58.9491em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:58.9491em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0343em;">Los expedientes registrados pueden ser visualizados en el panel &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:60.1613em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0684em;">de </span><span class="stl_63 stl_16 stl_17">Resultados</span><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0684em;">. Indicará el número de Expedientes ingresados a &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:61.3734em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0682em;">partir de la </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0457em;">Fecha de Recepción </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">que por defecto es la fecha del &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:62.5857em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">día presente. &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">21 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+		<div class="stl_02">
+			<div class="stl_03">
+				<object data="index_files/img_60.svg" type="image/svg+xml" class="stl_04" style="position:absolute; width:49.6667em; height:70.1667em;">
+					<embed src="index_files/img_60.svg" type="image/svg+xml" />
+				</object>
+			</div>
+			<div class="stl_view">
+				<div class="stl_05 stl_06">
+					<div class="stl_01" style="left:10.7056em;top:2.9669em;"><span class="stl_13 stl_08 stl_14" style="word-spacing:0.0051em;">Sistema de Recaudación Tributaria Municipal - Perú | srtm.peru@gmail.com &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:10.0253em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:10.0253em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0em;">Se tiene los Filtros siguientes: &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:13.2829em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:13.2829em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">Por Procedimiento: &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:14.4952em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:15.7072em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:16.9195em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:21.3375em;top:14.4952em;"><span class="stl_47 stl_16 stl_35">Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:15.7072em;"><span class="stl_47 stl_16 stl_76" style="word-spacing:-0.0106em;">No Tributario &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:16.9195em;"><span class="stl_47 stl_16 stl_23">Otros &nbsp;</span></div>
+					<div class="stl_01" style="left:16.8375em;top:18.1317em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:19.3438em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:20.556em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:21.7683em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:22.9805em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:16.8375em;top:24.1926em;"><span class="stl_47 stl_16 stl_20">▪</span></div>
+					<div class="stl_01" style="left:18.3375em;top:18.1317em;"><span class="stl_47 stl_16 stl_77" style="word-spacing:-0.0085em;">Por Trámite &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:19.3438em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">Por Documento de trámite &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:20.556em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0002em;">Por Código de Expediente &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:21.7683em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:-0.0136em;">Por Código de Expediente Anterior &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:22.9805em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:-0.0078em;">A partir de la Fecha de Recepción indicada &nbsp;</span></div>
+					<div class="stl_01" style="left:18.3375em;top:24.1926em;"><span class="stl_47 stl_16 stl_17" style="word-spacing:0.0003em;">Por el Estado del expediente: &nbsp;</span></div>
+					<div class="stl_01" style="left:19.8375em;top:25.4047em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:26.6171em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:27.8291em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:29.0414em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:19.8375em;top:30.2535em;"><span class="stl_47 stl_16 stl_20">o</span></div>
+					<div class="stl_01" style="left:21.3375em;top:25.4047em;"><span class="stl_47 stl_16 stl_17">Recepcionado &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:26.6171em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0001em;">Pendiente de Requisitos &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:27.8291em;"><span class="stl_47 stl_16 stl_27" style="word-spacing:-0.0073em;">En Trámite &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:29.0414em;"><span class="stl_47 stl_16 stl_23">Resuelto &nbsp;</span></div>
+					<div class="stl_01" style="left:21.3375em;top:30.2535em;"><span class="stl_47 stl_16 stl_23">Atendido &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:32.6779em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:14.4625em;top:38.3601em;"><span class="stl_47 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:32.6779em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.4481em;">Para realizar búsquedas específicas se ingresan los filtros &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:33.89em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.2046em;">necesarios y la fecha a partir de cuándo se desee realizar la &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:35.1023em;"><span class="stl_47 stl_16 stl_17">búsqueda. &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:38.3601em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.3921em;">Se selecciona la opción </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.3413em;">“Buscar”. </span><span class="stl_47 stl_16 stl_23" style="word-spacing:0.3409em;">Se mostrará la lista de &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:39.5723em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0683em;">expedientes ingresados desde la </span><span class="stl_15 stl_16 stl_17" style="word-spacing:0.0457em;">Fecha de Recepción </span><span class="stl_47 stl_16 stl_23">indicada &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:40.7844em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.0002em;">hasta el día presente. </span><span class="stl_50 stl_16 stl_59" style="word-spacing:0.0248em;">(Ver. Fig. 29) &nbsp;</span></div>
+					<div class="stl_01" style="left:17.5185em;top:50.7118em;"><span class="stl_52 stl_08 stl_78" style="word-spacing:0.0038em;">Fig. 29: Resultado de búsqueda de expedientes &nbsp;</span></div>
+					<div class="stl_01" style="left:14.4625em;top:52.4766em;"><span class="stl_15 stl_16 stl_20">-</span></div>
+					<div class="stl_01" style="left:15.9625em;top:52.4766em;"><span class="stl_47 stl_16 stl_23" style="word-spacing:0.1364em;">Para borrar los filtros se selecciona la opción </span><span class="stl_15 stl_16 stl_23" style="word-spacing:0.0685em;">“Reiniciar”. </span><span class="stl_50 stl_16 stl_79">(Ver &nbsp;</span></div>
+					<div class="stl_01" style="left:15.9625em;top:53.6888em;"><span class="stl_50 stl_16 stl_17" style="word-spacing:0.0003em;">Fig. 30) &nbsp;</span></div>
+					<div class="stl_01" style="left:18.1035em;top:62.4041em;"><span class="stl_52 stl_08 stl_57" style="word-spacing:0.0047em;">Fig. 30: Bandeja de Entrada Mesa de Partes &nbsp;</span></div>
+					<div class="stl_01" style="left:7.0875em;top:65.7963em;"><span class="stl_32 stl_33 stl_23">22 &nbsp;</span></div>
+					<div class="stl_01" style="left:23.3616em;top:66.2642em;"><span class="stl_34 stl_08 stl_35" style="word-spacing:0.0088em;">MANUAL DE USUARIO - MODULO TRÁMITE DOCUMENTARIO &nbsp;</span></div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

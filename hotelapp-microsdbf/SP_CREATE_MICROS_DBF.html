@@ -1,0 +1,788 @@
+<pre style='text-align: left; border: 1px dashed #008DEF; line-height: 18px; padding: 15px; font-size: 13px; font-family:'Courier New', Courier, monospace; overflow: auto;'>create or replace PROCEDURE       SP_CREATE_MICROS_DBF
+IS
+    --GRANT SELECT ON microsdb.fcr_invoice_data TO BI;
+
+    v_ddate_process DATE:=(SYSDATE-1);
+
+    CURSOR SC_INVOICE_DATA IS
+       SELECT a.pcwsid, decode(length(a.customerid),11,<span style='color:#2A00FF'>'F'</span>,<span style='color:#2A00FF'>'B'</span>) as tdoc, a.pcwsid ||<span style='color:#2A00FF'>'-'</span>||a.microschknum as correla, to_char(a.microsbsnzdate,<span style='color:#2A00FF'>'DD-MM-RRRR'</span>) as femision, <span style='color:#2A00FF'>''</span> as fvence,
+       <span style='color:#2A00FF'>'07'</span> as tipo, a.extrafield7 as serMaq, a.fcrinvnumber as numdoc, <span style='color:#2A00FF'>'1'</span> as tipodoc, a.customerid as numdocident,
+       a.extrafield1 as nombre, 0.00 as valorexport, a.subtotal1 as baseimponible, 0.00 as exonera, 0.00 as inafecta,
+       0.00 as isc, a.taxttl1 as igv, a.subtotal10 as servicio, a.subtotal11 as propina, a.subtotal8 as totaldoc,
+       a.microsbsnzdate dfemision
+       FROM microsdb.fcr_invoice_data a where to_char(a.microsbsnzdate,<span style='color:#2A00FF'>'DD-MM-RRRR'</span>)=to_char(v_ddate_process,<span style='color:#2A00FF'>'DD-MM-RRRR'</span>)
+       order by a.pcwsid ,correla, tdoc, a.fcrinvnumber;
+
+    v_znumero NUMBER;
+    v_year number;
+    v_month number;
+
+    v_xnumeroc VARCHAR(6);
+    v_vartcambio NUMBER(10,4); 
+
+    --cabecera
+    v_CSUBDIA NVARCHAR2(4);
+	v_CCOMPRO NVARCHAR2(6);
+	v_CFECCOM NVARCHAR2(6);
+	v_CCODMON NVARCHAR2(2); 
+	v_CSITUA NVARCHAR2(1);
+	v_CTIPCAM NUMBER(10,4); 
+	v_CGLOSA NVARCHAR2(40); 
+	v_CTOTAL NUMBER(14,2); 
+	v_CTIPO NVARCHAR2(1);
+	v_CFLAG NVARCHAR2(1);
+	v_CDATE DATE;
+	v_CHORA NVARCHAR2(6);
+	v_CFECCAM NVARCHAR2(6);
+	v_CUSER NVARCHAR2(5);
+	v_CORIG NVARCHAR2(2);
+	v_CFORM NVARCHAR2(1);
+	v_CTIPCOM NVARCHAR2(2);
+	v_CEXTOR NVARCHAR2(1);
+
+    --detalle
+    v_dsubdia NVARCHAR2(4):=<span style='color:#2A00FF'>''</span>;
+    v_dcompro NVARCHAR2(6):=<span style='color:#2A00FF'>''</span>;
+    v_dsecue NVARCHAR2(4):=<span style='color:#2A00FF'>''</span>;
+    v_dfeccom NVARCHAR2(6):=<span style='color:#2A00FF'>''</span>;
+    v_dcuenta NVARCHAR2(12):=<span style='color:#2A00FF'>''</span>;
+    v_dcodane NVARCHAR2(18):=<span style='color:#2A00FF'>''</span>;
+    v_dcencos NVARCHAR2(6):=<span style='color:#2A00FF'>''</span>;
+    v_dcodmon NVARCHAR2(2):=<span style='color:#2A00FF'>''</span>;
+    v_ddh NVARCHAR2(1):=<span style='color:#2A00FF'>''</span>;
+    v_dimport NUMBER(14,2):=0.0;
+    v_dtipdoc NVARCHAR2(2):=<span style='color:#2A00FF'>''</span>;
+    v_dnumdoc NVARCHAR2(20):=<span style='color:#2A00FF'>''</span>;
+    v_dfecdoc NVARCHAR2(6):=<span style='color:#2A00FF'>''</span>;
+    v_dfecven NVARCHAR2(6):=<span style='color:#2A00FF'>''</span>;
+    v_darea NVARCHAR2(3):=<span style='color:#2A00FF'>''</span>;
+    v_dflag NVARCHAR2(1):=<span style='color:#2A00FF'>''</span>;
+    v_dxglosa NVARCHAR2(30):=<span style='color:#2A00FF'>''</span>;
+    v_ddate DATE:=SYSDATE;
+    v_dcodane2 NVARCHAR2(18):=<span style='color:#2A00FF'>''</span>;
+    v_dusimpor NUMBER(14,2):=0.0;
+    v_dmnimpor NUMBER(14,2):=0.0;
+    v_dcodarc NVARCHAR2(2):=<span style='color:#2A00FF'>''</span>;
+    v_flagx NVARCHAR2(1):=<span style='color:#2A00FF'>''</span>;
+    v_dmedpag NVARCHAR2(8):=<span style='color:#2A00FF'>''</span>;
+    v_digvcom NUMBER(14,2):=NULL;
+    v_dtidref NVARCHAR2(2):=<span style='color:#2A00FF'>''</span>;
+    v_dndoref NVARCHAR2(30):=<span style='color:#2A00FF'>''</span>;
+    v_dfecref DATE:=NULL;
+    v_dbimref NUMBER(14,2):=NULL;
+    v_digvref NUMBER(14,2):=NULL;
+    v_dmaqref NVARCHAR2(20):=<span style='color:#2A00FF'>''</span>;
+
+    --anexos
+    v_AVANEXO  NVARCHAR2(1):=<span style='color:#2A00FF'>'C'</span>;
+	v_ACODANE  NVARCHAR2(18);
+	v_ADESANE  NVARCHAR2(40);
+	v_ARUC     NVARCHAR2(18);
+	v_AESTADO  NVARCHAR2(1):=<span style='color:#2A00FF'>'V'</span>;
+	v_ADATE    DATE:=SYSDATE;
+	v_ADOCIDE  NVARCHAR2(2);--= IIF(len(allt(m.numdociden))=8,<span style='color:#2A00FF'>"1"</span>,<span style='color:#2A00FF'>"0"</span>)
+    v_lennumdocident NUMBER;
+
+        v_AREFANE NVARCHAR2(1);
+        v_ACODMON NVARCHAR2(1);
+        v_AHORA NVARCHAR2(1);
+        v_APATERNO NVARCHAR2(1);
+        v_AMATERNO NVARCHAR2(1);
+        v_ANOMBRE NVARCHAR2(1);
+        v_AFORMSUS NVARCHAR2(1);
+        v_ATELEFO NVARCHAR2(1);
+        v_ATIPTRA NVARCHAR2(1);
+        v_APROVIN NVARCHAR2(1);
+        v_ADEPART NVARCHAR2(1);
+        v_APAIS NVARCHAR2(1);
+        v_AZONPOS NVARCHAR2(1);
+        v_ANOMREP NVARCHAR2(1);
+        v_ACARREP NVARCHAR2(1);
+        v_AEMAIL NVARCHAR2(1);
+        v_AHOST NVARCHAR2(1);
+
+        v_dyesterday_process DATE;
+        v_yesterday_month NUMBER;
+
+        v_znumero_ini NUMBER;
+        v_znumero_fin NUMBER;
+BEGIN
+
+    select EXTRACT(YEAR FROM (v_ddate_process)) into v_year FROM DUAL;
+    select EXTRACT(MONTH FROM (v_ddate_process)) into v_month FROM DUAL;
+
+    select (v_ddate_process-1) into v_dyesterday_process FROM DUAL;
+    select EXTRACT(MONTH FROM (v_dyesterday_process)) into v_yesterday_month FROM DUAL;
+
+    v_znumero_ini:=NULL;
+    IF v_month&lt;&gt;v_yesterday_month THEN
+        v_znumero_ini:=1;
+    ELSE
+        SELECT (z.znumero_fin+1) INTO v_znumero_ini FROM BI.ZNUMERO z WHERE to_char(z.zdate_process,<span style='color:#2A00FF'>'DD-MM-RRRR'</span>)=to_char(v_dyesterday_process,<span style='color:#2A00FF'>'DD-MM-RRRR'</span>);
+    END IF;
+
+    IF v_znumero_ini IS NULL THEN
+        v_znumero_ini:=1;
+    END IF;
+
+    select 4.00 into v_vartcambio from dual;
+
+    DELETE FROM BI.CREAL m; 
+    DELETE FROM BI.DREAL d; 
+    DELETE FROM BI.RANEXO a; 
+    DELETE FROM BI.ZNUMERO z WHERE to_char(z.zdate_process,<span style='color:#2A00FF'>'DDMMRRRR'</span>)=to_char(v_ddate_process,<span style='color:#2A00FF'>'DDMMRRRR'</span>);
+
+    v_znumero:=v_znumero_ini;
+
+    FOR INVOICE IN SC_INVOICE_DATA LOOP
+        v_xnumeroc:=LPAD(to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>),2,<span style='color:#2A00FF'>'0'</span>)||LPAD(v_znumero,4,<span style='color:#2A00FF'>'0'</span>);
+
+        --cabecera
+        v_CSUBDIA:=<span style='color:#2A00FF'>'05B'</span>;
+        v_CCOMPRO:=v_xnumeroc;
+        v_CFECCOM:=to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_CCODMON:=<span style='color:#2A00FF'>'MN'</span>;
+        v_CSITUA:=<span style='color:#2A00FF'>'F'</span>;
+        v_CTIPCAM:=v_vartcambio;
+        SELECT <span style='color:#2A00FF'>'VENTAS AYB '</span>||DECODE(INVOICE.pcwsid,31,<span style='color:#2A00FF'>'- DELPHOS BISTRO'</span>,DECODE(INVOICE.pcwsid,43,<span style='color:#2A00FF'>'- OCEANUS REST.'</span>,<span style='color:#2A00FF'>'- OCEANUS BAR'</span>)) INTO v_CGLOSA FROM DUAL;
+        v_CTOTAL:=INVOICE.TOTALDOC;
+        v_CTIPO:=<span style='color:#2A00FF'>'V'</span>;
+        v_CFLAG:=<span style='color:#2A00FF'>'S'</span>;
+        v_CDATE:=SYSDATE;
+        v_CHORA:=TO_CHAR(SYSDATE, <span style='color:#2A00FF'>'HH24:MI'</span>);
+        v_CFECCAM:=to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_CUSER:=<span style='color:#2A00FF'>''</span>;
+        v_CORIG:=<span style='color:#2A00FF'>'MC'</span>;
+        v_CFORM:=<span style='color:#2A00FF'>'A'</span>;
+        v_CTIPCOM:=<span style='color:#2A00FF'>'V'</span>;
+        v_CEXTOR:=<span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.CREAL(	
+            CSUBDIA, 
+            CCOMPRO, 
+            CFECCOM, 
+            CCODMON, 
+            CSITUA, 
+            CTIPCAM, 
+            CGLOSA, 
+            CTOTAL, 
+            CTIPO, 
+            CFLAG, 
+            CDATE, 
+            CHORA, 
+            CFECCAM, 
+            CUSER, 
+            CORIG, 
+            CFORM, 
+            CTIPCOM, 
+            CEXTOR,
+            ZNUMERO,
+            DFEMISION
+        )VALUES(
+            v_CSUBDIA, 
+            v_CCOMPRO, 
+            v_CFECCOM, 
+            v_CCODMON, 
+            v_CSITUA, 
+            v_CTIPCAM, 
+            v_CGLOSA, 
+            v_CTOTAL, 
+            v_CTIPO, 
+            v_CFLAG, 
+            v_CDATE, 
+            v_CHORA, 
+            v_CFECCAM, 
+            v_CUSER, 
+            v_CORIG, 
+            v_CFORM, 
+            v_CTIPCOM, 
+            v_CEXTOR,
+            v_znumero,
+            INVOICE.dfemision
+        );
+
+        -- detalle
+        -- Base imponible
+        v_dsubdia := <span style='color:#2A00FF'>'05B'</span>;
+        v_dcompro := v_xnumeroc;
+        v_dsecue  := <span style='color:#2A00FF'>'0001'</span>;
+        v_dfeccom := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        SELECT DECODE(INVOICE.pcwsid,31,<span style='color:#2A00FF'>'703211'</span>,DECODE(INVOICE.pcwsid,43,<span style='color:#2A00FF'>'703210'</span>,<span style='color:#2A00FF'>'703212'</span>)) INTO v_dcuenta FROM DUAL;
+        v_dcodane := <span style='color:#2A00FF'>''</span>;
+        SELECT DECODE(INVOICE.pcwsid,31,<span style='color:#2A00FF'>'200030'</span>,DECODE(INVOICE.pcwsid,43,<span style='color:#2A00FF'>'200031'</span>,<span style='color:#2A00FF'>'200032'</span>)) INTO v_dcencos FROM DUAL;
+        v_dcodmon := <span style='color:#2A00FF'>'MN'</span>;
+        v_ddh     := <span style='color:#2A00FF'>'H'</span>;
+        v_dimport := INVOICE.baseimponible;
+        v_dtipdoc := <span style='color:#2A00FF'>''</span>;
+        v_dnumdoc := <span style='color:#2A00FF'>''</span>;
+        v_dfecdoc := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dfecven := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_darea   := <span style='color:#2A00FF'>''</span>;
+        v_dflag   := <span style='color:#2A00FF'>'S'</span>;
+        SELECT DECODE(INVOICE.pcwsid,31,<span style='color:#2A00FF'>'VENTA DELPHOS'</span>,DECODE(INVOICE.pcwsid,43,<span style='color:#2A00FF'>'VENTAS RESTAURANT'</span>,<span style='color:#2A00FF'>'VENTAS OCEANUS BAR'</span>)) INTO v_dxglosa FROM DUAL;
+        v_ddate   := INVOICE.dfemision;
+        v_dcodane2 := <span style='color:#2A00FF'>''</span>;
+        v_dusimpor := INVOICE.baseimponible/v_vartcambio;
+        v_dmnimpor := INVOICE.baseimponible;
+        v_dcodarc  := <span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.DREAL(	
+            DSUBDIA, 
+            DCOMPRO,
+            DSECUE, 
+            DFECCOM, 
+            DCUENTA, 
+            DCODANE, 
+            DCENCOS, 
+            DCODMON, 
+            DDH, 
+            DIMPORT, 
+            DTIPDOC, 
+            DNUMDOC, 
+            DFECDOC, 
+            DFECVEN, 
+            DAREA, 
+            DFLAG, 
+            DXGLOSA, 
+            DDATE, 
+            DCODANE2, 
+            DUSIMPOR, 
+            DMNIMPOR, 
+            DCODARC, 
+            FLAGX, 
+            DMEDPAG, 
+            DIGVCOM, 
+            DTIDREF, 
+            DNDOREF, 
+            DFECREF, 
+            DBIMREF, 
+            DIGVREF, 
+            DMAQREF,
+            ZNUMERO,
+            DFEMISION
+        )VALUES(
+            V_DSUBDIA, 
+            V_DCOMPRO,
+            V_DSECUE, 
+            V_DFECCOM, 
+            V_DCUENTA, 
+            V_DCODANE, 
+            V_DCENCOS, 
+            V_DCODMON, 
+            V_DDH, 
+            V_DIMPORT, 
+            V_DTIPDOC, 
+            V_DNUMDOC, 
+            V_DFECDOC, 
+            V_DFECVEN, 
+            V_DAREA, 
+            V_DFLAG, 
+            V_DXGLOSA, 
+            V_DDATE, 
+            V_DCODANE2, 
+            V_DUSIMPOR, 
+            V_DMNIMPOR, 
+            V_DCODARC, 
+            V_FLAGX, 
+            V_DMEDPAG, 
+            V_DIGVCOM, 
+            V_DTIDREF, 
+            V_DNDOREF, 
+            V_DFECREF, 
+            V_DBIMREF, 
+            V_DIGVREF, 
+            V_DMAQREF,
+            v_znumero,
+            INVOICE.dfemision
+        );
+
+        -- impuesto 
+        v_dsubdia := <span style='color:#2A00FF'>'05B'</span>;
+        v_dcompro := v_xnumeroc;
+        v_dsecue  := <span style='color:#2A00FF'>'0002'</span>;
+        v_dfeccom := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dcuenta := <span style='color:#2A00FF'>'401111'</span>;
+        v_dcodane := <span style='color:#2A00FF'>''</span>;
+        v_dcencos := <span style='color:#2A00FF'>''</span>;
+        v_dcodmon := <span style='color:#2A00FF'>'MN'</span>;
+        v_ddh     := <span style='color:#2A00FF'>'H'</span>;
+        v_dimport := INVOICE.igv;
+        v_dtipdoc := <span style='color:#2A00FF'>''</span>;
+        v_dnumdoc := <span style='color:#2A00FF'>''</span>;
+        v_dfecdoc := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dfecven := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_darea   := <span style='color:#2A00FF'>''</span>;
+        v_dflag   := <span style='color:#2A00FF'>'S'</span>;
+        v_dxglosa := <span style='color:#2A00FF'>'IGV'</span>;
+        v_ddate   := INVOICE.dfemision;
+        v_dcodane2 := <span style='color:#2A00FF'>''</span>;
+        v_dusimpor := INVOICE.igv/v_vartcambio;
+        v_dmnimpor := INVOICE.igv;
+        v_dcodarc  := <span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.DREAL(	
+            DSUBDIA, 
+            DCOMPRO,
+            DSECUE, 
+            DFECCOM, 
+            DCUENTA, 
+            DCODANE, 
+            DCENCOS, 
+            DCODMON, 
+            DDH, 
+            DIMPORT, 
+            DTIPDOC, 
+            DNUMDOC, 
+            DFECDOC, 
+            DFECVEN, 
+            DAREA, 
+            DFLAG, 
+            DXGLOSA, 
+            DDATE, 
+            DCODANE2, 
+            DUSIMPOR, 
+            DMNIMPOR, 
+            DCODARC, 
+            FLAGX, 
+            DMEDPAG, 
+            DIGVCOM, 
+            DTIDREF, 
+            DNDOREF, 
+            DFECREF, 
+            DBIMREF, 
+            DIGVREF, 
+            DMAQREF,
+            ZNUMERO,
+            DFEMISION
+        )VALUES(
+            V_DSUBDIA, 
+            V_DCOMPRO,
+            V_DSECUE, 
+            V_DFECCOM, 
+            V_DCUENTA, 
+            V_DCODANE, 
+            V_DCENCOS, 
+            V_DCODMON, 
+            V_DDH, 
+            V_DIMPORT, 
+            V_DTIPDOC, 
+            V_DNUMDOC, 
+            V_DFECDOC, 
+            V_DFECVEN, 
+            V_DAREA, 
+            V_DFLAG, 
+            V_DXGLOSA, 
+            V_DDATE, 
+            V_DCODANE2, 
+            V_DUSIMPOR, 
+            V_DMNIMPOR, 
+            V_DCODARC, 
+            V_FLAGX, 
+            V_DMEDPAG, 
+            V_DIGVCOM, 
+            V_DTIDREF, 
+            V_DNDOREF, 
+            V_DFECREF, 
+            V_DBIMREF, 
+            V_DIGVREF, 
+            V_DMAQREF,
+            v_znumero,
+            INVOICE.dfemision
+        );
+
+        -- Servicio
+        v_dsubdia := <span style='color:#2A00FF'>'05B'</span>;
+        v_dcompro := v_xnumeroc;
+        v_dsecue  := <span style='color:#2A00FF'>'0003'</span>;
+        v_dfeccom := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dcuenta := <span style='color:#2A00FF'>'419101'</span>;
+        v_dcodane := <span style='color:#2A00FF'>''</span>;
+        v_dcencos := <span style='color:#2A00FF'>''</span>;
+        v_dcodmon := <span style='color:#2A00FF'>'MN'</span>;
+        v_ddh     := <span style='color:#2A00FF'>'H'</span>;
+        v_dimport := INVOICE.servicio;
+        v_dtipdoc := <span style='color:#2A00FF'>''</span>;
+        v_dnumdoc := <span style='color:#2A00FF'>''</span>;
+        v_dfecdoc := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dfecven := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_darea   := <span style='color:#2A00FF'>''</span>;
+        v_dflag   := <span style='color:#2A00FF'>'S'</span>;
+        v_dxglosa := <span style='color:#2A00FF'>'SERVICIO'</span>;
+        v_ddate   := INVOICE.dfemision;
+        v_dcodane2 := <span style='color:#2A00FF'>''</span>;
+        v_dusimpor := INVOICE.servicio/v_vartcambio;
+        v_dmnimpor := INVOICE.servicio;
+        v_dcodarc  := <span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.DREAL(	
+            DSUBDIA, 
+            DCOMPRO,
+            DSECUE, 
+            DFECCOM, 
+            DCUENTA, 
+            DCODANE, 
+            DCENCOS, 
+            DCODMON, 
+            DDH, 
+            DIMPORT, 
+            DTIPDOC, 
+            DNUMDOC, 
+            DFECDOC, 
+            DFECVEN, 
+            DAREA, 
+            DFLAG, 
+            DXGLOSA, 
+            DDATE, 
+            DCODANE2, 
+            DUSIMPOR, 
+            DMNIMPOR, 
+            DCODARC, 
+            FLAGX, 
+            DMEDPAG, 
+            DIGVCOM, 
+            DTIDREF, 
+            DNDOREF, 
+            DFECREF, 
+            DBIMREF, 
+            DIGVREF, 
+            DMAQREF,
+            ZNUMERO,
+            DFEMISION
+        )VALUES(
+            V_DSUBDIA, 
+            V_DCOMPRO,
+            V_DSECUE, 
+            V_DFECCOM, 
+            V_DCUENTA, 
+            V_DCODANE, 
+            V_DCENCOS, 
+            V_DCODMON, 
+            V_DDH, 
+            V_DIMPORT, 
+            V_DTIPDOC, 
+            V_DNUMDOC, 
+            V_DFECDOC, 
+            V_DFECVEN, 
+            V_DAREA, 
+            V_DFLAG, 
+            V_DXGLOSA, 
+            V_DDATE, 
+            V_DCODANE2, 
+            V_DUSIMPOR, 
+            V_DMNIMPOR, 
+            V_DCODARC, 
+            V_FLAGX, 
+            V_DMEDPAG, 
+            V_DIGVCOM, 
+            V_DTIDREF, 
+            V_DNDOREF, 
+            V_DFECREF, 
+            V_DBIMREF, 
+            V_DIGVREF, 
+            V_DMAQREF,
+            v_znumero,
+            INVOICE.dfemision
+        );
+
+        -- Propina
+        IF INVOICE.propina&lt;&gt;0.00 THEN
+                v_dsubdia := <span style='color:#2A00FF'>'05B'</span>;
+                v_dcompro := v_xnumeroc;
+                v_dsecue  := <span style='color:#2A00FF'>'0004'</span>;
+                v_dfeccom := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+                v_dcuenta := <span style='color:#2A00FF'>'419102'</span>;
+                v_dcodane := <span style='color:#2A00FF'>''</span>;
+                v_dcencos := <span style='color:#2A00FF'>''</span>;
+                v_dcodmon := <span style='color:#2A00FF'>'MN'</span>;
+                v_ddh     := <span style='color:#2A00FF'>'H'</span>;
+                v_dimport := INVOICE.propina;
+                v_dtipdoc := <span style='color:#2A00FF'>''</span>;
+                v_dnumdoc := <span style='color:#2A00FF'>''</span>;
+                v_dfecdoc := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+                v_dfecven := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+                v_darea   := <span style='color:#2A00FF'>''</span>;
+                v_dflag   := <span style='color:#2A00FF'>'S'</span>;
+                v_dxglosa := <span style='color:#2A00FF'>'PROPINA'</span>;
+                v_ddate   := INVOICE.dfemision;
+                v_dcodane2 := <span style='color:#2A00FF'>''</span>;
+                v_dusimpor := INVOICE.propina/v_vartcambio;
+                v_dmnimpor := INVOICE.propina;
+                v_dcodarc  := <span style='color:#2A00FF'>''</span>;
+
+                INSERT INTO BI.DREAL(	
+                    DSUBDIA, 
+                    DCOMPRO,
+                    DSECUE, 
+                    DFECCOM, 
+                    DCUENTA, 
+                    DCODANE, 
+                    DCENCOS, 
+                    DCODMON, 
+                    DDH, 
+                    DIMPORT, 
+                    DTIPDOC, 
+                    DNUMDOC, 
+                    DFECDOC, 
+                    DFECVEN, 
+                    DAREA, 
+                    DFLAG, 
+                    DXGLOSA, 
+                    DDATE, 
+                    DCODANE2, 
+                    DUSIMPOR, 
+                    DMNIMPOR, 
+                    DCODARC, 
+                    FLAGX, 
+                    DMEDPAG, 
+                    DIGVCOM, 
+                    DTIDREF, 
+                    DNDOREF, 
+                    DFECREF, 
+                    DBIMREF, 
+                    DIGVREF, 
+                    DMAQREF,
+                    ZNUMERO,
+                    DFEMISION
+                )VALUES(
+                    V_DSUBDIA, 
+                    V_DCOMPRO,
+                    V_DSECUE, 
+                    V_DFECCOM, 
+                    V_DCUENTA, 
+                    V_DCODANE, 
+                    V_DCENCOS, 
+                    V_DCODMON, 
+                    V_DDH, 
+                    V_DIMPORT, 
+                    V_DTIPDOC, 
+                    V_DNUMDOC, 
+                    V_DFECDOC, 
+                    V_DFECVEN, 
+                    V_DAREA, 
+                    V_DFLAG, 
+                    V_DXGLOSA, 
+                    V_DDATE, 
+                    V_DCODANE2, 
+                    V_DUSIMPOR, 
+                    V_DMNIMPOR, 
+                    V_DCODARC, 
+                    V_FLAGX, 
+                    V_DMEDPAG, 
+                    V_DIGVCOM, 
+                    V_DTIDREF, 
+                    V_DNDOREF, 
+                    V_DFECREF, 
+                    V_DBIMREF, 
+                    V_DIGVREF, 
+                    V_DMAQREF,
+                    v_znumero,
+                    INVOICE.dfemision
+                );
+        END IF;
+
+        -- Total
+        v_dsubdia := <span style='color:#2A00FF'>'05B'</span>;
+        v_dcompro := v_xnumeroc;
+        SELECT CASE WHEN INVOICE.propina&lt;&gt;0 THEN <span style='color:#2A00FF'>'0005'</span> ELSE <span style='color:#2A00FF'>'0004'</span> END INTO v_dsecue FROM DUAL; 
+        v_dfeccom := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dcuenta := <span style='color:#2A00FF'>'121201'</span>;
+        <span style='font-weight:bold;color:#7B0052;'>if</span> INVOICE.numdocident IS NULL THEN
+            SELECT DECODE(INVOICE.pcwsid,2,<span style='color:#2A00FF'>'11111111112'</span>,DECODE(INVOICE.pcwsid,5,<span style='color:#2A00FF'>'11111111115'</span>,<span style='color:#2A00FF'>'11111111117'</span>)) INTO v_dcodane FROM DUAL;
+        <span style='font-weight:bold;color:#7B0052;'>else</span>
+            v_dcodane := INVOICE.numdocident;
+        end <span style='font-weight:bold;color:#7B0052;'>if</span>;
+
+        v_dcencos := <span style='color:#2A00FF'>''</span>;
+        v_dcodmon := <span style='color:#2A00FF'>'MN'</span>;
+        v_ddh     := <span style='color:#2A00FF'>'D'</span>;
+        v_dimport := INVOICE.totaldoc;
+        SELECT DECODE(INVOICE.tdoc,<span style='color:#2A00FF'>'B'</span>,<span style='color:#2A00FF'>'BV'</span>,DECODE(INVOICE.tdoc,<span style='color:#2A00FF'>'F'</span>,<span style='color:#2A00FF'>'FT'</span>,<span style='color:#2A00FF'>''</span>)) INTO v_dtipdoc FROM DUAL;
+        v_dnumdoc := substr(INVOICE.numdoc,1,4)||substr(INVOICE.numdoc,6,7);
+        v_dfecdoc := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_dfecven := to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'RR'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'MM'</span>)||to_char(INVOICE.dfemision,<span style='color:#2A00FF'>'DD'</span>);
+        v_darea   := <span style='color:#2A00FF'>''</span>;
+        v_dflag   := <span style='color:#2A00FF'>'S'</span>;
+        v_dxglosa := TRIM(INVOICE.nombre);
+        v_ddate   := INVOICE.dfemision;
+        v_dcodane2 := <span style='color:#2A00FF'>''</span>;
+        v_dusimpor := INVOICE.totaldoc/v_vartcambio;
+        v_dmnimpor := INVOICE.totaldoc;
+        v_dcodarc  := <span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.DREAL(	
+            DSUBDIA, 
+            DCOMPRO,
+            DSECUE, 
+            DFECCOM, 
+            DCUENTA, 
+            DCODANE, 
+            DCENCOS, 
+            DCODMON, 
+            DDH, 
+            DIMPORT, 
+            DTIPDOC, 
+            DNUMDOC, 
+            DFECDOC, 
+            DFECVEN, 
+            DAREA, 
+            DFLAG, 
+            DXGLOSA, 
+            DDATE, 
+            DCODANE2, 
+            DUSIMPOR, 
+            DMNIMPOR, 
+            DCODARC, 
+            FLAGX, 
+            DMEDPAG, 
+            DIGVCOM, 
+            DTIDREF, 
+            DNDOREF, 
+            DFECREF, 
+            DBIMREF, 
+            DIGVREF, 
+            DMAQREF,
+            ZNUMERO,
+            DFEMISION
+        )VALUES(
+            V_DSUBDIA, 
+            V_DCOMPRO,
+            V_DSECUE, 
+            V_DFECCOM, 
+            V_DCUENTA, 
+            V_DCODANE, 
+            V_DCENCOS, 
+            V_DCODMON, 
+            V_DDH, 
+            V_DIMPORT, 
+            V_DTIPDOC, 
+            V_DNUMDOC, 
+            V_DFECDOC, 
+            V_DFECVEN, 
+            V_DAREA, 
+            V_DFLAG, 
+            V_DXGLOSA, 
+            V_DDATE, 
+            V_DCODANE2, 
+            V_DUSIMPOR, 
+            V_DMNIMPOR, 
+            V_DCODARC, 
+            V_FLAGX, 
+            V_DMEDPAG, 
+            V_DIGVCOM, 
+            V_DTIDREF, 
+            V_DNDOREF, 
+            V_DFECREF, 
+            V_DBIMREF, 
+            V_DIGVREF, 
+            V_DMAQREF,
+            v_znumero,
+            INVOICE.dfemision
+        );
+
+        --Anexos
+        v_AVANEXO:=<span style='color:#2A00FF'>'C'</span>;
+        v_ACODANE:=INVOICE.numdocident;
+        v_ADESANE:=INVOICE.nombre;
+        v_ARUC:=INVOICE.numdocident;
+        v_AESTADO:=<span style='color:#2A00FF'>'V'</span>;
+        v_ADATE:=SYSDATE;
+
+        --= IIF(len(allt(m.numdociden))=8,<span style='color:#2A00FF'>"1"</span>,<span style='color:#2A00FF'>"0"</span>)
+        v_lennumdocident:=LENGTH(RTRIM(LTRIM(INVOICE.numdocident)));
+        v_ADOCIDE:=<span style='color:#2A00FF'>'0'</span>;
+        IF v_lennumdocident=8 THEN
+            v_ADOCIDE:=<span style='color:#2A00FF'>'1'</span>;
+        END IF;
+
+        v_AREFANE:=<span style='color:#2A00FF'>''</span>;
+        v_ACODMON:=<span style='color:#2A00FF'>''</span>;
+        v_AHORA:=<span style='color:#2A00FF'>''</span>;
+        v_APATERNO:=<span style='color:#2A00FF'>''</span>;
+        v_AMATERNO:=<span style='color:#2A00FF'>''</span>;
+        v_ANOMBRE:=<span style='color:#2A00FF'>''</span>;
+        v_AFORMSUS:=<span style='color:#2A00FF'>''</span>;
+        v_ATELEFO:=<span style='color:#2A00FF'>''</span>;
+        v_ATIPTRA:=<span style='color:#2A00FF'>''</span>;
+        v_APROVIN:=<span style='color:#2A00FF'>''</span>;
+        v_ADEPART:=<span style='color:#2A00FF'>''</span>;
+        v_APAIS:=<span style='color:#2A00FF'>''</span>;
+        v_AZONPOS:=<span style='color:#2A00FF'>''</span>;
+        v_ANOMREP:=<span style='color:#2A00FF'>''</span>;
+        v_ACARREP:=<span style='color:#2A00FF'>''</span>;
+        v_AEMAIL:=<span style='color:#2A00FF'>''</span>;
+        v_AHOST:=<span style='color:#2A00FF'>''</span>;
+
+        INSERT INTO BI.RANEXO(	
+            AVANEXO,
+            ACODANE, 
+            ADESANE,
+            AREFANE, 
+            ARUC,
+            ACODMON,
+            AESTADO, 
+            ADATE, 
+            AHORA,
+            APATERNO, 
+            AMATERNO,
+            ANOMBRE, 
+            AFORMSUS, 
+            ATELEFO, 
+            ATIPTRA, 
+            APROVIN,
+            ADEPART,
+            APAIS,
+            AZONPOS,
+            ANOMREP,
+            ACARREP,
+            AEMAIL,
+            AHOST,
+            ADOCIDE 
+        )VALUES (
+            v_AVANEXO,
+            v_ACODANE,
+            v_ADESANE,
+            v_AREFANE,
+            v_ARUC,
+            v_ACODMON,
+            v_AESTADO, 
+            v_ADATE, 
+            v_AHORA,
+            v_APATERNO, 
+            v_AMATERNO,
+            v_ANOMBRE, 
+            v_AFORMSUS, 
+            v_ATELEFO, 
+            v_ATIPTRA, 
+            v_APROVIN,
+            v_ADEPART,
+            v_APAIS,
+            v_AZONPOS,
+            v_ANOMREP,
+            v_ACARREP,
+            v_AEMAIL,
+            v_AHOST,
+            v_ADOCIDE 
+        );
+
+        v_znumero:=v_znumero+1;
+    END LOOP;
+
+    INSERT INTO BI.ZNUMERO(	
+        ZNUMERO_INI, 
+        ZNUMERO_FIN, 
+        ZDATE_PROCESS , 
+        ZDATE_AUDIT , 
+        ZMONTH_PROCESS , 
+        ZYEAR_PROCESS 
+    )VALUES(
+        v_znumero_ini,
+        (v_znumero-1),
+        v_ddate_process,
+        SYSDATE,
+        v_month,
+        v_year
+    );
+
+    COMMIT;
+    --execute BI.SP_CREATE_MICROS_DBF;
+END;</pre>
